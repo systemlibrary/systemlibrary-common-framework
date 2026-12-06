@@ -142,56 +142,7 @@
 
       </div>
 
-      <div class="class-member">
 
-
-
-      </div>
-
-
-      <div class="class-member">
-              <div class="summary-wrapper">
-                <div class="markdown level0 summary-content summary-show-inline">
-    <p>Converts an object array of integers or strings to a typed enum array</p>
-
-                </div>
-              </div>
-        
-
-          <h3 id="SystemLibrary_Common_Framework_Extensions_ObjectExtensions_AsEnumArray__1_System_Object___" data-uid="SystemLibrary.Common.Framework.Extensions.ObjectExtensions.AsEnumArray``1(System.Object[])">
-              <span class='member-static'>static </span>
-
-              <span class="member-returntype">
-    TEnum[]
-              </span>
-
-              <span class="member-name">
-    AsEnumArray&lt;TEnum&gt;(object[])
-              </span>
-          </h3>
-
-
-          <div class="doc-toggles">
-                <div class="example-wrapper">
-                  <button class="btn btn-sm btn-outline-secondary example-toggle" onclick="toggleSection(this)">▼ Example</button>
-                  <div class="markdown level0 example-content" style="display:none">
-                    <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
-    <pre><code class="lang-csharp">new object[] { 1, 2, 3 }.AsEnumArray&lt;Colors&gt;();       // by underlying value
-new object[] { "Red", "Black" }.AsEnumArray&lt;Colors&gt;(); // by name, text or value</code></pre>
-
-                  </div>
-                </div>
-                <div class="remarks-wrapper">
-                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
-                  <div class="markdown level0 remarks-content" style="display:none">
-                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
-    <p>Integers match the enum's underlying value, strings match by name, <code>EnumText</code> or <code>EnumValue</code>.<br/>The type is read from the first element only, so all elements must be the same type.<br/>Returns null if the array is null or empty. Throws for any other element type.<br/>Strings that match no enum member become <code>default</code> and are logged as a warning.</p>
-
-                  </div>
-                </div>
-
-          </div>
-      </div>
       <div class="class-member">
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
@@ -201,7 +152,7 @@ new object[] { "Red", "Black" }.AsEnumArray&lt;Colors&gt;(); // by name, text or
               </div>
         
 
-          <h3 id="SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Boolean_" data-uid="SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Boolean)">
+          <h3 id="SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_JsonNamingPolicy_" data-uid="SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonNamingPolicy)">
               <span class='member-static'>static </span>
 
               <span class="member-returntype">
@@ -209,7 +160,7 @@ new object[] { "Red", "Black" }.AsEnumArray&lt;Colors&gt;(); // by name, text or
               </span>
 
               <span class="member-name">
-    Json(object, bool)
+    Json(object, JsonNamingPolicy)
               </span>
           </h3>
 
@@ -244,7 +195,7 @@ var json = user.Json(camelCase: false); // { "FirstName": "Hello World" }</code>
               </div>
         
 
-          <h3 id="SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_JsonSerializerOptions_System_Boolean_System_Text_Json_Serialization_JsonConverter___" data-uid="SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonSerializerOptions,System.Boolean,System.Text.Json.Serialization.JsonConverter[])">
+          <h3 id="SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_JsonSerializerOptions_System_Text_Json_Serialization_JsonConverter___" data-uid="SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonSerializerOptions,System.Text.Json.Serialization.JsonConverter[])">
               <span class='member-static'>static </span>
 
               <span class="member-returntype">
@@ -252,7 +203,7 @@ var json = user.Json(camelCase: false); // { "FirstName": "Hello World" }</code>
               </span>
 
               <span class="member-name">
-    Json(object, JsonSerializerOptions, bool, params JsonConverter[])
+    Json(object, JsonSerializerOptions, params JsonConverter[])
               </span>
           </h3>
 
@@ -263,8 +214,7 @@ var json = user.Json(camelCase: false); // { "FirstName": "Hello World" }</code>
                   <div class="markdown level0 example-content" style="display:none">
                     <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
     <pre><code class="lang-csharp">var json = user.Json();
-var json = user.Json(new CustomConverter());
-var json = user.Json(translateUnicodeCodepoints: true);</code></pre>
+var json = user.Json(new CustomConverter());</code></pre>
 
                   </div>
                 </div>
@@ -313,45 +263,20 @@ var json = user.Json(translateUnicodeCodepoints: true);</code></pre>
           </div>
       </div>
       <div class="class-member">
-              <div class="summary-wrapper">
-                <div class="markdown level0 summary-content summary-show-inline">
-    <p>Returns a sanitized text representation of the object's public properties in the given format</p>
-
-                </div>
-              </div>
         
 
-          <h3 id="SystemLibrary_Common_Framework_Extensions_ObjectExtensions_ToSanitizedObjectText_System_Object_SystemLibrary_Common_Framework_Extensions_ObjectSanitizedFormat_SystemLibrary_Common_Framework_Extensions_ObjectSanitizedFormatOptions_" data-uid="SystemLibrary.Common.Framework.Extensions.ObjectExtensions.ToSanitizedObjectText(System.Object,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)">
+          <h3 id="SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_Utf8JsonWriter_System_Text_Json_JsonNamingPolicy_" data-uid="SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.Utf8JsonWriter,System.Text.Json.JsonNamingPolicy)">
               <span class='member-static'>static </span>
+              <span class="member-returntype">void</span>
 
-              <span class="member-returntype">
-    string
-              </span>
 
               <span class="member-name">
-    ToSanitizedObjectText(object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
+    Json(object, Utf8JsonWriter, JsonNamingPolicy)
               </span>
           </h3>
 
 
           <div class="doc-toggles">
-                <div class="example-wrapper">
-                  <button class="btn btn-sm btn-outline-secondary example-toggle" onclick="toggleSection(this)">▼ Example</button>
-                  <div class="markdown level0 example-content" style="display:none">
-                    <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
-    <pre><code class="lang-csharp">var text = new { Name = "John", Age = 42 }.ToSanitizedObjectText();</code></pre>
-
-                  </div>
-                </div>
-                <div class="remarks-wrapper">
-                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
-                  <div class="markdown level0 remarks-content" style="display:none">
-                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
-    <p>Only class types are supported, structs throw <code>NotSupportedException</code>.<br/>Returns null if the object is null. A string is returned as is.</p>
-
-                  </div>
-                </div>
-
           </div>
       </div>
       <div class="class-member">

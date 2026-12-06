@@ -330,15 +330,15 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.App.BaseApiController.Docs
   nameWithType: BaseApiController.Docs
-- uid: SystemLibrary.Common.Framework.App.BaseApiController.Json(System.Object,System.Boolean)
-  name: Json(object, bool)
-  href: apidocs/SystemLibrary.Common.Framework.App.BaseApiController.html#SystemLibrary_Common_Framework_App_BaseApiController_Json_System_Object_System_Boolean_
-  commentId: M:SystemLibrary.Common.Framework.App.BaseApiController.Json(System.Object,System.Boolean)
-  name.vb: Json(Object, Boolean)
-  fullName: SystemLibrary.Common.Framework.App.BaseApiController.Json(object, bool)
-  fullName.vb: SystemLibrary.Common.Framework.App.BaseApiController.Json(Object, Boolean)
-  nameWithType: BaseApiController.Json(object, bool)
-  nameWithType.vb: BaseApiController.Json(Object, Boolean)
+- uid: SystemLibrary.Common.Framework.App.BaseApiController.Json(System.Object,System.Text.Json.JsonNamingPolicy)
+  name: Json(object, JsonNamingPolicy)
+  href: apidocs/SystemLibrary.Common.Framework.App.BaseApiController.html#SystemLibrary_Common_Framework_App_BaseApiController_Json_System_Object_System_Text_Json_JsonNamingPolicy_
+  commentId: M:SystemLibrary.Common.Framework.App.BaseApiController.Json(System.Object,System.Text.Json.JsonNamingPolicy)
+  name.vb: Json(Object, JsonNamingPolicy)
+  fullName: SystemLibrary.Common.Framework.App.BaseApiController.Json(object, System.Text.Json.JsonNamingPolicy)
+  fullName.vb: SystemLibrary.Common.Framework.App.BaseApiController.Json(Object, System.Text.Json.JsonNamingPolicy)
+  nameWithType: BaseApiController.Json(object, JsonNamingPolicy)
+  nameWithType.vb: BaseApiController.Json(Object, JsonNamingPolicy)
 - uid: SystemLibrary.Common.Framework.App.BaseApiController.Json*
   name: Json
   href: apidocs/SystemLibrary.Common.Framework.App.BaseApiController.html#SystemLibrary_Common_Framework_App_BaseApiController_Json_
@@ -1562,6 +1562,131 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineEnd
   nameWithType: IFrameworkHooks.OnPipelineEnd
+- uid: SystemLibrary.Common.Framework.App.JavaScriptResult
+  name: JavaScriptResult
+  href: apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html
+  commentId: T:SystemLibrary.Common.Framework.App.JavaScriptResult
+  fullName: SystemLibrary.Common.Framework.App.JavaScriptResult
+  nameWithType: JavaScriptResult
+- uid: SystemLibrary.Common.Framework.App.JavaScriptResult.#ctor(System.Object,System.Object,SystemLibrary.Common.Framework.App.JavascriptResultOptions)
+  name: JavaScriptResult(object, object, JavascriptResultOptions)
+  href: apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html#SystemLibrary_Common_Framework_App_JavaScriptResult__ctor_System_Object_System_Object_SystemLibrary_Common_Framework_App_JavascriptResultOptions_
+  commentId: M:SystemLibrary.Common.Framework.App.JavaScriptResult.#ctor(System.Object,System.Object,SystemLibrary.Common.Framework.App.JavascriptResultOptions)
+  name.vb: New(Object, Object, JavascriptResultOptions)
+  fullName: SystemLibrary.Common.Framework.App.JavaScriptResult.JavaScriptResult(object, object, SystemLibrary.Common.Framework.App.JavascriptResultOptions)
+  fullName.vb: SystemLibrary.Common.Framework.App.JavaScriptResult.New(Object, Object, SystemLibrary.Common.Framework.App.JavascriptResultOptions)
+  nameWithType: JavaScriptResult.JavaScriptResult(object, object, JavascriptResultOptions)
+  nameWithType.vb: JavaScriptResult.New(Object, Object, JavascriptResultOptions)
+- uid: SystemLibrary.Common.Framework.App.JavaScriptResult.#ctor(System.Object,SystemLibrary.Common.Framework.App.JavascriptResultOptions)
+  name: JavaScriptResult(object, JavascriptResultOptions)
+  href: apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html#SystemLibrary_Common_Framework_App_JavaScriptResult__ctor_System_Object_SystemLibrary_Common_Framework_App_JavascriptResultOptions_
+  commentId: M:SystemLibrary.Common.Framework.App.JavaScriptResult.#ctor(System.Object,SystemLibrary.Common.Framework.App.JavascriptResultOptions)
+  name.vb: New(Object, JavascriptResultOptions)
+  fullName: SystemLibrary.Common.Framework.App.JavaScriptResult.JavaScriptResult(object, SystemLibrary.Common.Framework.App.JavascriptResultOptions)
+  fullName.vb: SystemLibrary.Common.Framework.App.JavaScriptResult.New(Object, SystemLibrary.Common.Framework.App.JavascriptResultOptions)
+  nameWithType: JavaScriptResult.JavaScriptResult(object, JavascriptResultOptions)
+  nameWithType.vb: JavaScriptResult.New(Object, JavascriptResultOptions)
+- uid: SystemLibrary.Common.Framework.App.JavaScriptResult.#ctor*
+  name: JavaScriptResult
+  href: apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html#SystemLibrary_Common_Framework_App_JavaScriptResult__ctor_
+  commentId: Overload:SystemLibrary.Common.Framework.App.JavaScriptResult.#ctor
+  isSpec: "True"
+  name.vb: New
+  fullName: SystemLibrary.Common.Framework.App.JavaScriptResult.JavaScriptResult
+  fullName.vb: SystemLibrary.Common.Framework.App.JavaScriptResult.New
+  nameWithType: JavaScriptResult.JavaScriptResult
+  nameWithType.vb: JavaScriptResult.New
+- uid: SystemLibrary.Common.Framework.App.JavaScriptResult.ExecuteResultAsync(Microsoft.AspNetCore.Mvc.ActionContext)
+  name: ExecuteResultAsync(ActionContext)
+  href: apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html#SystemLibrary_Common_Framework_App_JavaScriptResult_ExecuteResultAsync_Microsoft_AspNetCore_Mvc_ActionContext_
+  commentId: M:SystemLibrary.Common.Framework.App.JavaScriptResult.ExecuteResultAsync(Microsoft.AspNetCore.Mvc.ActionContext)
+  fullName: SystemLibrary.Common.Framework.App.JavaScriptResult.ExecuteResultAsync(Microsoft.AspNetCore.Mvc.ActionContext)
+  nameWithType: JavaScriptResult.ExecuteResultAsync(ActionContext)
+- uid: SystemLibrary.Common.Framework.App.JavaScriptResult.ExecuteResultAsync*
+  name: ExecuteResultAsync
+  href: apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html#SystemLibrary_Common_Framework_App_JavaScriptResult_ExecuteResultAsync_
+  commentId: Overload:SystemLibrary.Common.Framework.App.JavaScriptResult.ExecuteResultAsync
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.App.JavaScriptResult.ExecuteResultAsync
+  nameWithType: JavaScriptResult.ExecuteResultAsync
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions
+  name: JavascriptResultOptions
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html
+  commentId: T:SystemLibrary.Common.Framework.App.JavascriptResultOptions
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions
+  nameWithType: JavascriptResultOptions
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.AdditionalProps
+  name: AdditionalProps
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_AdditionalProps
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.AdditionalProps
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.AdditionalProps
+  nameWithType: JavascriptResultOptions.AdditionalProps
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.CamelCaseProps
+  name: CamelCaseProps
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_CamelCaseProps
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.CamelCaseProps
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.CamelCaseProps
+  nameWithType: JavascriptResultOptions.CamelCaseProps
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.ComponentName
+  name: ComponentName
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_ComponentName
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.ComponentName
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.ComponentName
+  nameWithType: JavascriptResultOptions.ComponentName
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.CssClass
+  name: CssClass
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_CssClass
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.CssClass
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.CssClass
+  nameWithType: JavascriptResultOptions.CssClass
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.Id
+  name: Id
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_Id
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.Id
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.Id
+  nameWithType: JavascriptResultOptions.Id
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.MaxDepth
+  name: MaxDepth
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_MaxDepth
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.MaxDepth
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.MaxDepth
+  nameWithType: JavascriptResultOptions.MaxDepth
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.MaxMemberCount
+  name: MaxMemberCount
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_MaxMemberCount
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.MaxMemberCount
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.MaxMemberCount
+  nameWithType: JavascriptResultOptions.MaxMemberCount
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.RecursiveProps
+  name: RecursiveProps
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_RecursiveProps
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.RecursiveProps
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.RecursiveProps
+  nameWithType: JavascriptResultOptions.RecursiveProps
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.RenderClientOnly
+  name: RenderClientOnly
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_RenderClientOnly
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.RenderClientOnly
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.RenderClientOnly
+  nameWithType: JavascriptResultOptions.RenderClientOnly
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.RenderServerOnly
+  name: RenderServerOnly
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_RenderServerOnly
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.RenderServerOnly
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.RenderServerOnly
+  nameWithType: JavascriptResultOptions.RenderServerOnly
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.UseEnumsValues
+  name: UseEnumsValues
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_UseEnumsValues
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.UseEnumsValues
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.UseEnumsValues
+  nameWithType: JavascriptResultOptions.UseEnumsValues
+- uid: SystemLibrary.Common.Framework.App.JavascriptResultOptions.WrapperTag
+  name: WrapperTag
+  href: apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html#SystemLibrary_Common_Framework_App_JavascriptResultOptions_WrapperTag
+  commentId: F:SystemLibrary.Common.Framework.App.JavascriptResultOptions.WrapperTag
+  fullName: SystemLibrary.Common.Framework.App.JavascriptResultOptions.WrapperTag
+  nameWithType: JavascriptResultOptions.WrapperTag
 - uid: SystemLibrary.Common.Framework.App.OutputCachePolicy
   name: OutputCachePolicy
   href: apidocs/SystemLibrary.Common.Framework.App.OutputCachePolicy.html
@@ -2635,6 +2760,22 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.EncryptRsa
   nameWithType: ByteArrayExtensions.EncryptRsa
+- uid: SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.GetFingerprint(System.ReadOnlySpan{System.Byte})
+  name: GetFingerprint(ReadOnlySpan<byte>)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.html#SystemLibrary_Common_Framework_Extensions_ByteArrayExtensions_GetFingerprint_System_ReadOnlySpan_System_Byte__
+  commentId: M:SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.GetFingerprint(System.ReadOnlySpan{System.Byte})
+  name.vb: GetFingerprint(ReadOnlySpan(Of Byte))
+  fullName: SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.GetFingerprint(System.ReadOnlySpan<byte>)
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.GetFingerprint(System.ReadOnlySpan(Of Byte))
+  nameWithType: ByteArrayExtensions.GetFingerprint(ReadOnlySpan<byte>)
+  nameWithType.vb: ByteArrayExtensions.GetFingerprint(ReadOnlySpan(Of Byte))
+- uid: SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.GetFingerprint*
+  name: GetFingerprint
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.html#SystemLibrary_Common_Framework_Extensions_ByteArrayExtensions_GetFingerprint_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.GetFingerprint
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.GetFingerprint
+  nameWithType: ByteArrayExtensions.GetFingerprint
 - uid: SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.IsEqual(System.Byte[],System.Byte[])
   name: IsEqual(byte[], byte[])
   href: apidocs/SystemLibrary.Common.Framework.Extensions.ByteArrayExtensions.html#SystemLibrary_Common_Framework_Extensions_ByteArrayExtensions_IsEqual_System_Byte___System_Byte___
@@ -3310,40 +3451,24 @@ references:
   commentId: T:SystemLibrary.Common.Framework.Extensions.ObjectExtensions
   fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions
   nameWithType: ObjectExtensions
-- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.AsEnumArray*
-  name: AsEnumArray
-  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_AsEnumArray_
-  commentId: Overload:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.AsEnumArray
-  isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.AsEnumArray
-  nameWithType: ObjectExtensions.AsEnumArray
-- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.AsEnumArray``1(System.Object[])
-  name: AsEnumArray<TEnum>(object[])
-  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_AsEnumArray__1_System_Object___
-  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.AsEnumArray``1(System.Object[])
-  name.vb: AsEnumArray(Of TEnum)(Object())
-  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.AsEnumArray<TEnum>(object[])
-  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.AsEnumArray(Of TEnum)(Object())
-  nameWithType: ObjectExtensions.AsEnumArray<TEnum>(object[])
-  nameWithType.vb: ObjectExtensions.AsEnumArray(Of TEnum)(Object())
-- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Boolean)
-  name: Json(object, bool)
-  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Boolean_
-  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Boolean)
-  name.vb: Json(Object, Boolean)
-  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(object, bool)
-  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(Object, Boolean)
-  nameWithType: ObjectExtensions.Json(object, bool)
-  nameWithType.vb: ObjectExtensions.Json(Object, Boolean)
-- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonSerializerOptions,System.Boolean,System.Text.Json.Serialization.JsonConverter[])
-  name: Json(object, JsonSerializerOptions, bool, params JsonConverter[])
-  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_JsonSerializerOptions_System_Boolean_System_Text_Json_Serialization_JsonConverter___
-  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonSerializerOptions,System.Boolean,System.Text.Json.Serialization.JsonConverter[])
-  name.vb: Json(Object, JsonSerializerOptions, Boolean, ParamArray JsonConverter())
-  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(object, System.Text.Json.JsonSerializerOptions, bool, params System.Text.Json.Serialization.JsonConverter[])
-  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(Object, System.Text.Json.JsonSerializerOptions, Boolean, ParamArray System.Text.Json.Serialization.JsonConverter())
-  nameWithType: ObjectExtensions.Json(object, JsonSerializerOptions, bool, params JsonConverter[])
-  nameWithType.vb: ObjectExtensions.Json(Object, JsonSerializerOptions, Boolean, ParamArray JsonConverter())
+- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonNamingPolicy)
+  name: Json(object, JsonNamingPolicy)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_JsonNamingPolicy_
+  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonNamingPolicy)
+  name.vb: Json(Object, JsonNamingPolicy)
+  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(object, System.Text.Json.JsonNamingPolicy)
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(Object, System.Text.Json.JsonNamingPolicy)
+  nameWithType: ObjectExtensions.Json(object, JsonNamingPolicy)
+  nameWithType.vb: ObjectExtensions.Json(Object, JsonNamingPolicy)
+- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonSerializerOptions,System.Text.Json.Serialization.JsonConverter[])
+  name: Json(object, JsonSerializerOptions, params JsonConverter[])
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_JsonSerializerOptions_System_Text_Json_Serialization_JsonConverter___
+  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.JsonSerializerOptions,System.Text.Json.Serialization.JsonConverter[])
+  name.vb: Json(Object, JsonSerializerOptions, ParamArray JsonConverter())
+  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(object, System.Text.Json.JsonSerializerOptions, params System.Text.Json.Serialization.JsonConverter[])
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(Object, System.Text.Json.JsonSerializerOptions, ParamArray System.Text.Json.Serialization.JsonConverter())
+  nameWithType: ObjectExtensions.Json(object, JsonSerializerOptions, params JsonConverter[])
+  nameWithType.vb: ObjectExtensions.Json(Object, JsonSerializerOptions, ParamArray JsonConverter())
 - uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.Serialization.JsonConverter[])
   name: Json(object, params JsonConverter[])
   href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_Serialization_JsonConverter___
@@ -3353,6 +3478,15 @@ references:
   fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(Object, ParamArray System.Text.Json.Serialization.JsonConverter())
   nameWithType: ObjectExtensions.Json(object, params JsonConverter[])
   nameWithType.vb: ObjectExtensions.Json(Object, ParamArray JsonConverter())
+- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.Utf8JsonWriter,System.Text.Json.JsonNamingPolicy)
+  name: Json(object, Utf8JsonWriter, JsonNamingPolicy)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_System_Object_System_Text_Json_Utf8JsonWriter_System_Text_Json_JsonNamingPolicy_
+  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(System.Object,System.Text.Json.Utf8JsonWriter,System.Text.Json.JsonNamingPolicy)
+  name.vb: Json(Object, Utf8JsonWriter, JsonNamingPolicy)
+  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(object, System.Text.Json.Utf8JsonWriter, System.Text.Json.JsonNamingPolicy)
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json(Object, System.Text.Json.Utf8JsonWriter, System.Text.Json.JsonNamingPolicy)
+  nameWithType: ObjectExtensions.Json(object, Utf8JsonWriter, JsonNamingPolicy)
+  nameWithType.vb: ObjectExtensions.Json(Object, Utf8JsonWriter, JsonNamingPolicy)
 - uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json*
   name: Json
   href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Json_
@@ -3360,22 +3494,6 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Json
   nameWithType: ObjectExtensions.Json
-- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.ToSanitizedObjectText(System.Object,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)
-  name: ToSanitizedObjectText(object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
-  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_ToSanitizedObjectText_System_Object_SystemLibrary_Common_Framework_Extensions_ObjectSanitizedFormat_SystemLibrary_Common_Framework_Extensions_ObjectSanitizedFormatOptions_
-  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.ToSanitizedObjectText(System.Object,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)
-  name.vb: ToSanitizedObjectText(Object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
-  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.ToSanitizedObjectText(object, SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat, SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)
-  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.ToSanitizedObjectText(Object, SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat, SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)
-  nameWithType: ObjectExtensions.ToSanitizedObjectText(object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
-  nameWithType.vb: ObjectExtensions.ToSanitizedObjectText(Object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
-- uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.ToSanitizedObjectText*
-  name: ToSanitizedObjectText
-  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_ToSanitizedObjectText_
-  commentId: Overload:SystemLibrary.Common.Framework.Extensions.ObjectExtensions.ToSanitizedObjectText
-  isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.ToSanitizedObjectText
-  nameWithType: ObjectExtensions.ToSanitizedObjectText
 - uid: SystemLibrary.Common.Framework.Extensions.ObjectExtensions.Xml(System.Object)
   name: Xml(object)
   href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectExtensions_Xml_System_Object_
@@ -3452,6 +3570,44 @@ references:
   commentId: F:SystemLibrary.Common.Framework.Extensions.ObjectFormatterOptions.StartLevel
   fullName: SystemLibrary.Common.Framework.Extensions.ObjectFormatterOptions.StartLevel
   nameWithType: ObjectFormatterOptions.StartLevel
+- uid: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions
+  name: ObjectNativeExtensions
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.html
+  commentId: T:SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions
+  fullName: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions
+  nameWithType: ObjectNativeExtensions
+- uid: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.AsEnumArray*
+  name: AsEnumArray
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectNativeExtensions_AsEnumArray_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.AsEnumArray
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.AsEnumArray
+  nameWithType: ObjectNativeExtensions.AsEnumArray
+- uid: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.AsEnumArray``1(System.Object[])
+  name: AsEnumArray<TEnum>(object[])
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectNativeExtensions_AsEnumArray__1_System_Object___
+  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.AsEnumArray``1(System.Object[])
+  name.vb: AsEnumArray(Of TEnum)(Object())
+  fullName: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.AsEnumArray<TEnum>(object[])
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.AsEnumArray(Of TEnum)(Object())
+  nameWithType: ObjectNativeExtensions.AsEnumArray<TEnum>(object[])
+  nameWithType.vb: ObjectNativeExtensions.AsEnumArray(Of TEnum)(Object())
+- uid: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.ToSanitizedObjectText(System.Object,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)
+  name: ToSanitizedObjectText(object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectNativeExtensions_ToSanitizedObjectText_System_Object_SystemLibrary_Common_Framework_Extensions_ObjectSanitizedFormat_SystemLibrary_Common_Framework_Extensions_ObjectSanitizedFormatOptions_
+  commentId: M:SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.ToSanitizedObjectText(System.Object,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat,SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)
+  name.vb: ToSanitizedObjectText(Object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
+  fullName: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.ToSanitizedObjectText(object, SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat, SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.ToSanitizedObjectText(Object, SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat, SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions)
+  nameWithType: ObjectNativeExtensions.ToSanitizedObjectText(object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
+  nameWithType.vb: ObjectNativeExtensions.ToSanitizedObjectText(Object, ObjectSanitizedFormat, ObjectSanitizedFormatOptions)
+- uid: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.ToSanitizedObjectText*
+  name: ToSanitizedObjectText
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.html#SystemLibrary_Common_Framework_Extensions_ObjectNativeExtensions_ToSanitizedObjectText_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.ToSanitizedObjectText
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.ToSanitizedObjectText
+  nameWithType: ObjectNativeExtensions.ToSanitizedObjectText
 - uid: SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat
   name: ObjectSanitizedFormat
   href: apidocs/SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat.html
@@ -3711,6 +3867,19 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.EndsWith
   nameWithType: StringBuilderExtensions.EndsWith
+- uid: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFastFingerprint(System.Text.StringBuilder)
+  name: GetFastFingerprint(StringBuilder)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.html#SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetFastFingerprint_System_Text_StringBuilder_
+  commentId: M:SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFastFingerprint(System.Text.StringBuilder)
+  fullName: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFastFingerprint(System.Text.StringBuilder)
+  nameWithType: StringBuilderExtensions.GetFastFingerprint(StringBuilder)
+- uid: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFastFingerprint*
+  name: GetFastFingerprint
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.html#SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetFastFingerprint_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFastFingerprint
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFastFingerprint
+  nameWithType: StringBuilderExtensions.GetFastFingerprint
 - uid: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFingerprint(System.Text.StringBuilder)
   name: GetFingerprint(StringBuilder)
   href: apidocs/SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.html#SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetFingerprint_System_Text_StringBuilder_
@@ -3724,22 +3893,6 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFingerprint
   nameWithType: StringBuilderExtensions.GetFingerprint
-- uid: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetSampledKey(System.Text.StringBuilder,System.String)
-  name: GetSampledKey(StringBuilder, string)
-  href: apidocs/SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.html#SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetSampledKey_System_Text_StringBuilder_System_String_
-  commentId: M:SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetSampledKey(System.Text.StringBuilder,System.String)
-  name.vb: GetSampledKey(StringBuilder, String)
-  fullName: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetSampledKey(System.Text.StringBuilder, string)
-  fullName.vb: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetSampledKey(System.Text.StringBuilder, String)
-  nameWithType: StringBuilderExtensions.GetSampledKey(StringBuilder, string)
-  nameWithType.vb: StringBuilderExtensions.GetSampledKey(StringBuilder, String)
-- uid: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetSampledKey*
-  name: GetSampledKey
-  href: apidocs/SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.html#SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetSampledKey_
-  commentId: Overload:SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetSampledKey
-  isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetSampledKey
-  nameWithType: StringBuilderExtensions.GetSampledKey
 - uid: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.HtmlDecodeQuotes(System.Text.StringBuilder,System.Collections.Generic.Dictionary{System.String,System.String})
   name: HtmlDecodeQuotes(StringBuilder, Dictionary<string, string>)
   href: apidocs/SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.html#SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_HtmlDecodeQuotes_System_Text_StringBuilder_System_Collections_Generic_Dictionary_System_String_System_String__
@@ -3862,6 +4015,130 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.TrimStart
   nameWithType: StringBuilderExtensions.TrimStart
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions
+  name: TExtensions
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html
+  commentId: T:SystemLibrary.Common.Framework.Extensions.TExtensions
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions
+  nameWithType: TExtensions
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.FillDictionaryObject*
+  name: FillDictionaryObject
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_FillDictionaryObject_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.TExtensions.FillDictionaryObject
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.FillDictionaryObject
+  nameWithType: TExtensions.FillDictionaryObject
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.FillDictionaryObject``1(``0,System.Collections.Generic.IDictionary{System.String,System.Object},SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions)
+  name: FillDictionaryObject<T>(T, IDictionary<string, object>, ToDictionaryOptions)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_FillDictionaryObject__1___0_System_Collections_Generic_IDictionary_System_String_System_Object__SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_
+  commentId: M:SystemLibrary.Common.Framework.Extensions.TExtensions.FillDictionaryObject``1(``0,System.Collections.Generic.IDictionary{System.String,System.Object},SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions)
+  name.vb: FillDictionaryObject(Of T)(T, IDictionary(Of String, Object), ToDictionaryOptions)
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.FillDictionaryObject<T>(T, System.Collections.Generic.IDictionary<string, object>, SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions)
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.TExtensions.FillDictionaryObject(Of T)(T, System.Collections.Generic.IDictionary(Of String, Object), SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions)
+  nameWithType: TExtensions.FillDictionaryObject<T>(T, IDictionary<string, object>, TExtensions.ToDictionaryOptions)
+  nameWithType.vb: TExtensions.FillDictionaryObject(Of T)(T, IDictionary(Of String, Object), TExtensions.ToDictionaryOptions)
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.GetFingerprint*
+  name: GetFingerprint
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_GetFingerprint_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.TExtensions.GetFingerprint
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.GetFingerprint
+  nameWithType: TExtensions.GetFingerprint
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.GetFingerprint``1(``0,System.Type[],System.Func{System.Object,System.Type,System.UInt64})
+  name: GetFingerprint<T>(T, Type[], Func<object, Type, ulong>)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_GetFingerprint__1___0_System_Type___System_Func_System_Object_System_Type_System_UInt64__
+  commentId: M:SystemLibrary.Common.Framework.Extensions.TExtensions.GetFingerprint``1(``0,System.Type[],System.Func{System.Object,System.Type,System.UInt64})
+  name.vb: GetFingerprint(Of T)(T, Type(), Func(Of Object, Type, ULong))
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.GetFingerprint<T>(T, System.Type[], System.Func<object, System.Type, ulong>)
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.TExtensions.GetFingerprint(Of T)(T, System.Type(), System.Func(Of Object, System.Type, ULong))
+  nameWithType: TExtensions.GetFingerprint<T>(T, Type[], Func<object, Type, ulong>)
+  nameWithType.vb: TExtensions.GetFingerprint(Of T)(T, Type(), Func(Of Object, Type, ULong))
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.GetSampledKey*
+  name: GetSampledKey
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_GetSampledKey_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.TExtensions.GetSampledKey
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.GetSampledKey
+  nameWithType: TExtensions.GetSampledKey
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.GetSampledKey``1(``0,System.String,System.Type[],System.Func{System.Object,System.Type,System.UInt64})
+  name: GetSampledKey<T>(T, string, Type[], Func<object, Type, ulong>)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_GetSampledKey__1___0_System_String_System_Type___System_Func_System_Object_System_Type_System_UInt64__
+  commentId: M:SystemLibrary.Common.Framework.Extensions.TExtensions.GetSampledKey``1(``0,System.String,System.Type[],System.Func{System.Object,System.Type,System.UInt64})
+  name.vb: GetSampledKey(Of T)(T, String, Type(), Func(Of Object, Type, ULong))
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.GetSampledKey<T>(T, string, System.Type[], System.Func<object, System.Type, ulong>)
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.TExtensions.GetSampledKey(Of T)(T, String, System.Type(), System.Func(Of Object, System.Type, ULong))
+  nameWithType: TExtensions.GetSampledKey<T>(T, string, Type[], Func<object, Type, ulong>)
+  nameWithType.vb: TExtensions.GetSampledKey(Of T)(T, String, Type(), Func(Of Object, Type, ULong))
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryObject*
+  name: ToDictionaryObject
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryObject_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryObject
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryObject
+  nameWithType: TExtensions.ToDictionaryObject
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryObject``1(``0,SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions)
+  name: ToDictionaryObject<T>(T, ToDictionaryOptions)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryObject__1___0_SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_
+  commentId: M:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryObject``1(``0,SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions)
+  name.vb: ToDictionaryObject(Of T)(T, ToDictionaryOptions)
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryObject<T>(T, SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions)
+  fullName.vb: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryObject(Of T)(T, SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions)
+  nameWithType: TExtensions.ToDictionaryObject<T>(T, TExtensions.ToDictionaryOptions)
+  nameWithType.vb: TExtensions.ToDictionaryObject(Of T)(T, TExtensions.ToDictionaryOptions)
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions
+  name: TExtensions.ToDictionaryOptions
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html
+  commentId: T:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions
+  nameWithType: TExtensions.ToDictionaryOptions
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.ExcludedPropertyNames
+  name: ExcludedPropertyNames
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_ExcludedPropertyNames
+  commentId: F:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.ExcludedPropertyNames
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.ExcludedPropertyNames
+  nameWithType: TExtensions.ToDictionaryOptions.ExcludedPropertyNames
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.IncludeNullValues
+  name: IncludeNullValues
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_IncludeNullValues
+  commentId: F:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.IncludeNullValues
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.IncludeNullValues
+  nameWithType: TExtensions.ToDictionaryOptions.IncludeNullValues
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.MaxDepth
+  name: MaxDepth
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_MaxDepth
+  commentId: F:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.MaxDepth
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.MaxDepth
+  nameWithType: TExtensions.ToDictionaryOptions.MaxDepth
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.MaxMemberCount
+  name: MaxMemberCount
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_MaxMemberCount
+  commentId: F:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.MaxMemberCount
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.MaxMemberCount
+  nameWithType: TExtensions.ToDictionaryOptions.MaxMemberCount
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.Recursive
+  name: Recursive
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_Recursive
+  commentId: F:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.Recursive
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.Recursive
+  nameWithType: TExtensions.ToDictionaryOptions.Recursive
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.TryTypeConverter
+  name: TryTypeConverter
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_TryTypeConverter
+  commentId: F:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.TryTypeConverter
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.TryTypeConverter
+  nameWithType: TExtensions.ToDictionaryOptions.TryTypeConverter
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.UseCamelCase
+  name: UseCamelCase
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_UseCamelCase
+  commentId: F:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.UseCamelCase
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.UseCamelCase
+  nameWithType: TExtensions.ToDictionaryOptions.UseCamelCase
+- uid: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.UseEnumsValues
+  name: UseEnumsValues
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html#SystemLibrary_Common_Framework_Extensions_TExtensions_ToDictionaryOptions_UseEnumsValues
+  commentId: F:SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.UseEnumsValues
+  fullName: SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.UseEnumsValues
+  nameWithType: TExtensions.ToDictionaryOptions.UseEnumsValues
 - uid: SystemLibrary.Common.Framework.Extensions.TypeExtensions
   name: TypeExtensions
   href: apidocs/SystemLibrary.Common.Framework.Extensions.TypeExtensions.html
@@ -4040,6 +4317,19 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.Extensions.TypeExtensions.IsNumberType
   nameWithType: TypeExtensions.IsNumberType
+- uid: SystemLibrary.Common.Framework.Extensions.TypeExtensions.IsSequence(System.Type)
+  name: IsSequence(Type)
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TypeExtensions.html#SystemLibrary_Common_Framework_Extensions_TypeExtensions_IsSequence_System_Type_
+  commentId: M:SystemLibrary.Common.Framework.Extensions.TypeExtensions.IsSequence(System.Type)
+  fullName: SystemLibrary.Common.Framework.Extensions.TypeExtensions.IsSequence(System.Type)
+  nameWithType: TypeExtensions.IsSequence(Type)
+- uid: SystemLibrary.Common.Framework.Extensions.TypeExtensions.IsSequence*
+  name: IsSequence
+  href: apidocs/SystemLibrary.Common.Framework.Extensions.TypeExtensions.html#SystemLibrary_Common_Framework_Extensions_TypeExtensions_IsSequence_
+  commentId: Overload:SystemLibrary.Common.Framework.Extensions.TypeExtensions.IsSequence
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.Extensions.TypeExtensions.IsSequence
+  nameWithType: TypeExtensions.IsSequence
 - uid: SystemLibrary.Common.Framework.Extensions.TypeExtensions.SetStaticMember(System.Type,System.String,System.Object)
   name: SetStaticMember(Type, string, object)
   href: apidocs/SystemLibrary.Common.Framework.Extensions.TypeExtensions.html#SystemLibrary_Common_Framework_Extensions_TypeExtensions_SetStaticMember_System_Type_System_String_System_Object_
@@ -4118,6 +4408,12 @@ references:
   commentId: F:SystemLibrary.Common.Framework.FrameworkOptions.ApplicationParts
   fullName: SystemLibrary.Common.Framework.FrameworkOptions.ApplicationParts
   nameWithType: FrameworkOptions.ApplicationParts
+- uid: SystemLibrary.Common.Framework.FrameworkOptions.ServerScriptPaths
+  name: ServerScriptPaths
+  href: apidocs/SystemLibrary.Common.Framework.FrameworkOptions.html#SystemLibrary_Common_Framework_FrameworkOptions_ServerScriptPaths
+  commentId: F:SystemLibrary.Common.Framework.FrameworkOptions.ServerScriptPaths
+  fullName: SystemLibrary.Common.Framework.FrameworkOptions.ServerScriptPaths
+  nameWithType: FrameworkOptions.ServerScriptPaths
 - uid: SystemLibrary.Common.Framework.FrameworkOptions.StaticFilesClientCacheSeconds
   name: StaticFilesClientCacheSeconds
   href: apidocs/SystemLibrary.Common.Framework.FrameworkOptions.html#SystemLibrary_Common_Framework_FrameworkOptions_StaticFilesClientCacheSeconds
@@ -4840,303 +5136,3 @@ references:
   fullName.vb: SystemLibrary.Common.Framework.ShardedDictionary(Of TKey, TValue).TryUpdate
   nameWithType: ShardedDictionary<TKey, TValue>.TryUpdate
   nameWithType.vb: ShardedDictionary(Of TKey, TValue).TryUpdate
-- uid: SystemLibrary.Common.Framework.SystemType
-  name: SystemType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html
-  commentId: T:SystemLibrary.Common.Framework.SystemType
-  fullName: SystemLibrary.Common.Framework.SystemType
-  nameWithType: SystemType
-- uid: SystemLibrary.Common.Framework.SystemType.BigIntegerType
-  name: BigIntegerType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_BigIntegerType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.BigIntegerType
-  fullName: SystemLibrary.Common.Framework.SystemType.BigIntegerType
-  nameWithType: SystemType.BigIntegerType
-- uid: SystemLibrary.Common.Framework.SystemType.BoolType
-  name: BoolType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_BoolType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.BoolType
-  fullName: SystemLibrary.Common.Framework.SystemType.BoolType
-  nameWithType: SystemType.BoolType
-- uid: SystemLibrary.Common.Framework.SystemType.BoolTypeNullable
-  name: BoolTypeNullable
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_BoolTypeNullable
-  commentId: F:SystemLibrary.Common.Framework.SystemType.BoolTypeNullable
-  fullName: SystemLibrary.Common.Framework.SystemType.BoolTypeNullable
-  nameWithType: SystemType.BoolTypeNullable
-- uid: SystemLibrary.Common.Framework.SystemType.ByteArrayType
-  name: ByteArrayType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_ByteArrayType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.ByteArrayType
-  fullName: SystemLibrary.Common.Framework.SystemType.ByteArrayType
-  nameWithType: SystemType.ByteArrayType
-- uid: SystemLibrary.Common.Framework.SystemType.ByteType
-  name: ByteType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_ByteType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.ByteType
-  fullName: SystemLibrary.Common.Framework.SystemType.ByteType
-  nameWithType: SystemType.ByteType
-- uid: SystemLibrary.Common.Framework.SystemType.CharType
-  name: CharType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_CharType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.CharType
-  fullName: SystemLibrary.Common.Framework.SystemType.CharType
-  nameWithType: SystemType.CharType
-- uid: SystemLibrary.Common.Framework.SystemType.CompilerGeneratedAttributeType
-  name: CompilerGeneratedAttributeType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_CompilerGeneratedAttributeType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.CompilerGeneratedAttributeType
-  fullName: SystemLibrary.Common.Framework.SystemType.CompilerGeneratedAttributeType
-  nameWithType: SystemType.CompilerGeneratedAttributeType
-- uid: SystemLibrary.Common.Framework.SystemType.DateTimeOffsetType
-  name: DateTimeOffsetType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DateTimeOffsetType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DateTimeOffsetType
-  fullName: SystemLibrary.Common.Framework.SystemType.DateTimeOffsetType
-  nameWithType: SystemType.DateTimeOffsetType
-- uid: SystemLibrary.Common.Framework.SystemType.DateTimeOffsetTypeNullable
-  name: DateTimeOffsetTypeNullable
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DateTimeOffsetTypeNullable
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DateTimeOffsetTypeNullable
-  fullName: SystemLibrary.Common.Framework.SystemType.DateTimeOffsetTypeNullable
-  nameWithType: SystemType.DateTimeOffsetTypeNullable
-- uid: SystemLibrary.Common.Framework.SystemType.DateTimeType
-  name: DateTimeType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DateTimeType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DateTimeType
-  fullName: SystemLibrary.Common.Framework.SystemType.DateTimeType
-  nameWithType: SystemType.DateTimeType
-- uid: SystemLibrary.Common.Framework.SystemType.DateTimeTypeNullable
-  name: DateTimeTypeNullable
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DateTimeTypeNullable
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DateTimeTypeNullable
-  fullName: SystemLibrary.Common.Framework.SystemType.DateTimeTypeNullable
-  nameWithType: SystemType.DateTimeTypeNullable
-- uid: SystemLibrary.Common.Framework.SystemType.DecimalType
-  name: DecimalType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DecimalType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DecimalType
-  fullName: SystemLibrary.Common.Framework.SystemType.DecimalType
-  nameWithType: SystemType.DecimalType
-- uid: SystemLibrary.Common.Framework.SystemType.DelegateType
-  name: DelegateType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DelegateType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DelegateType
-  fullName: SystemLibrary.Common.Framework.SystemType.DelegateType
-  nameWithType: SystemType.DelegateType
-- uid: SystemLibrary.Common.Framework.SystemType.DictionaryGenericType
-  name: DictionaryGenericType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DictionaryGenericType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DictionaryGenericType
-  fullName: SystemLibrary.Common.Framework.SystemType.DictionaryGenericType
-  nameWithType: SystemType.DictionaryGenericType
-- uid: SystemLibrary.Common.Framework.SystemType.DoubleType
-  name: DoubleType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DoubleType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DoubleType
-  fullName: SystemLibrary.Common.Framework.SystemType.DoubleType
-  nameWithType: SystemType.DoubleType
-- uid: SystemLibrary.Common.Framework.SystemType.DoubleTypeNullable
-  name: DoubleTypeNullable
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_DoubleTypeNullable
-  commentId: F:SystemLibrary.Common.Framework.SystemType.DoubleTypeNullable
-  fullName: SystemLibrary.Common.Framework.SystemType.DoubleTypeNullable
-  nameWithType: SystemType.DoubleTypeNullable
-- uid: SystemLibrary.Common.Framework.SystemType.EnumTextAttributeType
-  name: EnumTextAttributeType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_EnumTextAttributeType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.EnumTextAttributeType
-  fullName: SystemLibrary.Common.Framework.SystemType.EnumTextAttributeType
-  nameWithType: SystemType.EnumTextAttributeType
-- uid: SystemLibrary.Common.Framework.SystemType.EnumValueAttributeType
-  name: EnumValueAttributeType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_EnumValueAttributeType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.EnumValueAttributeType
-  fullName: SystemLibrary.Common.Framework.SystemType.EnumValueAttributeType
-  nameWithType: SystemType.EnumValueAttributeType
-- uid: SystemLibrary.Common.Framework.SystemType.ExceptionType
-  name: ExceptionType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_ExceptionType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.ExceptionType
-  fullName: SystemLibrary.Common.Framework.SystemType.ExceptionType
-  nameWithType: SystemType.ExceptionType
-- uid: SystemLibrary.Common.Framework.SystemType.ExpandoObjectType
-  name: ExpandoObjectType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_ExpandoObjectType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.ExpandoObjectType
-  fullName: SystemLibrary.Common.Framework.SystemType.ExpandoObjectType
-  nameWithType: SystemType.ExpandoObjectType
-- uid: SystemLibrary.Common.Framework.SystemType.FloatType
-  name: FloatType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_FloatType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.FloatType
-  fullName: SystemLibrary.Common.Framework.SystemType.FloatType
-  nameWithType: SystemType.FloatType
-- uid: SystemLibrary.Common.Framework.SystemType.GuidType
-  name: GuidType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_GuidType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.GuidType
-  fullName: SystemLibrary.Common.Framework.SystemType.GuidType
-  nameWithType: SystemType.GuidType
-- uid: SystemLibrary.Common.Framework.SystemType.HalfType
-  name: HalfType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_HalfType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.HalfType
-  fullName: SystemLibrary.Common.Framework.SystemType.HalfType
-  nameWithType: SystemType.HalfType
-- uid: SystemLibrary.Common.Framework.SystemType.ICollectionGenericType
-  name: ICollectionGenericType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_ICollectionGenericType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.ICollectionGenericType
-  fullName: SystemLibrary.Common.Framework.SystemType.ICollectionGenericType
-  nameWithType: SystemType.ICollectionGenericType
-- uid: SystemLibrary.Common.Framework.SystemType.ICollectionType
-  name: ICollectionType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_ICollectionType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.ICollectionType
-  fullName: SystemLibrary.Common.Framework.SystemType.ICollectionType
-  nameWithType: SystemType.ICollectionType
-- uid: SystemLibrary.Common.Framework.SystemType.IDictionaryGenericType
-  name: IDictionaryGenericType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_IDictionaryGenericType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.IDictionaryGenericType
-  fullName: SystemLibrary.Common.Framework.SystemType.IDictionaryGenericType
-  nameWithType: SystemType.IDictionaryGenericType
-- uid: SystemLibrary.Common.Framework.SystemType.IDictionaryType
-  name: IDictionaryType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_IDictionaryType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.IDictionaryType
-  fullName: SystemLibrary.Common.Framework.SystemType.IDictionaryType
-  nameWithType: SystemType.IDictionaryType
-- uid: SystemLibrary.Common.Framework.SystemType.IListGenericType
-  name: IListGenericType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_IListGenericType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.IListGenericType
-  fullName: SystemLibrary.Common.Framework.SystemType.IListGenericType
-  nameWithType: SystemType.IListGenericType
-- uid: SystemLibrary.Common.Framework.SystemType.IListType
-  name: IListType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_IListType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.IListType
-  fullName: SystemLibrary.Common.Framework.SystemType.IListType
-  nameWithType: SystemType.IListType
-- uid: SystemLibrary.Common.Framework.SystemType.Int16Type
-  name: Int16Type
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_Int16Type
-  commentId: F:SystemLibrary.Common.Framework.SystemType.Int16Type
-  fullName: SystemLibrary.Common.Framework.SystemType.Int16Type
-  nameWithType: SystemType.Int16Type
-- uid: SystemLibrary.Common.Framework.SystemType.Int16TypeNullable
-  name: Int16TypeNullable
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_Int16TypeNullable
-  commentId: F:SystemLibrary.Common.Framework.SystemType.Int16TypeNullable
-  fullName: SystemLibrary.Common.Framework.SystemType.Int16TypeNullable
-  nameWithType: SystemType.Int16TypeNullable
-- uid: SystemLibrary.Common.Framework.SystemType.Int64Type
-  name: Int64Type
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_Int64Type
-  commentId: F:SystemLibrary.Common.Framework.SystemType.Int64Type
-  fullName: SystemLibrary.Common.Framework.SystemType.Int64Type
-  nameWithType: SystemType.Int64Type
-- uid: SystemLibrary.Common.Framework.SystemType.Int64TypeNullable
-  name: Int64TypeNullable
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_Int64TypeNullable
-  commentId: F:SystemLibrary.Common.Framework.SystemType.Int64TypeNullable
-  fullName: SystemLibrary.Common.Framework.SystemType.Int64TypeNullable
-  nameWithType: SystemType.Int64TypeNullable
-- uid: SystemLibrary.Common.Framework.SystemType.IntArrayType
-  name: IntArrayType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_IntArrayType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.IntArrayType
-  fullName: SystemLibrary.Common.Framework.SystemType.IntArrayType
-  nameWithType: SystemType.IntArrayType
-- uid: SystemLibrary.Common.Framework.SystemType.IntType
-  name: IntType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_IntType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.IntType
-  fullName: SystemLibrary.Common.Framework.SystemType.IntType
-  nameWithType: SystemType.IntType
-- uid: SystemLibrary.Common.Framework.SystemType.IntTypeNullable
-  name: IntTypeNullable
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_IntTypeNullable
-  commentId: F:SystemLibrary.Common.Framework.SystemType.IntTypeNullable
-  fullName: SystemLibrary.Common.Framework.SystemType.IntTypeNullable
-  nameWithType: SystemType.IntTypeNullable
-- uid: SystemLibrary.Common.Framework.SystemType.KeyValuePairType
-  name: KeyValuePairType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_KeyValuePairType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.KeyValuePairType
-  fullName: SystemLibrary.Common.Framework.SystemType.KeyValuePairType
-  nameWithType: SystemType.KeyValuePairType
-- uid: SystemLibrary.Common.Framework.SystemType.ListGenericType
-  name: ListGenericType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_ListGenericType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.ListGenericType
-  fullName: SystemLibrary.Common.Framework.SystemType.ListGenericType
-  nameWithType: SystemType.ListGenericType
-- uid: SystemLibrary.Common.Framework.SystemType.NullableType
-  name: NullableType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_NullableType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.NullableType
-  fullName: SystemLibrary.Common.Framework.SystemType.NullableType
-  nameWithType: SystemType.NullableType
-- uid: SystemLibrary.Common.Framework.SystemType.ObjectType
-  name: ObjectType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_ObjectType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.ObjectType
-  fullName: SystemLibrary.Common.Framework.SystemType.ObjectType
-  nameWithType: SystemType.ObjectType
-- uid: SystemLibrary.Common.Framework.SystemType.StringBuilderType
-  name: StringBuilderType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_StringBuilderType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.StringBuilderType
-  fullName: SystemLibrary.Common.Framework.SystemType.StringBuilderType
-  nameWithType: SystemType.StringBuilderType
-- uid: SystemLibrary.Common.Framework.SystemType.StringType
-  name: StringType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_StringType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.StringType
-  fullName: SystemLibrary.Common.Framework.SystemType.StringType
-  nameWithType: SystemType.StringType
-- uid: SystemLibrary.Common.Framework.SystemType.TimeSpanType
-  name: TimeSpanType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_TimeSpanType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.TimeSpanType
-  fullName: SystemLibrary.Common.Framework.SystemType.TimeSpanType
-  nameWithType: SystemType.TimeSpanType
-- uid: SystemLibrary.Common.Framework.SystemType.TimeSpanTypeNullable
-  name: TimeSpanTypeNullable
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_TimeSpanTypeNullable
-  commentId: F:SystemLibrary.Common.Framework.SystemType.TimeSpanTypeNullable
-  fullName: SystemLibrary.Common.Framework.SystemType.TimeSpanTypeNullable
-  nameWithType: SystemType.TimeSpanTypeNullable
-- uid: SystemLibrary.Common.Framework.SystemType.TupleType
-  name: TupleType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_TupleType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.TupleType
-  fullName: SystemLibrary.Common.Framework.SystemType.TupleType
-  nameWithType: SystemType.TupleType
-- uid: SystemLibrary.Common.Framework.SystemType.UInt16Type
-  name: UInt16Type
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_UInt16Type
-  commentId: F:SystemLibrary.Common.Framework.SystemType.UInt16Type
-  fullName: SystemLibrary.Common.Framework.SystemType.UInt16Type
-  nameWithType: SystemType.UInt16Type
-- uid: SystemLibrary.Common.Framework.SystemType.UInt64Type
-  name: UInt64Type
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_UInt64Type
-  commentId: F:SystemLibrary.Common.Framework.SystemType.UInt64Type
-  fullName: SystemLibrary.Common.Framework.SystemType.UInt64Type
-  nameWithType: SystemType.UInt64Type
-- uid: SystemLibrary.Common.Framework.SystemType.UIntType
-  name: UIntType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_UIntType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.UIntType
-  fullName: SystemLibrary.Common.Framework.SystemType.UIntType
-  nameWithType: SystemType.UIntType
-- uid: SystemLibrary.Common.Framework.SystemType.UriType
-  name: UriType
-  href: apidocs/SystemLibrary.Common.Framework.SystemType.html#SystemLibrary_Common_Framework_SystemType_UriType
-  commentId: F:SystemLibrary.Common.Framework.SystemType.UriType
-  fullName: SystemLibrary.Common.Framework.SystemType.UriType
-  nameWithType: SystemType.UriType

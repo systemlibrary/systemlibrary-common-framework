@@ -109,7 +109,7 @@
 <p>Use <code>SystemType.IntType</code> instead of <code>typeof(int)</code> in hot paths — the cached instance avoids repeated type resolution overhead. Particularly useful in reflection-heavy code called frequently.</p>
 </div>
 <h2 id="usage">Usage</h2>
-<pre><code class="lang-csharp">if(type == SystemType.IntType)
+<pre><code class="lang-csharp">if(type == typeof(int))
 { 
 	... 
 }

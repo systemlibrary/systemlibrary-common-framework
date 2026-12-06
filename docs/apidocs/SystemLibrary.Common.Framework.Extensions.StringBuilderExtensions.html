@@ -276,12 +276,25 @@ sb.EndsWith("world", true);  // true</code></pre>
           </div>
       </div>
       <div class="class-member">
-              <div class="summary-wrapper">
-                <div class="markdown level0 summary-content summary-show-inline">
-    <p>Returns a fast 64-bit fingerprint of the string, or 0 if it is null or empty</p>
+        
 
-                </div>
-              </div>
+          <h3 id="SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetFastFingerprint_System_Text_StringBuilder_" data-uid="SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFastFingerprint(System.Text.StringBuilder)">
+              <span class='member-static'>static </span>
+
+              <span class="member-returntype">
+    ulong
+              </span>
+
+              <span class="member-name">
+    GetFastFingerprint(StringBuilder)
+              </span>
+          </h3>
+
+
+          <div class="doc-toggles">
+          </div>
+      </div>
+      <div class="class-member">
         
 
           <h3 id="SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetFingerprint_System_Text_StringBuilder_" data-uid="SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFingerprint(System.Text.StringBuilder)">
@@ -298,74 +311,6 @@ sb.EndsWith("world", true);  // true</code></pre>
 
 
           <div class="doc-toggles">
-                <div class="example-wrapper">
-                  <button class="btn btn-sm btn-outline-secondary example-toggle" onclick="toggleSection(this)">▼ Example</button>
-                  <div class="markdown level0 example-content" style="display:none">
-                    <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
-    <pre><code class="lang-csharp">var a = new StringBuilder("Hello World").GetFingerprint();
-var b = new StringBuilder("Hello World").GetFingerprint();
-// a == b</code></pre>
-
-                  </div>
-                </div>
-                <div class="remarks-wrapper">
-                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
-                  <div class="markdown level0 remarks-content" style="display:none">
-                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
-    <p>Texts over 1023 chars are sampled, so a small edit in large texts may give the same fingerpint.<br/>Not a cryptographic hash, and not suitable for security purposes.<br/>The value depends on the machine's byte order, so don't compare stored fingerprints between little-endian and big-endian machines.</p>
-
-                  </div>
-                </div>
-
-          </div>
-      </div>
-      <div class="class-member">
-              <div class="summary-wrapper">
-                <div class="markdown level0 summary-content summary-show-inline">
-    <p>Returns a short key for the text, with a prefix if given, or just the prefix if the text is null or empty</p>
-
-                </div>
-              </div>
-        
-
-          <h3 id="SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetSampledKey_System_Text_StringBuilder_System_String_" data-uid="SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetSampledKey(System.Text.StringBuilder,System.String)">
-              <span class='member-static'>static </span>
-
-              <span class="member-returntype">
-    string
-              </span>
-
-              <span class="member-name">
-    GetSampledKey(StringBuilder, string)
-              </span>
-          </h3>
-
-
-          <div class="doc-toggles">
-                <div class="example-wrapper">
-                  <button class="btn btn-sm btn-outline-secondary example-toggle" onclick="toggleSection(this)">▼ Example</button>
-                  <div class="markdown level0 example-content" style="display:none">
-                    <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
-    <pre><code class="lang-csharp">var key = new StringBuilder("Hello World").GetSampledKey("cmp-");</code></pre>
-
-                  </div>
-                </div>
-                <div class="remarks-wrapper">
-                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
-                  <div class="markdown level0 remarks-content" style="display:none">
-                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
-    <p>The same text always gives the same key, so it can be used for cache keys and rendering id's, etc.<br/>Not a cryptographic hash, and not suitable for security purposes.<br/>Output length varies by input size.</p>
-<ul>
-<li>Input ≤ 11 chars: returns up to 11 chars</li>
-<li>Input ≤ 32 chars: returns up to 13 chars</li>
-<li>Input ≤ 64 chars: returns up to 15 chars</li>
-<li>Input &gt; 64 chars: returns up to 21 chars
-Texts over 1023 chars are sampled, so a small edit in large texts may give the same key.</li>
-</ul>
-
-                  </div>
-                </div>
-
           </div>
       </div>
       <div class="class-member">

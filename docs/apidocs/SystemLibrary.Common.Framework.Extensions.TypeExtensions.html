@@ -96,7 +96,7 @@
   <div class="markdown summary" style="position:relative;">
   <p>Extension methods for Type.</p>
 
-  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.net/Extensions/TypeExtensions/TypeExtensions.cs/#L9"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.net/Extensions/TypeExtensions/TypeExtensions.cs/#L11"><i class="bi bi-code-slash"></i></a>
   </div>
 
   <div class="doc-toggles">
@@ -111,6 +111,12 @@
 
 
 
+
+      <div class="class-member">
+
+
+
+      </div>
 
       <div class="class-member">
 
@@ -594,7 +600,7 @@ typeof(List&lt;Car&gt;).IsDictionary();               // false</code></pre>
       <div class="class-member">
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
-    <p>Returns true if the type is an array or a <code>List&lt;T&gt;</code></p>
+    <p>Returns true if the type is an array, a <code>List&lt;T&gt;</code> or an <code>IList&lt;T&gt;</code></p>
 
                 </div>
               </div>
@@ -618,9 +624,10 @@ typeof(List&lt;Car&gt;).IsDictionary();               // false</code></pre>
                   <button class="btn btn-sm btn-outline-secondary example-toggle" onclick="toggleSection(this)">▼ Example</button>
                   <div class="markdown level0 example-content" style="display:none">
                     <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
-    <pre><code class="lang-csharp">typeof(List&lt;Car&gt;).IsListOrArray(); // true
-typeof(Car[]).IsListOrArray();          // true
-typeof(Car).IsListOrArray();            // false</code></pre>
+    <pre><code class="lang-csharp">typeof(List&lt;Car&gt;).IsListOrArray();   // true
+typeof(IList&lt;Car&gt;).IsListOrArray();  // true
+typeof(Car[]).IsListOrArray();            // true
+typeof(Car).IsListOrArray();              // false</code></pre>
 
                   </div>
                 </div>
@@ -628,7 +635,7 @@ typeof(Car).IsListOrArray();            // false</code></pre>
                   <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
                   <div class="markdown level0 remarks-content" style="display:none">
                     <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
-    <p>Other collections such as <code>IList&lt;T&gt;</code>, <code>HashSet&lt;T&gt;</code> and dictionaries return false.</p>
+    <p>Other collections such as <code>HashSet&lt;T&gt;</code>, <code>IEnumerable&lt;T&gt;</code> and dictionaries return false. Use <b>IsSequence</b> to match those too.</p>
 
                   </div>
                 </div>
@@ -706,6 +713,51 @@ typeof(int?).IsNumberType(); // false</code></pre>
                   <div class="markdown level0 remarks-content" style="display:none">
                     <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
     <p>int, uint, long, ulong, short, ushort, byte, sbyte, float, double and decimal. Nullable versions return false.</p>
+
+                  </div>
+                </div>
+
+          </div>
+      </div>
+      <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Returns true if the type is a list, array or other collection of items, and false for strings, value types and dictionaries</p>
+
+                </div>
+              </div>
+        
+
+          <h3 id="SystemLibrary_Common_Framework_Extensions_TypeExtensions_IsSequence_System_Type_" data-uid="SystemLibrary.Common.Framework.Extensions.TypeExtensions.IsSequence(System.Type)">
+              <span class='member-static'>static </span>
+
+              <span class="member-returntype">
+    bool
+              </span>
+
+              <span class="member-name">
+    IsSequence(Type)
+              </span>
+          </h3>
+
+
+          <div class="doc-toggles">
+                <div class="example-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary example-toggle" onclick="toggleSection(this)">▼ Example</button>
+                  <div class="markdown level0 example-content" style="display:none">
+                    <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
+    <pre><code class="lang-csharp">typeof(List&lt;Car&gt;).IsSequence();         // true
+typeof(HashSet&lt;Car&gt;).IsSequence();      // true
+typeof(string).IsSequence();                // false
+typeof(Dictionary&lt;string, Car&gt;).IsSequence(); // false</code></pre>
+
+                  </div>
+                </div>
+                <div class="remarks-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
+                  <div class="markdown level0 remarks-content" style="display:none">
+                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
+    <p>Any reference type that implements <code>IEnumerable</code> counts, such as <code>HashSet&lt;T&gt;</code>, <code>IEnumerable&lt;T&gt;</code> and <code>Queue&lt;T&gt;</code>.<br/>Use <b>IsListOrArray</b> to match only <code>List&lt;T&gt;</code> and arrays.</p>
 
                   </div>
                 </div>

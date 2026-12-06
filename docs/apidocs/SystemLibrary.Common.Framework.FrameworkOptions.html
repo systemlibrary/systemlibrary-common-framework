@@ -180,6 +180,34 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
 
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
+    <p>Enables loading of V8 engine</p>
+<p>- does not load babel nor react, so your build must come with a React version and the already transpiled files for Node (basically "dist" folder)</p>
+<p>Example might be:</p>
+<p>~/static/dist/packages.js</p>
+<p>~/static/dist/main.js</p>
+
+                </div>
+              </div>
+
+          <span class="member-line">
+            <span class="member-type">
+      string[]
+              </span>
+
+              <span class="member-name">
+      ServerScriptPaths
+              </span>
+          </span>
+          <div class="doc-toggles">
+        </div>
+
+
+      </div>
+
+      <div class="class-member">
+
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
     <p>Cache-Control max-age in seconds for static file responses, default 604800 (7 days)</p>
 
                 </div>
@@ -773,6 +801,8 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
       </div>
 
 
+      <div class="class-member">
+      </div>
       <div class="class-member">
       </div>
       <div class="class-member">

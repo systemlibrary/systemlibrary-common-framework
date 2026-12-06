@@ -348,6 +348,34 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.yml",
+      "output": {
+        ".html": {
+          "relative_path": "apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SystemLibrary.Common.Framework.App.JavaScriptResult",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "apidocs/SystemLibrary.Common.Framework.App.JavascriptResultOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SystemLibrary.Common.Framework.App.JavascriptResultOptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "apidocs/SystemLibrary.Common.Framework.App.OutputCachePolicy.yml",
       "output": {
         ".html": {
@@ -880,6 +908,20 @@
     },
     {
       "type": "ManagedReference",
+      "source_relative_path": "apidocs/SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "apidocs/SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions",
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.ObjectNativeExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for objects.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
       "source_relative_path": "apidocs/SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat.yml",
       "output": {
         ".html": {
@@ -947,6 +989,34 @@
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions",
       "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for StringBuilder.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions",
+      "Summary": null
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.yml",
+      "output": {
+        ".html": {
+          "relative_path": "apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "SystemLibrary.Common.Framework.Extensions.TExtensions",
+      "Summary": null
     },
     {
       "type": "ManagedReference",
@@ -1118,20 +1188,6 @@
     },
     {
       "type": "ManagedReference",
-      "source_relative_path": "apidocs/SystemLibrary.Common.Framework.SystemType.yml",
-      "output": {
-        ".html": {
-          "relative_path": "apidocs/SystemLibrary.Common.Framework.SystemType.html"
-        }
-      },
-      "version": "",
-      "Uid": null,
-      "IsMRef": true,
-      "Title": "SystemLibrary.Common.Framework.SystemType",
-      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.SystemType.yml\" sourcestartlinenumber=\"1\">Cached <code>Type</code> instances for common system types</p>\n"
-    },
-    {
-      "type": "ManagedReference",
       "source_relative_path": "apidocs/SystemLibrary.Common.Framework.yml",
       "output": {
         ".html": {
@@ -1148,11 +1204,11 @@
       "type": "Toc",
       "source_relative_path": "apidocs/toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "apidocs/toc.json"
-        },
         ".html": {
           "relative_path": "apidocs/toc.html"
+        },
+        ".json": {
+          "relative_path": "apidocs/toc.json"
         }
       },
       "version": ""
@@ -1531,11 +1587,11 @@
       "type": "Toc",
       "source_relative_path": "systemlibrary.common.framework/docs/toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "toc.json"
-        },
         ".html": {
           "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
         }
       },
       "version": ""
