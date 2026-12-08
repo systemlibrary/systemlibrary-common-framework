@@ -181,15 +181,15 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.OnAccessDenied
   nameWithType: BaseFilterAttribute.OnAccessDenied
-- uid: SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue(System.String,System.String)
-  name: RequestHasValidHeaderValue(string, string)
-  href: apidocs/SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.html#SystemLibrary_Common_Framework_App_Attributes_BaseFilterAttribute_RequestHasValidHeaderValue_System_String_System_String_
-  commentId: M:SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue(System.String,System.String)
-  name.vb: RequestHasValidHeaderValue(String, String)
-  fullName: SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue(string, string)
-  fullName.vb: SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue(String, String)
-  nameWithType: BaseFilterAttribute.RequestHasValidHeaderValue(string, string)
-  nameWithType.vb: BaseFilterAttribute.RequestHasValidHeaderValue(String, String)
+- uid: SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue(System.String,System.String,System.Boolean)
+  name: RequestHasValidHeaderValue(string, string, bool)
+  href: apidocs/SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.html#SystemLibrary_Common_Framework_App_Attributes_BaseFilterAttribute_RequestHasValidHeaderValue_System_String_System_String_System_Boolean_
+  commentId: M:SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue(System.String,System.String,System.Boolean)
+  name.vb: RequestHasValidHeaderValue(String, String, Boolean)
+  fullName: SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue(string, string, bool)
+  fullName.vb: SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue(String, String, Boolean)
+  nameWithType: BaseFilterAttribute.RequestHasValidHeaderValue(string, string, bool)
+  nameWithType.vb: BaseFilterAttribute.RequestHasValidHeaderValue(String, String, Boolean)
 - uid: SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.RequestHasValidHeaderValue*
   name: RequestHasValidHeaderValue
   href: apidocs/SystemLibrary.Common.Framework.App.Attributes.BaseFilterAttribute.html#SystemLibrary_Common_Framework_App_Attributes_BaseFilterAttribute_RequestHasValidHeaderValue_
