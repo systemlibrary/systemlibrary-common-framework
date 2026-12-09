@@ -974,7 +974,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.Extensions.StreamExtensions",
-      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.StreamExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods on Stream for deserialization.</p>\n"
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.StreamExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for streams.</p>\n"
     },
     {
       "type": "ManagedReference",
