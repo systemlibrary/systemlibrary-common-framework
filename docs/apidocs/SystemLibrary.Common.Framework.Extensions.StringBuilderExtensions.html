@@ -276,6 +276,12 @@ sb.EndsWith("world", true);  // true</code></pre>
           </div>
       </div>
       <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Returns a fast 64-bit fingerprint of the StringBuilder content.</p>
+
+                </div>
+              </div>
         
 
           <h3 id="SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetFastFingerprint_System_Text_StringBuilder_" data-uid="SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFastFingerprint(System.Text.StringBuilder)">
@@ -292,9 +298,32 @@ sb.EndsWith("world", true);  // true</code></pre>
 
 
           <div class="doc-toggles">
+                <div class="example-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary example-toggle" onclick="toggleSection(this)">▼ Example</button>
+                  <div class="markdown level0 example-content" style="display:none">
+                    <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
+    <pre><code class="lang-csharp">var fingerprint = new StringBuilder("hello").GetFastFingerprint();</code></pre>
+
+                  </div>
+                </div>
+                <div class="remarks-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
+                  <div class="markdown level0 remarks-content" style="display:none">
+                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
+    <p>Long inputs are sampled in blocks across the text instead of processing every character. Changes to unsampled text may not change the fingerprint.</p>
+
+                  </div>
+                </div>
+
           </div>
       </div>
       <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Returns a 64-bit fingerprint of the StringBuilder content.</p>
+
+                </div>
+              </div>
         
 
           <h3 id="SystemLibrary_Common_Framework_Extensions_StringBuilderExtensions_GetFingerprint_System_Text_StringBuilder_" data-uid="SystemLibrary.Common.Framework.Extensions.StringBuilderExtensions.GetFingerprint(System.Text.StringBuilder)">
@@ -311,6 +340,14 @@ sb.EndsWith("world", true);  // true</code></pre>
 
 
           <div class="doc-toggles">
+                <div class="example-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary example-toggle" onclick="toggleSection(this)">▼ Example</button>
+                  <div class="markdown level0 example-content" style="display:none">
+                    <span class="example-close" onclick="toggleSection(this.closest('.example-wrapper').querySelector('.example-toggle'))">✕</span>
+    <pre><code class="lang-csharp">var fingerprint = new StringBuilder("hello").GetFingerprint();</code></pre>
+
+                  </div>
+                </div>
           </div>
       </div>
       <div class="class-member">

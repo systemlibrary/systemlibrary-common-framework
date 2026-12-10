@@ -932,7 +932,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat",
-      "Summary": null
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormat.yml\" sourcestartlinenumber=\"1\">Determines whether sanitized output is formatted as plain text or JSON.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -946,7 +946,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions",
-      "Summary": null
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.ObjectSanitizedFormatOptions.yml\" sourcestartlinenumber=\"1\">Options that control which object members are included in sanitized output.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -974,7 +974,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.Extensions.StreamExtensions",
-      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.StreamExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for streams.</p>\n"
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.StreamExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods on Stream for deserialization.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1002,7 +1002,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions",
-      "Summary": null
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.TExtensions.ToDictionaryOptions.yml\" sourcestartlinenumber=\"1\">Configures how an object is converted into a dictionary.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -1142,7 +1142,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.LogMessage",
-      "Summary": null
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.LogMessage.yml\" sourcestartlinenumber=\"1\">Represents a log entry and its associated context.</p>\n"
     },
     {
       "type": "ManagedReference",

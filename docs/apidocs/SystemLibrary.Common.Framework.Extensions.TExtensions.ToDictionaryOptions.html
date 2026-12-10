@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="TExtensions.ToDictionaryOptions | System Library Common Framework ">
       
-      
+      <meta name="description" content="Configures how an object is converted into a dictionary.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -93,6 +93,12 @@
   </div>
 
 
+  <div class="markdown summary" style="position:relative;">
+  <p>Configures how an object is converted into a dictionary.</p>
+
+  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.net/Extensions/TExtensions/ToDictionaryObject/ToDictionaryOptions.cs/#L8"><i class="bi bi-code-slash"></i></a>
+  </div>
+
   <div class="doc-toggles">
 
   </div>
@@ -108,6 +114,12 @@
 
       <div class="class-member">
 
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Member names to omit from the converted dictionary.</p>
+
+                </div>
+              </div>
 
           <span class="member-line">
             ???
@@ -132,6 +144,12 @@
 
       <div class="class-member">
 
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Whether members with null values are included in the dictionary.</p>
+
+                </div>
+              </div>
 
           <span class="member-line">
             ???
@@ -156,6 +174,12 @@
 
       <div class="class-member">
 
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Maximum depth for recursively converting nested objects.</p>
+
+                </div>
+              </div>
 
           <span class="member-line">
             ???
@@ -180,6 +204,12 @@
 
       <div class="class-member">
 
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Maximum number of members to include in the converted dictionary.</p>
+
+                </div>
+              </div>
 
           <span class="member-line">
             ???
@@ -204,6 +234,12 @@
 
       <div class="class-member">
 
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Whether nested complex objects are recursively converted.</p>
+
+                </div>
+              </div>
 
           <span class="member-line">
             ???
@@ -221,6 +257,15 @@
             ???
           </span>
           <div class="doc-toggles">
+                <div class="remarks-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
+                  <div class="markdown level0 remarks-content" style="display:none">
+                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
+    <p>When true, nested complex objects are converted into dictionaries, including complex objects inside collections; scalar values remain unchanged.<br/>When false, nested complex objects remain as their original references.<br/>Dictionary values are kept as-is, and <code>IPrincipal</code> and <code>IdentityUser</code> are converted regardless of this setting.</p>
+
+                  </div>
+                </div>
+
         </div>
 
 
@@ -228,6 +273,12 @@
 
       <div class="class-member">
 
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Optional callback that can handle, skip, or defer a member value to the default conversion.<br/>Return <code>(true, value)</code> to use the converted value, <code>(false, value)</code> to use the default conversion, or <code>(null, value)</code> to skip the member.</p>
+
+                </div>
+              </div>
 
           <span class="member-line">
             ???
@@ -252,6 +303,12 @@
 
       <div class="class-member">
 
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Whether converted member names use camel case.</p>
+
+                </div>
+              </div>
 
           <span class="member-line">
             ???
@@ -276,6 +333,12 @@
 
       <div class="class-member">
 
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Whether enum values use their configured <code>EnumValue</code> value.</p>
+
+                </div>
+              </div>
 
           <span class="member-line">
             ???
