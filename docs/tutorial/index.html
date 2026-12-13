@@ -104,23 +104,23 @@
 }
 </code></pre>
 <ol start="3">
-<li></li>
+<li>Create <code>Properties/launchSettings.json</code> with this launch profile:</li>
 </ol>
-<p>Create a 'Properties/launchSettings.json' file that defines the launch profile
-{
-&quot;$schema&quot;: &quot;http://json.schemastore.org/launchsettings.json&quot;,
-&quot;profiles&quot;: {
-&quot;Kestrel&quot;: {
-&quot;commandName&quot;: &quot;Project&quot;,
-&quot;dotnetRunMessages&quot;: false,
-&quot;launchBrowser&quot;: true,
-&quot;applicationUrl&quot;: &quot;http://localhost:5010&quot;,
-&quot;environmentVariables&quot;: {
-&quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;
+<pre><code class="lang-json">{
+  &quot;$schema&quot;: &quot;http://json.schemastore.org/launchsettings.json&quot;,
+  &quot;profiles&quot;: {
+    &quot;Kestrel&quot;: {
+      &quot;commandName&quot;: &quot;Project&quot;,
+      &quot;dotnetRunMessages&quot;: false,
+      &quot;launchBrowser&quot;: true,
+      &quot;applicationUrl&quot;: &quot;http://localhost:5010&quot;,
+      &quot;environmentVariables&quot;: {
+        &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;
+      }
+    }
+  }
 }
-}
-}
-}</p>
+</code></pre>
 <hr>
 <h2 id="chapter-1-setup">Chapter 1: Setup</h2>
 <p>Choose one of the four startup approaches depending on how much control you need.</p>
@@ -205,7 +205,7 @@ app.Run();
 <pre><code class="lang-csharp">var options = new FrameworkOptions
 {
     UseDeveloperPage = true,
-    UseHttpsRedirection = false
+    UseHttpsRedirectionPort = 5011
 };
 </code></pre>
 <h3 id="public-framework-interfaces-3">Public framework interfaces (3)</h3>
@@ -220,28 +220,34 @@ Example: <code>ILogWriter</code> – implement it to control where log messages 
 Log.Warning(any);
 </code></pre>
 <p>Messages are queued and written on a background thread.</p>
+<p>Without a custom writer, the built-in standard writer writes to <code>Console.Out</code>.</p>
 <p><strong>appsettings.json:</strong></p>
 <pre><code class="lang-json">{
   &quot;systemLibraryCommonFramework&quot;: {
     &quot;log&quot;: {
-      &quot;level&quot;: &quot;Warning&quot;, // optional, defaults to Logging:LogLevel:Default
+      &quot;level&quot;: &quot;Warning&quot;,
       &quot;format&quot;: &quot;Text&quot;
     }
   }
 }
 </code></pre>
 <h3 id="ilogwriter"><code>ILogWriter</code></h3>
-<p>Implement the interface to control where messages go, without an implementation all log methods goes to stderr and stdout by default.</p>
-<pre><code class="lang-csharp">public class LogWriter : ILogWriter
+<p>Implement the interface to control where messages go.</p>
+<pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
+
+public class LogWriter : ILogWriter
 {
-    public void Write(LogLevel level, string message)
+    public void Write(LogMessage message)
     {
-        Console.WriteLine(message);
+        Console.WriteLine(message.Message);
     }
 }
 </code></pre>
 <p>Register it as a singleton:</p>
-<pre><code class="lang-csharp">public class Hooks : IFrameworkHooks
+<pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
+using SystemLibrary.Common.Framework.App;
+
+public class Hooks : IFrameworkHooks
 {
     public void OnConfigureServices(IServiceCollection services, EnvironmentType env)
     {
@@ -254,13 +260,18 @@ Log.Warning(any);
 <p>Controllers can live alongside their views in feature folders and the framework will discover those paths automatically.</p>
 <p>We will put controller and view in the same folder.</p>
 <p>Add <code>~/Content/Home/HomeController.cs</code>:</p>
-<pre><code class="lang-csharp">public class HomeController : Controller
+<p>For this demo project, the root namespace is <code>TutorialApp</code>. Replace it with your project's root namespace.</p>
+<pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
+
+namespace TutorialApp.Content;
+
+public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        Log.Error(&quot;Hello home controller &quot; + DateTime.Now);
+        Log.Error(&quot;Hello home controller last hit at: &quot; + DateTime.Now);
 
-        object model = &quot;Hello world &quot; + DateTime.Now;
+        object model = &quot;Hello home controller last hit at: &quot; + DateTime.Now;
 
         return View(model);
     }
@@ -306,10 +317,13 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 }
 </code></pre>
 <p>Add <code>~/Configs/PokemonConfig.cs</code>:</p>
-<pre><code class="lang-csharp">public class PokemonConfig : Config&lt;PokemonConfig&gt;
+<pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
+using SystemLibrary.Common.Framework.App;
+
+public class PokemonConfig : Config&lt;PokemonConfig&gt;
 {
-    public string Url { get; set; }
-    public int CacheDuration { get; set; }
+    public string Url { get; set; } = string.Empty;
+    public CacheDuration CacheDuration { get; set; }
 }
 </code></pre>
 <h3 id="usage">Usage</h3>
@@ -317,7 +331,10 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 </code></pre>
 <h2 id="chapter-7-api-controllers">Chapter 7: Api Controllers</h2>
 <p>Add <code>~/Api/PokemonApiController.cs</code></p>
-<pre><code class="lang-csharp">public class PokemonApiController : BaseApiController
+<pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
+using SystemLibrary.Common.Framework.App;
+
+public class PokemonApiController : BaseApiController
 {
     public IActionResult Pikachu()
     {
@@ -334,11 +351,14 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 <p>The framework adds route conventions and action matching based on controller names and namespaces.</p>
 <h2 id="chapter-8-client">Chapter 8: Client</h2>
 <p>Use the framework <code>Client</code> to execute outbound HTTP calls, which reuses the connection and has a built-in retry mechanism.</p>
-<pre><code class="lang-csharp">public class PokemonApiController : BaseApiController
+<pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
+using SystemLibrary.Common.Framework.App;
+
+public class PokemonApiController : BaseApiController
 {
     public IActionResult Pikachu()
     {
-        var url = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;
+        var url = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;;
 
         var client = new Client();
 
@@ -361,9 +381,9 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 <pre><code class="lang-csharp">public IActionResult Pikachu()
 {
     var duration = PokemonConfig.Current.CacheDuration;
-    if(duration == 0) 
+    if (duration == CacheDuration.Unset)
     {
-        duration = (int)CacheDuration.XS;
+        duration = CacheDuration.XS;
     }
 
     var name = Cache.Get(() =&gt;
@@ -393,7 +413,6 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 <p><strong>Modules:</strong></p>
 <pre><code class="lang-csharp">Assemblies // read embedded resources
 Methods // run async or in parallel
-Metrics // count function invocations and view the dashboard with a pie chart for each metric
 </code></pre>
 <p><strong>Extensions:</strong></p>
 <pre><code class="lang-csharp">ToBase64, FromBase64

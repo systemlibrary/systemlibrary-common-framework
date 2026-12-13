@@ -103,16 +103,16 @@
 <pre><code class="lang-js">dotnet add package SystemLibrary.Common.Framework
 </code></pre>
 <ol start="3">
-<li>Add <code>~/Properties/launchSettings.json</code></li>
+<li>Add <code>~/Properties/launchSettings.json</code>:</li>
 </ol>
-<pre><code>{
+<pre><code class="lang-json">{
   &quot;$schema&quot;: &quot;http://json.schemastore.org/launchsettings.json&quot;,
   &quot;profiles&quot;: {
     &quot;Kestrel&quot;: {
       &quot;commandName&quot;: &quot;Project&quot;,
       &quot;dotnetRunMessages&quot;: false,
       &quot;launchBrowser&quot;: true,
-      &quot;applicationUrl&quot;: &quot;http://localhost:5010;https://localhost:5011&quot;,
+      &quot;applicationUrl&quot;: &quot;http://localhost:5010&quot;,
       &quot;environmentVariables&quot;: {
         &quot;ASPNETCORE_ENVIRONMENT&quot;: &quot;Development&quot;
       }

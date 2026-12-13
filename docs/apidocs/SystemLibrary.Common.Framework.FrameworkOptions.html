@@ -357,7 +357,7 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
                   <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
                   <div class="markdown level0 remarks-content" style="display:none">
                     <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
-    <p>If both Brotli and Gzip are enabled, the response uses whichever the client accepts, and the framework's provider order decides when both are accepted.</p>
+    <p>If both Brotli and Gzip are enabled, the response uses whichever the client accepts, and the framework's provider order decides when both are accepted.<br/>Both Gzip and Brotli compression must be off, to use 'hot reload' in Visual Studio and while editing cshtml files</p>
 
                   </div>
                 </div>
@@ -477,7 +477,7 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
 
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
-    <p>Registers Gzip response compression services and middleware. Default: true.</p>
+    <p>Registers Gzip response compression services and middleware, default: false</p>
 
                 </div>
               </div>
@@ -492,6 +492,15 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
               </span>
           </span>
           <div class="doc-toggles">
+                <div class="remarks-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
+                  <div class="markdown level0 remarks-content" style="display:none">
+                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
+    <p>Both Gzip and Brotli compression must be off, to use 'hot reload' in Visual Studio and while editing cshtml files</p>
+
+                  </div>
+                </div>
+
         </div>
 
 
