@@ -1215,6 +1215,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "systemlibrary.common.framework/docs/advancedtutorial/index.md",
+      "output": {
+        ".html": {
+          "relative_path": "advancedtutorial/index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "systemlibrary.common.framework/docs/apidocs/index.md",
       "output": {
         ".html": {
