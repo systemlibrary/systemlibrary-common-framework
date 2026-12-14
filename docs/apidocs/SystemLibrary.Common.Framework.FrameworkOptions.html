@@ -290,6 +290,54 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
 
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
+    <p>Maximum requests per tracked untrusted user-agent key. Default 2000.<br/>Applies to production Web apps; it is not a per-IP limit.</p>
+
+                </div>
+              </div>
+
+          <span class="member-line">
+            <span class="member-type">
+      int
+              </span>
+
+              <span class="member-name">
+      UntrustedUserAgentRateLimitRequests
+              </span>
+          </span>
+          <div class="doc-toggles">
+        </div>
+
+
+      </div>
+
+      <div class="class-member">
+
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Time window in seconds for the untrusted user-agent rate limit. Default 120.</p>
+
+                </div>
+              </div>
+
+          <span class="member-line">
+            <span class="member-type">
+      int
+              </span>
+
+              <span class="member-name">
+      UntrustedUserAgentRateLimitWindowSeconds
+              </span>
+          </span>
+          <div class="doc-toggles">
+        </div>
+
+
+      </div>
+
+      <div class="class-member">
+
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
     <p>Registers authentication services and middleware. Default: true.</p>
 
                 </div>
@@ -810,6 +858,10 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
       </div>
 
 
+      <div class="class-member">
+      </div>
+      <div class="class-member">
+      </div>
       <div class="class-member">
       </div>
       <div class="class-member">

@@ -240,17 +240,24 @@ public void OnHostStarted(IHost host)
 });
 </code></pre>
 <p>This keeps origins and headers open while allowing the listed methods.</p>
-<h2 id="chapter-5-customize-rate-limiter">Chapter 5: Customize Rate Limiter</h2>
-<ul>
-<li>Adjust rate limiting.</li>
-</ul>
+<h2 id="chapter-5-customize-the-bot-rate-limit">Chapter 5: Customize the bot rate limit</h2>
+<p>The framework's existing limit applies to matched untrusted user-agent categories in production Web apps. It is not a general per-IP limit. Change its request count and time window in <code>FrameworkOptions</code>:</p>
+<pre><code class="lang-csharp">var options = new FrameworkOptions
+{
+    UntrustedUserAgentRateLimitRequests = 5_000,
+    UntrustedUserAgentRateLimitWindowSeconds = 300
+};
+
+Application.Start&lt;Hooks&gt;(AppType.Web, options);
+</code></pre>
+<p>This allows 5,000 matching requests per five-minute window; excess requests receive <code>429</code>. The defaults are 2,000 requests per 120 seconds.</p>
 <h2 id="chapter-6-customize-security">Chapter 6: Customize Security</h2>
 <ul>
 <li>Configure HTTPS (set a port, add https to launchSettings, port 5011, keep http too)</li>
 <li>Use Http to Https redirection</li>
 <li>Configure security middleware, set for instance the Security headers (CSP)</li>
 </ul>
-<h2 id="chapter-5-testing">Chapter 5: Testing</h2>
+<h2 id="chapter-7-testing">Chapter 7: Testing</h2>
 <ul>
 <li>Create a separate test project.</li>
 <li>Reference the framework testing infrastructure.</li>

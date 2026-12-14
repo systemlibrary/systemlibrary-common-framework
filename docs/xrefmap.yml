@@ -4426,6 +4426,18 @@ references:
   commentId: F:SystemLibrary.Common.Framework.FrameworkOptions.StaticRequestPaths
   fullName: SystemLibrary.Common.Framework.FrameworkOptions.StaticRequestPaths
   nameWithType: FrameworkOptions.StaticRequestPaths
+- uid: SystemLibrary.Common.Framework.FrameworkOptions.UntrustedUserAgentRateLimitRequests
+  name: UntrustedUserAgentRateLimitRequests
+  href: apidocs/SystemLibrary.Common.Framework.FrameworkOptions.html#SystemLibrary_Common_Framework_FrameworkOptions_UntrustedUserAgentRateLimitRequests
+  commentId: F:SystemLibrary.Common.Framework.FrameworkOptions.UntrustedUserAgentRateLimitRequests
+  fullName: SystemLibrary.Common.Framework.FrameworkOptions.UntrustedUserAgentRateLimitRequests
+  nameWithType: FrameworkOptions.UntrustedUserAgentRateLimitRequests
+- uid: SystemLibrary.Common.Framework.FrameworkOptions.UntrustedUserAgentRateLimitWindowSeconds
+  name: UntrustedUserAgentRateLimitWindowSeconds
+  href: apidocs/SystemLibrary.Common.Framework.FrameworkOptions.html#SystemLibrary_Common_Framework_FrameworkOptions_UntrustedUserAgentRateLimitWindowSeconds
+  commentId: F:SystemLibrary.Common.Framework.FrameworkOptions.UntrustedUserAgentRateLimitWindowSeconds
+  fullName: SystemLibrary.Common.Framework.FrameworkOptions.UntrustedUserAgentRateLimitWindowSeconds
+  nameWithType: FrameworkOptions.UntrustedUserAgentRateLimitWindowSeconds
 - uid: SystemLibrary.Common.Framework.FrameworkOptions.UseAuthentication
   name: UseAuthentication
   href: apidocs/SystemLibrary.Common.Framework.FrameworkOptions.html#SystemLibrary_Common_Framework_FrameworkOptions_UseAuthentication
