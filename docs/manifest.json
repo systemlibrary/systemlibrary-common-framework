@@ -1505,6 +1505,16 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "systemlibrary.common.framework/docs/documentation/ssr.md",
+      "output": {
+        ".html": {
+          "relative_path": "documentation/ssr.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "systemlibrary.common.framework/docs/documentation/staticfiles.md",
       "output": {
         ".html": {
