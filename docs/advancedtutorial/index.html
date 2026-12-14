@@ -91,10 +91,7 @@
 <p>This tutorial builds on the Tutorial App and covers installing a NuGet package, JavaScript server-side rendering with V8, framework hooks and custom middleware, security customization, and API testing.</p>
 <p>Each chapter builds on the previous one.</p>
 <h2 id="prerequisite">Prerequisite</h2>
-<ol>
-<li>You've followed the <a href="../install/">Installation</a> instructions</li>
-<li>You've followed the <a href="../tutorial/">Tutorial</a> guide</li>
-</ol>
+<p>You've followed the <a href="../tutorial/">Tutorial</a> guide</p>
 <hr>
 <h2 id="chapter-1-install-and-register-a-nuget-package">Chapter 1: Install and register a Nuget package</h2>
 <h3 id="install-nuget-package">Install nuget package</h3>
@@ -170,15 +167,14 @@ public class AccordionViewComponent : ViewComponent
     }
 }
 </code></pre>
-<p><code>ComponentName</code> must match the JavaScript export. The exact-case <code>Password</code> member is blacklisted; lowercase <code>password</code> is a separate additional prop that the consumer explicitly supplies. This demonstrates that consumers control the props they add; do not use a real password here.</p>
+<p><code>ComponentName</code> must match the JavaScript export. Additional props are filtered too. In this version the blacklist is case-sensitive, so <code>Password</code> is excluded while lowercase <code>password</code> passes.</p>
 <p>Render the component from <code>Content/Home/Index.cshtml</code>:</p>
 <pre><code class="lang-cshtml">@await Component.InvokeAsync(&quot;Accordion&quot;)
 </code></pre>
 <p>Run the app and visit <code>http://localhost:5010/</code> to see the server-rendered component.</p>
 <p>For the full SSR behavior, options, and blacklist details, see the <a href="https://systemlibrary.github.io/systemlibrary-common-framework/documentation/ssr.html">SSR reference documentation</a>.</p>
 <h2 id="chapter-3-framework-hooks-and-custom-middleware">Chapter 3: Framework hooks and custom middleware</h2>
-<p>Chapter 1 already showed how to register a service and middleware. Here, use the framework hooks to see when setup callbacks run and add one middleware that logs each request.</p>
-<p>Update the two existing methods in the <code>Hooks</code> class from Chapter 1 to add the <code>Log.Dump</code> calls, keeping their MiniProfiler registrations:</p>
+<p>Update <code>Hooks</code> from Chapter 1. Keep its MiniProfiler registrations:</p>
 <pre><code class="lang-csharp">public void OnConfigureServices(IServiceCollection services, EnvironmentType env)
 {
     Log.Dump(nameof(OnConfigureServices));
@@ -191,7 +187,7 @@ public void OnBeforeEndpoints(IApplicationBuilder branch, BranchType branchType,
     branch.UseMiniProfiler();
 }
 </code></pre>
-<p>Add these remaining hook methods to the same <code>Hooks</code> class:</p>
+<p>Add:</p>
 <pre><code class="lang-csharp">public void OnPipelineBegin(IApplicationBuilder branch, EnvironmentType env)
 {
     Log.Dump(nameof(OnPipelineBegin));
@@ -213,10 +209,8 @@ public void OnPipelineEnd(IApplicationBuilder branch, BranchType branchType, Env
     Log.Dump($&quot;{nameof(OnPipelineEnd)}: {branchType}&quot;);
 }
 </code></pre>
-<p><code>OnConfigureServices</code>, <code>OnPipelineBegin</code>, and the branch hooks log while the framework is building the app. The middleware registered in <code>OnPipelineBegin</code> logs once per request that reaches it; <code>await next()</code> lets the request continue through the rest of the pipeline.</p>
-<p><code>OnBeforeEndpoints</code> and <code>OnAfterEndpoints</code> run for the API and web branches. <code>OnPipelineEnd</code> is branch-specific; its <code>BranchType</code> tells you which branch is being configured. <code>OnPipelineBegin</code> runs before the framework splits requests into those branches.</p>
-<p>The hooks also provide <code>OnHostBuilding</code>, <code>OnHostBuilt</code>, and <code>OnHostStarted</code> for host lifecycle work. Those callbacks are invoked by <code>Application.Start&lt;Hooks&gt;</code> and <code>Application.StartAsync&lt;Hooks&gt;</code>; they are not automatically invoked when you build and run the host manually.</p>
-<p>To log those host events too, add these methods to <code>Hooks</code> when using <code>Application.Start&lt;Hooks&gt;</code>:</p>
+<p>Hook logs run during startup; the middleware logs per request. <code>await next()</code> continues the pipeline. <code>BranchType</code> identifies the API, web, or static branch.</p>
+<p>For host lifecycle logs, add these hooks when using <code>Application.Start&lt;Hooks&gt;</code> (manual <code>Build</code> does not invoke them):</p>
 <pre><code class="lang-csharp">public void OnHostBuilding(IHostBuilder hostBuilder)
 {
     Log.Dump(nameof(OnHostBuilding));
@@ -232,20 +226,37 @@ public void OnHostStarted(IHost host)
     Log.Dump(nameof(OnHostStarted));
 }
 </code></pre>
-<h2 id="chapter-4-security-customization">Chapter 4: Security customization</h2>
+<h2 id="chapter-4-customize-cors">Chapter 4: Customize CORS</h2>
+<p>The framework's API default allows any origin, method, and header. To exclude <code>PUT</code> from cross-origin browser requests, replace the default policy in the existing <code>OnConfigureServices</code> method in <code>Hooks</code>:</p>
+<pre><code class="lang-csharp">services.AddCors(cors =&gt;
+{
+    cors.AddDefaultPolicy(policy =&gt;
+    {
+        policy.AllowAnyOrigin();
+        policy.AllowAnyHeader();
+        // PUT is disabled, left out on purpose
+        policy.WithMethods(&quot;GET&quot;, &quot;POST&quot;, &quot;PATCH&quot;, &quot;DELETE&quot;, &quot;HEAD&quot;, &quot;OPTIONS&quot;);
+    });
+});
+</code></pre>
+<p>This keeps origins and headers open while allowing the listed methods.</p>
+<h2 id="chapter-5-customize-rate-limiter">Chapter 5: Customize Rate Limiter</h2>
 <ul>
-<li>Customize CORS policies.</li>
 <li>Adjust rate limiting.</li>
-<li>Configure security middleware.</li>
-<li>Explain which defaults are enabled and why.</li>
+</ul>
+<h2 id="chapter-6-customize-security">Chapter 6: Customize Security</h2>
+<ul>
+<li>Configure HTTPS (set a port, add https to launchSettings, port 5011, keep http too)</li>
+<li>Use Http to Https redirection</li>
+<li>Configure security middleware, set for instance the Security headers (CSP)</li>
 </ul>
 <h2 id="chapter-5-testing">Chapter 5: Testing</h2>
 <ul>
 <li>Create a separate test project.</li>
 <li>Reference the framework testing infrastructure.</li>
 <li>Create a BaseTestKestrel test.</li>
-<li>Call /api/pokemon/pikachu.</li>
-<li>Verify status code and JSON response.</li>
+<li>Call your own controller that serverside rendered 'Accordion'</li>
+<li>Verify status code and HTML response contains the text of the 'Accordion'</li>
 </ul>
 
 </article>
