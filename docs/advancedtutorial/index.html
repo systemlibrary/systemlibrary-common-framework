@@ -87,7 +87,7 @@
         <article data-uid="">
 <h1 id="advanced-tutorial">Advanced Tutorial</h1>
 
-<p>Duration: 30 minutes</p>
+<p>Duration: 60 minutes</p>
 <p>This tutorial builds on the Tutorial App and covers installing a NuGet package, JavaScript server-side rendering with V8, framework hooks and custom middleware, security customization, and API testing.</p>
 <p>Each chapter builds on the previous one.</p>
 <h2 id="prerequisite">Prerequisite</h2>
@@ -98,6 +98,7 @@
 <p>Search and install 'MiniProfiler.AspNetCore.Mvc'</p>
 <h3 id="configure-installed-package-a-service-and-a-middleware">Configure installed package, a service and a middleware</h3>
 <p>Register Mini Profiler service and before endpoints, after authentication</p>
+<p><code>Program.cs</code>:</p>
 <pre><code class="lang-csharp">public class Hooks : IFrameworkHooks
 {
     public void OnConfigureServices(IServiceCollection services, EnvironmentType env)
@@ -124,12 +125,10 @@
 };
 var builder = Application.Build&lt;Hooks&gt;(AppType.Web, options, AppHosting.Kestrel);
 </code></pre>
-<p>Set the minimum V8 engine count to 3 in <code>appsettings.json</code> (the default is 2):</p>
+<p>Add V8 node to the  <code>appsettings.json</code> node 'systemLibraryCommonFramework', to adjust the minimum engine count in, we increase it to 3, up from 2:</p>
+<p><code>appsettings.json</code>:</p>
 <pre><code class="lang-json">{
   &quot;systemLibraryCommonFramework&quot;: {
-    &quot;app&quot;: {
-      &quot;name&quot;: &quot;tutorial_webapplication&quot;
-    },
     &quot;V8&quot;: {
       &quot;MinEngineCount&quot;: 3
     }
@@ -209,7 +208,7 @@ public void OnPipelineEnd(IApplicationBuilder branch, BranchType branchType, Env
     Log.Dump($&quot;{nameof(OnPipelineEnd)}: {branchType}&quot;);
 }
 </code></pre>
-<p>Hook logs run during startup; the middleware logs per request. <code>await next()</code> continues the pipeline. <code>BranchType</code> identifies the API, web, or static branch.</p>
+<p>Hook logs run during startup; the middleware logs per request. <code>await next()</code> continues the pipeline. <code>BranchType</code> identifies the pipeline selected from the request path: with static file policy enabled, file-like paths are checked by Static first; <code>/api/...</code> paths use API; the rest use Web. It does not infer a controller's purpose, so an API controller at <code>/hello/path</code> runs in Web. Static requests do not call <code>OnBeforeEndpoints</code>.</p>
 <p>For host lifecycle logs, add these hooks when using <code>Application.Start&lt;Hooks&gt;</code> (manual <code>Build</code> does not invoke them):</p>
 <pre><code class="lang-csharp">public void OnHostBuilding(IHostBuilder hostBuilder)
 {
@@ -270,22 +269,76 @@ Application.Start&lt;Hooks&gt;(AppType.Web, options);
     {
         branch.Use(async (context, next) =&gt;
         {
-            context.Response.Headers[&quot;Content-Security-Policy&quot;] =
-                &quot;default-src 'self'; object-src 'none'; frame-ancestors 'self'&quot;;
+            context.Response.Headers[&quot;Content-Security-Policy&quot;] = &quot;default-src 'self'; object-src 'none'; frame-ancestors 'self'&quot;;
+
             await next();
         });
     }
 }
 </code></pre>
-<p>Adjust the policy for your app's scripts, styles, and other resources, then test it in a browser.</p>
+<p><code>BranchType.Web</code> means the framework selected its Web pipeline from the request path; it does not guarantee that the request is a page. An API controller outside <code>/api/</code> also runs as 'Web branch', while static requests never do.</p>
 <h2 id="chapter-7-testing">Chapter 7: Testing</h2>
-<ul>
-<li>Create a separate test project.</li>
-<li>Reference the framework testing infrastructure.</li>
-<li>Create a BaseTestKestrel test.</li>
-<li>Call your own controller that serverside rendered 'Accordion'</li>
-<li>Verify status code and HTML response contains the text of the 'Accordion'</li>
-</ul>
+<p>Create an empty MSTest project, then add the framework package and a project reference to the <code>TutorialApp</code> project:</p>
+<pre><code class="lang-powershell">dotnet new mstest -n TutorialApp.Tests
+cd TutorialApp.Tests
+dotnet add package SystemLibrary.Common.Framework
+dotnet add reference ..\TutorialApp\TutorialApp.csproj
+</code></pre>
+<p>The MSTest template creates the test project. Its project file can use the MSTest SDK:</p>
+<pre><code class="lang-xml">&lt;Project Sdk=&quot;MSTest.Sdk/4.2.1&quot;&gt;
+  &lt;PropertyGroup&gt;
+    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+    &lt;IsTestApplication&gt;true&lt;/IsTestApplication&gt;
+  &lt;/PropertyGroup&gt;
+&lt;/Project&gt;
+</code></pre>
+<p>A project reference normally brings transitive NuGet dependencies with it. Add the framework package directly too because the tests use its <code>BaseTest</code> helpers.</p>
+<p>Test the SSR rendered by the home page. Keep the route <code>/</code> and Accordion component from Chapter 2:</p>
+<pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
+using System.Net;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+[TestClass]
+public class AccordionSsrTests : BaseTestKestrel
+{
+    public AccordionSsrTests()
+    {
+        Port = 42001;
+        Options.ServerScriptPaths = [&quot;/dist/ssr.js&quot;];
+    }
+
+    [TestMethod]
+    public void Accordion__Renders_Html()
+    {
+        var response = GetControllerResponseMessage(&quot;/&quot;);
+        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+        var html = response.Content.ReadAsStringAsync().Result;
+        IsOk(html.Contains(&quot;&lt;div class=\&quot;accordion&quot;), &quot;Accordion markup was not rendered.&quot;);
+    }
+}
+</code></pre>
+<p>To check HTTP-to-HTTPS redirection, start <code>TutorialApp</code> with Chapter 6's HTTPS settings and test the running app. <code>BaseTestKestrel</code> disables redirection for its test host.</p>
+<pre><code class="lang-csharp">using System.Net;
+using System.Net.Http;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+[TestClass]
+public class HttpsRedirectTests
+{
+    [TestMethod]
+    public async Task Http__Redirects_ToPort5011()
+    {
+        using var handler = new HttpClientHandler { AllowAutoRedirect = false };
+        using var client = new HttpClient(handler);
+        using var response = await client.GetAsync(&quot;http://localhost:5010/&quot;);
+
+        Assert.AreEqual(HttpStatusCode.TemporaryRedirect, response.StatusCode);
+        Assert.AreEqual(&quot;https&quot;, response.Headers.Location?.Scheme);
+        Assert.AreEqual(5011, response.Headers.Location?.Port);
+    }
+}
+</code></pre>
 
 </article>
 
