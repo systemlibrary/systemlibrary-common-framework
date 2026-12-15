@@ -118,14 +118,24 @@
 <p>Compile and visit: http://localhost:5010/profiler</p>
 <hr>
 <h2 id="chapter-2-javascript-ssr">Chapter 2: JavaScript SSR</h2>
-<p>Create a server-side JavaScript bundle at <code>wwwroot/dist/ssr.js</code>. Register it in <code>FrameworkOptions</code>; a server script path enables V8:</p>
+<p>Let's create manually the server side component 'Accordion', which in a real application should be built from Yarn/Webpack/Vite or similar build tools, and you must then export all components that can be serverside rendered into <code>globalThis.__slcf_components</code>.</p>
+<p>Lets continue, create the file: <code>wwwroot/dist/ssr.js</code></p>
+<p><code>ssr.js</code>:</p>
+<pre><code class="lang-javascript">function Accordion(props) {
+    // props is exactly the object invoked from C#, just serialized as json
+    return '&lt;div class=&quot;accordion&quot;&gt;&lt;h2&gt;' + props.Title + '&lt;/h2&gt;&lt;p&gt;Additional prop: ' + props.password + '&lt;/p&gt;&lt;/div&gt;';
+}
+
+globalThis.__slcf_components.Accordion = Accordion;
+</code></pre>
+<p>We must specify the script bundle into the FrameworkOptions for the Framework to load <code>ssr.js</code> and then to be able to find the components during execution.</p>
 <pre><code class="lang-csharp">var options = new FrameworkOptions
 {
     ServerScriptPaths = [&quot;/dist/ssr.js&quot;]
 };
 var builder = Application.Build&lt;Hooks&gt;(AppType.Web, options, AppHosting.Kestrel);
 </code></pre>
-<p>Add V8 node to the  <code>appsettings.json</code> node 'systemLibraryCommonFramework', to adjust the minimum engine count in, we increase it to 3, up from 2:</p>
+<p>Let's also do a simple tweak of the V8 engine in <code>appsettings.json</code>. Lets just increase the minimum engine count running from 2 to 3.</p>
 <p><code>appsettings.json</code>:</p>
 <pre><code class="lang-json">{
   &quot;systemLibraryCommonFramework&quot;: {
@@ -135,15 +145,8 @@ var builder = Application.Build&lt;Hooks&gt;(AppType.Web, options, AppHosting.Ke
   }
 }
 </code></pre>
-<p>Add the component to <code>wwwroot/dist/ssr.js</code> (or to the source files used to build that bundle):</p>
-<pre><code class="lang-javascript">function Accordion(props) {
-    return '&lt;div class=&quot;accordion&quot;&gt;&lt;h2&gt;' + props.Title +
-        '&lt;/h2&gt;&lt;p&gt;Additional prop: ' + props.password + '&lt;/p&gt;&lt;/div&gt;';
-}
-
-globalThis.__slcf_components.Accordion = Accordion;
-</code></pre>
-<p>Create <code>Content/Accordions/AccordionsController.cs</code>:</p>
+<p>Create the controller that will be server side rendered when invoked.</p>
+<p><code>Content/Accordions/AccordionsController.cs</code>:</p>
 <pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
 using SystemLibrary.Common.Framework.App;
 
@@ -151,10 +154,14 @@ public class AccordionViewComponent : ViewComponent
 {
     public IViewComponentResult Invoke()
     {
-        var model = new
+        var props = new
         {
             Title = &quot;Hello from C#&quot;,
-            Password = &quot;This property is excluded&quot;
+            Password = &quot;This property is always excluded by the framework for security reasons&quot;
+        };
+
+        var additionalProps = new {
+            password = &quot;1234&quot;
         };
 
         var options = new JavascriptResultOptions
@@ -162,12 +169,21 @@ public class AccordionViewComponent : ViewComponent
             ComponentName = &quot;Accordion&quot;
         };
 
-        return new JavaScriptComponentResult(model, new { password = &quot;Demo value&quot; }, options);
+        return new JavaScriptComponentResult(props, additionalProps, options);
     }
 }
 </code></pre>
-<p><code>ComponentName</code> must match the JavaScript export. Additional props are filtered too. In this version the blacklist is case-sensitive, so <code>Password</code> is excluded while lowercase <code>password</code> passes.</p>
-<p>Render the component from <code>Content/Home/Index.cshtml</code>:</p>
+<p>Now we have all the moving parts properly set up:</p>
+<ul>
+<li>We have a bundled javascript with exported components</li>
+<li>We have registered the bundled javascript in framework options</li>
+<li>We specifically invoke the server side component 'Accordion' in our bundle, by setting explicit name of the componentname and calling new JavascriptComponentResult</li>
+</ul>
+<p>Note:
+<code>ComponentName</code> must match the JavaScript export.
+Additional properties are also filtered by name, so 'Password' do not work there either. Currently the blacklist is case sensitive so we can pass 'password' instead.</p>
+<p>Go ahead and render the component on a page.</p>
+<p><code>Content/Home/Index.cshtml</code>:</p>
 <pre><code class="lang-cshtml">@await Component.InvokeAsync(&quot;Accordion&quot;)
 </code></pre>
 <p>Run the app and visit <code>http://localhost:5010/</code> to see the server-rendered component.</p>
@@ -311,31 +327,36 @@ public class AccordionSsrTests : BaseTestKestrel
     public void Accordion__Renders_Html()
     {
         var response = GetControllerResponseMessage(&quot;/&quot;);
-        Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        IsOk(response.StatusCode, HttpStatusCode.OK);
 
         var html = response.Content.ReadAsStringAsync().Result;
         IsOk(html.Contains(&quot;&lt;div class=\&quot;accordion&quot;), &quot;Accordion markup was not rendered.&quot;);
     }
 }
 </code></pre>
-<p>To check HTTP-to-HTTPS redirection, start <code>TutorialApp</code> with Chapter 6's HTTPS settings and test the running app. <code>BaseTestKestrel</code> disables redirection for its test host.</p>
-<pre><code class="lang-csharp">using System.Net;
-using System.Net.Http;
+<p>Also verify that the framework blocks requests for sensitive files. <code>BaseTestServer</code> runs the test in-process; no app needs to be running separately.</p>
+<pre><code class="lang-csharp">using System;
+using System.Net;
+using SystemLibrary.Common.Framework;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 [TestClass]
-public class HttpsRedirectTests
+public class BlockRequestMiddlewareTests : BaseTestServer
 {
-    [TestMethod]
-    public async Task Http__Redirects_ToPort5011()
+    [TestInitialize]
+    public void Initialize()
     {
-        using var handler = new HttpClientHandler { AllowAutoRedirect = false };
-        using var client = new HttpClient(handler);
-        using var response = await client.GetAsync(&quot;http://localhost:5010/&quot;);
+        Environment.SetEnvironmentVariable(&quot;ASPNETCORE_ENVIRONMENT&quot;, &quot;Test&quot;);
+    }
 
-        Assert.AreEqual(HttpStatusCode.TemporaryRedirect, response.StatusCode);
-        Assert.AreEqual(&quot;https&quot;, response.Headers.Location?.Scheme);
-        Assert.AreEqual(5011, response.Headers.Location?.Port);
+    [TestMethod]
+    public void BlockRequest__Returns_Forbidden()
+    {
+        var appsettings = GetResponseMessage(&quot;/aPpSettiNgs.jSon&quot;);
+        IsOk(appsettings.StatusCode, HttpStatusCode.Forbidden);
+
+        var exe = GetResponseMessage(&quot;/folder1/fOLder2/nAme.ExE&quot;);
+        IsOk(exe.StatusCode, HttpStatusCode.Forbidden);
     }
 }
 </code></pre>
