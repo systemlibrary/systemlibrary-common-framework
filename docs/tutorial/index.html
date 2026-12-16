@@ -231,10 +231,10 @@ public class Hooks : IFrameworkHooks
 <p>Controllers can live alongside their views in feature folders and the framework will discover those paths automatically.</p>
 <p>We will put controller and view in the same folder.</p>
 <p>Add <code>~/Content/Home/HomeController.cs</code>:</p>
-<p>For this demo project, the root namespace is <code>TutorialApp</code>. Replace it with your project's root namespace.</p>
+<p>For this demo project, the root namespace is <code>Tutorial</code>.</p>
 <pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
 
-namespace TutorialApp.Content;
+namespace Tutorial.Content.Home;
 
 public class HomeController : Controller
 {
@@ -266,8 +266,8 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 <hr>
 <h2 id="chapter-5-static-files">Chapter 5: Static Files</h2>
 <p>All asset folders can be used as a root of the website to host assets (files).</p>
-<p>Let's create the folder <code>~/wwwroot</code> and add a image.png inside: <code>~/wwwroot/image.png</code></p>
-<p>This image is now available on url http://localhost:5010/image.png</p>
+<p>Let's create the folder <code>~/wwwroot</code> and add <code>image.svg</code> inside: <code>~/wwwroot/image.svg</code></p>
+<p>This image is now available on url http://localhost:5010/image.svg</p>
 <p>List of asset folders: &quot;wwwroot&quot;, &quot;public&quot;, &quot;static&quot;, &quot;dist&quot;, &quot;frontend&quot;, &quot;assets&quot;, &quot;files&quot; and last and probably most default one: &quot;wwwroot&quot;</p>
 <p>All files served from an asset folder are cached client side for 7 days through the header 'Cache-Control'.</p>
 <hr>
@@ -277,14 +277,14 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 <h3 id="example">Example</h3>
 <p>Add <code>~/Configs/pokemonConfig.json</code>:</p>
 <pre><code class="lang-json">{
-    &quot;url&quot;: &quot;&quot;,
+    &quot;url&quot;: &quot;https://pokeapi.co/api/v2&quot;,
     &quot;cacheDuration&quot;: 10
 }
 </code></pre>
 <p>And add transformation <code>~/Configs/PokemonConfig.Development.json</code>:</p>
 <pre><code class="lang-json">{
-    &quot;url&quot;: &quot;https://localhost:5010/api&quot;,
-    &quot;cacheDuration&quot;: 4
+    &quot;url&quot;: &quot;http://localhost:5010/api/pokemondataapi&quot;,
+    &quot;cacheDuration&quot;: 10
 }
 </code></pre>
 <p>Add <code>~/Configs/PokemonConfig.cs</code>:</p>
@@ -297,6 +297,7 @@ public class PokemonConfig : Config&lt;PokemonConfig&gt;
     public CacheDuration CacheDuration { get; set; }
 }
 </code></pre>
+<p>The Development transformation points to the local sample data endpoint added in Chapter 8, so the demo does not depend on an external API.</p>
 <h3 id="usage">Usage</h3>
 <pre><code class="lang-csharp">var url = PokemonConfig.Current.Url;
 </code></pre>
@@ -304,6 +305,8 @@ public class PokemonConfig : Config&lt;PokemonConfig&gt;
 <p>Add <code>~/Api/PokemonApiController.cs</code></p>
 <pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
 using SystemLibrary.Common.Framework.App;
+
+namespace Tutorial.Api;
 
 public class PokemonApiController : BaseApiController
 {
@@ -322,26 +325,46 @@ public class PokemonApiController : BaseApiController
 <p>The framework adds route conventions and action matching based on controller names and namespaces.</p>
 <h2 id="chapter-8-client">Chapter 8: Client</h2>
 <p>Use the framework <code>Client</code> to execute outbound HTTP calls, which reuses the connection and has a built-in retry mechanism.</p>
+<p>For a deterministic Development run, add <code>~/Api/PokemonDataApiController.cs</code>. Its explicit route provides the local data endpoint configured in Chapter 6; the normal configuration uses PokeAPI.</p>
 <pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
 using SystemLibrary.Common.Framework.App;
 
-public class PokemonApiController : BaseApiController
+namespace Tutorial.Api;
+
+[Route(&quot;api/pokemondataapi&quot;)]
+public class PokemonDataApiController : BaseApiController
 {
-    public IActionResult Pikachu()
+    [HttpGet(&quot;pokemon/{name}&quot;)]
+    public IActionResult GetPokemon(string name)
     {
-        var url = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;;
-
-        var client = new Client();
-
-        var response = client.Get&lt;dynamic&gt;(url);
-
-        // Optionally: use the client's fluent api
-        //var name = url.GetRequest&lt;dynamic&gt;().Data?.name;
-
-        var name = response.Data?.name;
-
-        return Json(&quot;Hello &quot; + name);
+        return Json(new { name });
     }
+}
+</code></pre>
+<p>Add <code>~/Api/PokemonResponse.cs</code> to deserialize the JSON response:</p>
+<pre><code class="lang-csharp">using System.Text.Json.Serialization;
+
+namespace Tutorial.Api;
+
+public class PokemonResponse
+{
+    [JsonPropertyName(&quot;name&quot;)]
+    public string Name { get; set; } = string.Empty;
+}
+</code></pre>
+<p>Replace the <code>Pikachu</code> action with a typed <code>Client</code> call:</p>
+<pre><code class="lang-csharp">public IActionResult Pikachu()
+{
+    var url = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;;
+    var client = new Client();
+    var response = client.Get&lt;PokemonResponse&gt;(url);
+
+    if (!response.IsSuccess || response.Data == null || string.IsNullOrWhiteSpace(response.Data.Name))
+    {
+        throw new InvalidOperationException(&quot;The Pokemon API request did not return a Pokemon name.&quot;);
+    }
+
+    return Json(&quot;Hello &quot; + response.Data.Name);
 }
 </code></pre>
 <h2 id="chapter-9-cache">Chapter 9: Cache</h2>
@@ -361,13 +384,15 @@ public class PokemonApiController : BaseApiController
     {
         var client = new Client();
 
-        var apiUrl = PokemonConfig.Current.Url;
+        var apiUrl = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;;
+        var response = client.Get&lt;PokemonResponse&gt;(apiUrl);
 
-        var response = client.Get&lt;dynamic&gt;(apiUrl + &quot;/pokemon/pikachu&quot;);
+        if (!response.IsSuccess || response.Data == null || string.IsNullOrWhiteSpace(response.Data.Name))
+        {
+            throw new InvalidOperationException(&quot;The Pokemon API request did not return a Pokemon name.&quot;);
+        }
 
-        var name = response.Data?.name + &quot; &quot; + DateTime.Now.Second;
-
-        return name;
+        return response.Data.Name + &quot; &quot; + DateTime.Now.Second;
     }, duration);
 
     return Json(&quot;Hello &quot; + name);

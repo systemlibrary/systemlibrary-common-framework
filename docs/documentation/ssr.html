@@ -132,15 +132,17 @@ ServerScriptPaths = [&quot;/dist/ssr.min.js&quot;]
         var model = new
         {
             Title = &quot;Hello from C# Component&quot;,
-            Password = &quot;Ignored due to the blacklist https://systemlibrary.github.io/systemlibrary-common-framework/documentation/ssr.html
+            Password = &quot;Ignored due to the framework's sensitive-property blacklist&quot;
         };
 
         var options = new JavascriptResultOptions
         {
-            ComponentName = &quot;Accordions&quot;
+            ComponentName = &quot;Accordion&quot;
         };
 
-        return new JavaScriptComponentResult(model, new { password : &quot;1234&quot; }, options: options);
+        var additionalProps = new { password = &quot;1234&quot; };
+
+        return new JavaScriptComponentResult(model, additionalProps, options);
     }
 }
 </code></pre>

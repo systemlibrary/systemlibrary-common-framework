@@ -164,7 +164,7 @@
       <div class="class-member">
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
-    <p>Called after endpoints are mapped on each branch.</p>
+    <p>Called during branch setup after endpoint mappings are added, not after a request executes.</p>
 
                 </div>
               </div>
@@ -186,7 +186,7 @@
       <div class="class-member">
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
-    <p>Called before endpoints are mapped on each branch.</p>
+    <p>Called during branch setup before endpoint mappings are added.</p>
 
                 </div>
               </div>
@@ -296,7 +296,7 @@
       <div class="class-member">
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
-    <p>Called at the start of each branch pipeline — Static, Api or Web.</p>
+    <p>Called once while registering the main pipeline, before the framework adds its Static, Api and Web branches.<br/>This is a pipeline-configuration hook, not a per-request callback.</p>
 
                 </div>
               </div>
@@ -318,7 +318,7 @@
       <div class="class-member">
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
-    <p>Called at the end of each branch pipeline.</p>
+    <p>Called at the end of registering each branch pipeline, not at the end of a request.</p>
 
                 </div>
               </div>
