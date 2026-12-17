@@ -353,6 +353,15 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
               </span>
           </span>
           <div class="doc-toggles">
+                <div class="remarks-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
+                  <div class="markdown level0 remarks-content" style="display:none">
+                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
+    <p>Converts authentication from a cookie into an identity</p>
+
+                  </div>
+                </div>
+
         </div>
 
 
@@ -377,6 +386,15 @@ services.AddFrameworkServices(AppType.Web);</code></pre>
               </span>
           </span>
           <div class="doc-toggles">
+                <div class="remarks-wrapper">
+                  <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
+                  <div class="markdown level0 remarks-content" style="display:none">
+                    <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
+    <p>Requires <a class="xref" href="SystemLibrary.Common.Framework.FrameworkOptions.html#SystemLibrary_Common_Framework_FrameworkOptions_UseAuthentication">UseAuthentication</a>; ignored when authentication is off.<br/>Allows the usage of [Authorize] attributes and throws current identity is not authorized</p>
+
+                  </div>
+                </div>
+
         </div>
 
 

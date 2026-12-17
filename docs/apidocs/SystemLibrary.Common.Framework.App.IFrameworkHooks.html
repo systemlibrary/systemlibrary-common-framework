@@ -6,7 +6,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <meta name="title" content="IFrameworkHooks | System Library Common Framework ">
       
-      <meta name="description" content="Hooks into the application startup pipeline. All methods have default empty implementations.">
+      <meta name="description" content="Callbacks the framework invokes at key moments.">
       <link rel="icon" href="../favicon.ico">
       <link rel="stylesheet" href="../public/docfx.min.css">
       <link rel="stylesheet" href="../public/main.css">
@@ -94,12 +94,21 @@
 
 
   <div class="markdown summary" style="position:relative;">
-  <p>Hooks into the application startup pipeline. All methods have default empty implementations.</p>
+  <p>Callbacks the framework invokes at key moments.</p>
 
-  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.app/IFrameworkEvents/IFrameworkEvents.cs/#L10"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.app/IFrameworkEvents/IFrameworkEvents.cs/#L12"><i class="bi bi-code-slash"></i></a>
   </div>
 
   <div class="doc-toggles">
+
+      <div class="remarks-wrapper">
+        <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
+        <div class="markdown level0 remarks-content" style="display:none">
+          <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
+    <p>All methods have default empty implementations.</p>
+
+        </div>
+      </div>
 
   </div>
 
@@ -136,75 +145,7 @@
 
       </div>
 
-      <div class="class-member">
 
-
-
-      </div>
-
-      <div class="class-member">
-
-
-
-      </div>
-
-      <div class="class-member">
-
-
-
-      </div>
-
-      <div class="class-member">
-
-
-
-      </div>
-
-
-      <div class="class-member">
-              <div class="summary-wrapper">
-                <div class="markdown level0 summary-content summary-show-inline">
-    <p>Called during branch setup after endpoint mappings are added, not after a request executes.</p>
-
-                </div>
-              </div>
-        
-
-          <h3 id="SystemLibrary_Common_Framework_App_IFrameworkHooks_OnAfterEndpoints_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_BranchType_SystemLibrary_Common_Framework_EnvironmentType_" data-uid="SystemLibrary.Common.Framework.App.IFrameworkHooks.OnAfterEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)">
-              <span class="member-returntype">void</span>
-
-
-              <span class="member-name">
-    OnAfterEndpoints(IApplicationBuilder, BranchType, EnvironmentType)
-              </span>
-          </h3>
-
-
-          <div class="doc-toggles">
-          </div>
-      </div>
-      <div class="class-member">
-              <div class="summary-wrapper">
-                <div class="markdown level0 summary-content summary-show-inline">
-    <p>Called during branch setup before endpoint mappings are added.</p>
-
-                </div>
-              </div>
-        
-
-          <h3 id="SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBeforeEndpoints_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_BranchType_SystemLibrary_Common_Framework_EnvironmentType_" data-uid="SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBeforeEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)">
-              <span class="member-returntype">void</span>
-
-
-              <span class="member-name">
-    OnBeforeEndpoints(IApplicationBuilder, BranchType, EnvironmentType)
-              </span>
-          </h3>
-
-
-          <div class="doc-toggles">
-          </div>
-      </div>
       <div class="class-member">
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
@@ -286,50 +227,6 @@
 
               <span class="member-name">
     OnHostStarted(IHost)
-              </span>
-          </h3>
-
-
-          <div class="doc-toggles">
-          </div>
-      </div>
-      <div class="class-member">
-              <div class="summary-wrapper">
-                <div class="markdown level0 summary-content summary-show-inline">
-    <p>Called once while registering the main pipeline, before the framework adds its Static, Api and Web branches.<br/>This is a pipeline-configuration hook, not a per-request callback.</p>
-
-                </div>
-              </div>
-        
-
-          <h3 id="SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineBegin_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_EnvironmentType_" data-uid="SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBegin(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.EnvironmentType)">
-              <span class="member-returntype">void</span>
-
-
-              <span class="member-name">
-    OnPipelineBegin(IApplicationBuilder, EnvironmentType)
-              </span>
-          </h3>
-
-
-          <div class="doc-toggles">
-          </div>
-      </div>
-      <div class="class-member">
-              <div class="summary-wrapper">
-                <div class="markdown level0 summary-content summary-show-inline">
-    <p>Called at the end of registering each branch pipeline, not at the end of a request.</p>
-
-                </div>
-              </div>
-        
-
-          <h3 id="SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineEnd_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_BranchType_SystemLibrary_Common_Framework_EnvironmentType_" data-uid="SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineEnd(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)">
-              <span class="member-returntype">void</span>
-
-
-              <span class="member-name">
-    OnPipelineEnd(IApplicationBuilder, BranchType, EnvironmentType)
               </span>
           </h3>
 

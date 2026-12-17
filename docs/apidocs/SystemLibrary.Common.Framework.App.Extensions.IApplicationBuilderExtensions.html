@@ -96,7 +96,7 @@
   <div class="markdown summary" style="position:relative;">
   <p>Extension methods for configuring the framework middleware pipeline on <code>IApplicationBuilder</code>.</p>
 
-  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.app/_Internal/Pipelines/WebBranch.cs/#L8"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.app/_Internal/Pipelines/StaticBranch.cs/#L6"><i class="bi bi-code-slash"></i></a>
   </div>
 
   <div class="doc-toggles">
@@ -124,11 +124,23 @@
 
       </div>
 
+      <div class="class-member">
+
+
+
+      </div>
+
 
       <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Security policy, output cache, authorization, HSTS, compression and endpoints.<br/>Must be last: endpoints terminate the pipeline.</p>
+
+                </div>
+              </div>
         
 
-          <h3 id="SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkBeginMiddlewares_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_SystemLibrary_Common_Framework_App_IFrameworkHooks_" data-uid="SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType,SystemLibrary.Common.Framework.App.IFrameworkHooks)">
+          <h3 id="SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkEndpoints_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_" data-uid="SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)">
               <span class='member-static'>static </span>
 
               <span class="member-returntype">
@@ -136,7 +148,7 @@
               </span>
 
               <span class="member-name">
-    UseFrameworkBeginMiddlewares(IApplicationBuilder, AppType, IFrameworkHooks)
+    UseFrameworkEndpoints(IApplicationBuilder, AppType)
               </span>
           </h3>
 
@@ -145,9 +157,15 @@
           </div>
       </div>
       <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Bootstrap, block request, rate limit, forwarded headers, https redirection, status code logger, developer page.<br/>Call first.</p>
+
+                </div>
+              </div>
         
 
-          <h3 id="SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkEndMiddlewares_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_SystemLibrary_Common_Framework_App_IFrameworkHooks_" data-uid="SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndMiddlewares(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType,SystemLibrary.Common.Framework.App.IFrameworkHooks)">
+          <h3 id="SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkInit_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_" data-uid="SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkInit(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)">
               <span class='member-static'>static </span>
 
               <span class="member-returntype">
@@ -155,7 +173,32 @@
               </span>
 
               <span class="member-name">
-    UseFrameworkEndMiddlewares(IApplicationBuilder, AppType, IFrameworkHooks)
+    UseFrameworkInit(IApplicationBuilder, AppType)
+              </span>
+          </h3>
+
+
+          <div class="doc-toggles">
+          </div>
+      </div>
+      <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Static files, duplicate slash removal, routing, API cors, authentication, cookie policy.<br/>Call after <a class="xref" href="SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkInit_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_">UseFrameworkInit(IApplicationBuilder, AppType)</a>.</p>
+
+                </div>
+              </div>
+        
+
+          <h3 id="SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkRouting_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_" data-uid="SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkRouting(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)">
+              <span class='member-static'>static </span>
+
+              <span class="member-returntype">
+    IApplicationBuilder
+              </span>
+
+              <span class="member-name">
+    UseFrameworkRouting(IApplicationBuilder, AppType)
               </span>
           </h3>
 

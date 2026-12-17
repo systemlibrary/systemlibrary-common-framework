@@ -108,13 +108,13 @@
         services.AddMiniProfiler();
     }
     
-    public void OnPipelineBegin(IApplicationBuilder app, EnvironmentType env)
+    public void OnPipelineBuilding(IApplicationBuilder app, EnvironmentType env)
     {   
         app.UseMiniProfiler();
     }
 }
 </code></pre>
-<p><code>OnPipelineBegin</code> runs once while the pipeline is being configured; it is not called when a request begins.</p>
+<p><code>OnPipelineBuilding</code> runs once while the pipeline is being configured; it is not called when a request begins.</p>
 <h3 id="visit-mini-profiler">Visit mini profiler</h3>
 <p>Compile and visit: http://localhost:5010/mini-profiler-resources/results-index</p>
 <hr>
@@ -191,23 +191,23 @@ The framework's sensitive-property blacklist is case-sensitive, so the <code>Pas
 <p>Run the app and visit <code>http://localhost:5010/</code> to see the server-rendered component.</p>
 <p>For the full SSR behavior, options, and blacklist details, see the <a href="https://systemlibrary.github.io/systemlibrary-common-framework/documentation/ssr.html">SSR reference documentation</a>.</p>
 <h2 id="chapter-3-framework-hooks-and-custom-middleware">Chapter 3: Framework hooks and custom middleware</h2>
-<p>Update <code>Hooks</code> from Chapter 1. Keep MiniProfiler in <code>OnPipelineBegin</code>. The hook's log runs during pipeline configuration; the middleware log runs for each request:</p>
+<p>Update <code>Hooks</code> from Chapter 1. Keep MiniProfiler in <code>OnPipelineBuilding</code>. The hook's log runs during pipeline configuration; the middleware log runs for each request:</p>
 <pre><code class="lang-csharp">public void OnConfigureServices(IServiceCollection services, EnvironmentType env)
 {
     Log.Dump($&quot;{nameof(OnConfigureServices)}: services configured&quot;);
     services.AddMiniProfiler();
 }
 
-public void OnPipelineBegin(IApplicationBuilder app, EnvironmentType env)
+public void OnPipelineBuilding(IApplicationBuilder app, EnvironmentType env)
 {
-    Log.Dump($&quot;{nameof(OnPipelineBegin)}: pipeline configuration&quot;);
+    Log.Dump($&quot;{nameof(OnPipelineBuilding)}: pipeline configuration&quot;);
     app.UseMiniProfiler();
 }
 </code></pre>
-<p>Add the request middleware to the existing <code>OnPipelineBegin</code>:</p>
-<pre><code class="lang-csharp">public void OnPipelineBegin(IApplicationBuilder app, EnvironmentType env)
+<p>Add the request middleware to the existing <code>OnPipelineBuilding</code>:</p>
+<pre><code class="lang-csharp">public void OnPipelineBuilding(IApplicationBuilder app, EnvironmentType env)
 {
-    Log.Dump($&quot;{nameof(OnPipelineBegin)}: pipeline configuration&quot;);
+    Log.Dump($&quot;{nameof(OnPipelineBuilding)}: pipeline configuration&quot;);
 
     app.Use(async (context, next) =&gt;
     {
@@ -218,17 +218,22 @@ public void OnPipelineBegin(IApplicationBuilder app, EnvironmentType env)
     app.UseMiniProfiler();
 }
 
-public void OnAfterEndpoints(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
+public void OnBeforeEndpointMapping(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
 {
-    Log.Dump($&quot;{nameof(OnAfterEndpoints)}: {branchType} (routes mapped)&quot;);
+    Log.Dump($&quot;{nameof(OnBeforeEndpointMapping)}: {branchType} (before mapping)&quot;);
 }
 
-public void OnPipelineEnd(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
+public void OnAfterEndpointMapping(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
 {
-    Log.Dump($&quot;{nameof(OnPipelineEnd)}: {branchType} (branch configured)&quot;);
+    Log.Dump($&quot;{nameof(OnAfterEndpointMapping)}: {branchType} (routes mapped)&quot;);
+}
+
+public void OnBranchPipelineConfigured(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
+{
+    Log.Dump($&quot;{nameof(OnBranchPipelineConfigured)}: {branchType} (branch configured)&quot;);
 }
 </code></pre>
-<p><code>OnPipelineBegin</code> runs once while the framework registers the main pipeline, before it adds the Static, API and Web branches. Its <code>Log.Dump</code> runs at configuration time; the log inside <code>app.Use</code> runs per request. Register MiniProfiler here so its JavaScript resources can be handled before the static-file branch. <code>OnBeforeEndpoints</code> runs after routing/authentication middleware is registered and before endpoint mapping; <code>OnAfterEndpoints</code> runs after routes are mapped while a branch is being configured—not after a request executes. <code>OnPipelineEnd</code> is the final branch-registration callback. <code>await next()</code> continues the request pipeline. <code>BranchType</code> identifies the pipeline selected from the request path: with static file policy enabled, file-like paths are checked by Static first; <code>/api/...</code> paths use API; the rest use Web. It does not infer a controller's purpose, so an API controller at <code>/hello/path</code> runs in Web. Static requests do not call the endpoint hooks.</p>
+<p><code>OnPipelineBuilding</code> runs once while the framework registers the main pipeline, before it adds the Static, API and Web branches. Its <code>Log.Dump</code> runs at configuration time; the log inside <code>app.Use</code> runs per request. Register MiniProfiler here so its JavaScript resources can be handled before the static-file branch. <code>OnBeforeEndpointMapping</code> runs after routing/authentication middleware is registered and before endpoint mapping; <code>OnAfterEndpointMapping</code> runs after routes are mapped while a branch is being configured—not after a request executes. <code>OnBranchPipelineConfigured</code> is the final branch-registration callback. <code>await next()</code> continues the request pipeline. <code>BranchType</code> identifies the pipeline selected from the request path: with static file policy enabled, file-like paths are checked by Static first; <code>/api/...</code> paths use API; the rest use Web. It does not infer a controller's purpose, so an API controller at <code>/hello/path</code> runs in Web. Static requests do not call the endpoint-mapping hooks.</p>
 <p>For host lifecycle logs, add these hooks when using <code>Application.Start&lt;Hooks&gt;</code> (manual <code>Build</code> does not invoke them):</p>
 <pre><code class="lang-csharp">public void OnHostBuilding(IHostBuilder hostBuilder)
 {
@@ -272,10 +277,10 @@ UntrustedUserAgentRateLimitWindowSeconds = 300
 <p>Set the HTTPS port in the existing <code>FrameworkOptions</code> initializer to enable HTTP-to-HTTPS redirection:</p>
 <pre><code class="lang-csharp">UseHttpsRedirectionPort = 5011
 </code></pre>
-<p>The framework's security headers are enabled by default in production. Add the Web-branch block below to the existing <code>OnBeforeEndpoints</code> method in <code>Hooks</code>; keep the MiniProfiler middleware registration in <code>OnPipelineBegin</code>. The inline-script allowance keeps the SSR bootstrap and MiniProfiler results page functional; use a nonce-based policy when deploying a stricter production CSP.</p>
-<pre><code class="lang-csharp">public void OnBeforeEndpoints(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
+<p>The framework's security headers are enabled by default in production. Add the Web-branch block below to the existing <code>OnBeforeEndpointMapping</code> method in <code>Hooks</code>; keep the MiniProfiler middleware registration in <code>OnPipelineBuilding</code>. The inline-script allowance keeps the SSR bootstrap and MiniProfiler results page functional; use a nonce-based policy when deploying a stricter production CSP.</p>
+<pre><code class="lang-csharp">public void OnBeforeEndpointMapping(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
 {
-    Log.Dump($&quot;{nameof(OnBeforeEndpoints)}: {branchType} (before mapping)&quot;);
+    Log.Dump($&quot;{nameof(OnBeforeEndpointMapping)}: {branchType} (before mapping)&quot;);
 
     if (branchType == BranchType.Web)
     {

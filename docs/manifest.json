@@ -344,7 +344,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.App.IFrameworkHooks",
-      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.yml\" sourcestartlinenumber=\"1\">Hooks into the application startup pipeline. All methods have default empty implementations.</p>\n"
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.yml\" sourcestartlinenumber=\"1\">Callbacks the framework invokes at key moments.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -974,7 +974,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "SystemLibrary.Common.Framework.Extensions.StreamExtensions",
-      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.StreamExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods on Stream for deserialization.</p>\n"
+      "Summary": "<p sourcefile=\"apidocs/SystemLibrary.Common.Framework.Extensions.StreamExtensions.yml\" sourcestartlinenumber=\"1\">Extension methods for streams.</p>\n"
     },
     {
       "type": "ManagedReference",

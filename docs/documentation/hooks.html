@@ -98,12 +98,13 @@
 <p><strong>Service hook:</strong></p>
 <pre><code>OnConfigureServices(services, env)  → called during service registration
 </code></pre>
-<p><strong>Pipeline hooks</strong> (called per branch — Web, Static, Api):</p>
-<pre><code>OnPipelineBegin    → after rate limiter and block middleware, before all others
-OnBeforeEndpoints  → called before controllers and routes are mapped
-OnAfterEndpoints   → called after controllers and routes are mapped — add extra endpoints here
-OnPipelineEnd      → after pipeline is fully built
+<p><strong>Pipeline hooks</strong> are configuration callbacks; they do not run for each request:</p>
+<pre><code>OnPipelineBuilding          → once, after common middleware is registered and before framework branches are added
+OnBeforeEndpointMapping     → API/Web branch setup, before endpoint mappings are added
+OnAfterEndpointMapping      → API/Web branch setup, after endpoint mappings are added
+OnBranchPipelineConfigured → last setup callback for each branch, including Static
 </code></pre>
+<p><code>OnPipelineBuilding</code> is the place to register middleware that must run before branch selection, such as MiniProfiler resource handling. For per-request work, add middleware there and put request-specific logging inside its delegate.</p>
 <p><strong>Host lifecycle hooks:</strong></p>
 <pre><code>OnHostBuilding  → configure host (logging, DI, etc.)
 OnHostBuilt     → read final host configuration
@@ -113,7 +114,6 @@ OnHostStarted   → app is live — perform warmup, seed data, start background 
 <ul>
 <li>All hook methods have default empty implementations — only override what you need</li>
 <li><code>IFrameworkHooks</code> is <strong>not</strong> invoked when using the Framework Extension API — use extension methods directly in that case</li>
-<li><code>OnAuthorization</code> requires both <code>UseAuthentication</code> and <code>UseAuthorization</code> to be <code>true</code> in <code>FrameworkOptions</code></li>
 </ul>
 <div class="TIP">
 <h5>Tip</h5>

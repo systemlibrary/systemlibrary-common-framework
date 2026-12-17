@@ -1309,32 +1309,45 @@ references:
   commentId: T:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions
   fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions
   nameWithType: IApplicationBuilderExtensions
-- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType,SystemLibrary.Common.Framework.App.IFrameworkHooks)
-  name: UseFrameworkBeginMiddlewares(IApplicationBuilder, AppType, IFrameworkHooks)
-  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkBeginMiddlewares_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_SystemLibrary_Common_Framework_App_IFrameworkHooks_
-  commentId: M:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType,SystemLibrary.Common.Framework.App.IFrameworkHooks)
-  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.App.AppType, SystemLibrary.Common.Framework.App.IFrameworkHooks)
-  nameWithType: IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares(IApplicationBuilder, AppType, IFrameworkHooks)
-- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares*
-  name: UseFrameworkBeginMiddlewares
-  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkBeginMiddlewares_
-  commentId: Overload:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares
+- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)
+  name: UseFrameworkEndpoints(IApplicationBuilder, AppType)
+  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkEndpoints_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_
+  commentId: M:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)
+  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.App.AppType)
+  nameWithType: IApplicationBuilderExtensions.UseFrameworkEndpoints(IApplicationBuilder, AppType)
+- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndpoints*
+  name: UseFrameworkEndpoints
+  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkEndpoints_
+  commentId: Overload:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndpoints
   isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares
-  nameWithType: IApplicationBuilderExtensions.UseFrameworkBeginMiddlewares
-- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndMiddlewares(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType,SystemLibrary.Common.Framework.App.IFrameworkHooks)
-  name: UseFrameworkEndMiddlewares(IApplicationBuilder, AppType, IFrameworkHooks)
-  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkEndMiddlewares_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_SystemLibrary_Common_Framework_App_IFrameworkHooks_
-  commentId: M:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndMiddlewares(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType,SystemLibrary.Common.Framework.App.IFrameworkHooks)
-  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndMiddlewares(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.App.AppType, SystemLibrary.Common.Framework.App.IFrameworkHooks)
-  nameWithType: IApplicationBuilderExtensions.UseFrameworkEndMiddlewares(IApplicationBuilder, AppType, IFrameworkHooks)
-- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndMiddlewares*
-  name: UseFrameworkEndMiddlewares
-  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkEndMiddlewares_
-  commentId: Overload:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndMiddlewares
+  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndpoints
+  nameWithType: IApplicationBuilderExtensions.UseFrameworkEndpoints
+- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkInit(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)
+  name: UseFrameworkInit(IApplicationBuilder, AppType)
+  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkInit_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_
+  commentId: M:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkInit(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)
+  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkInit(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.App.AppType)
+  nameWithType: IApplicationBuilderExtensions.UseFrameworkInit(IApplicationBuilder, AppType)
+- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkInit*
+  name: UseFrameworkInit
+  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkInit_
+  commentId: Overload:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkInit
   isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndMiddlewares
-  nameWithType: IApplicationBuilderExtensions.UseFrameworkEndMiddlewares
+  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkInit
+  nameWithType: IApplicationBuilderExtensions.UseFrameworkInit
+- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkRouting(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)
+  name: UseFrameworkRouting(IApplicationBuilder, AppType)
+  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkRouting_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_
+  commentId: M:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkRouting(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)
+  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkRouting(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.App.AppType)
+  nameWithType: IApplicationBuilderExtensions.UseFrameworkRouting(IApplicationBuilder, AppType)
+- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkRouting*
+  name: UseFrameworkRouting
+  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkRouting_
+  commentId: Overload:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkRouting
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkRouting
+  nameWithType: IApplicationBuilderExtensions.UseFrameworkRouting
 - uid: SystemLibrary.Common.Framework.App.Extensions.IServiceCollectionExtensions
   name: IServiceCollectionExtensions
   href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IServiceCollectionExtensions.html
@@ -1458,32 +1471,6 @@ references:
   commentId: T:SystemLibrary.Common.Framework.App.IFrameworkHooks
   fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks
   nameWithType: IFrameworkHooks
-- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnAfterEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)
-  name: OnAfterEndpoints(IApplicationBuilder, BranchType, EnvironmentType)
-  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnAfterEndpoints_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_BranchType_SystemLibrary_Common_Framework_EnvironmentType_
-  commentId: M:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnAfterEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)
-  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnAfterEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.App.BranchType, SystemLibrary.Common.Framework.EnvironmentType)
-  nameWithType: IFrameworkHooks.OnAfterEndpoints(IApplicationBuilder, BranchType, EnvironmentType)
-- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnAfterEndpoints*
-  name: OnAfterEndpoints
-  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnAfterEndpoints_
-  commentId: Overload:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnAfterEndpoints
-  isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnAfterEndpoints
-  nameWithType: IFrameworkHooks.OnAfterEndpoints
-- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBeforeEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)
-  name: OnBeforeEndpoints(IApplicationBuilder, BranchType, EnvironmentType)
-  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBeforeEndpoints_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_BranchType_SystemLibrary_Common_Framework_EnvironmentType_
-  commentId: M:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBeforeEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)
-  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBeforeEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.App.BranchType, SystemLibrary.Common.Framework.EnvironmentType)
-  nameWithType: IFrameworkHooks.OnBeforeEndpoints(IApplicationBuilder, BranchType, EnvironmentType)
-- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBeforeEndpoints*
-  name: OnBeforeEndpoints
-  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBeforeEndpoints_
-  commentId: Overload:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBeforeEndpoints
-  isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBeforeEndpoints
-  nameWithType: IFrameworkHooks.OnBeforeEndpoints
 - uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection,SystemLibrary.Common.Framework.EnvironmentType)
   name: OnConfigureServices(IServiceCollection, EnvironmentType)
   href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnConfigureServices_Microsoft_Extensions_DependencyInjection_IServiceCollection_SystemLibrary_Common_Framework_EnvironmentType_
@@ -1536,32 +1523,6 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnHostStarted
   nameWithType: IFrameworkHooks.OnHostStarted
-- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBegin(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.EnvironmentType)
-  name: OnPipelineBegin(IApplicationBuilder, EnvironmentType)
-  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineBegin_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_EnvironmentType_
-  commentId: M:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBegin(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.EnvironmentType)
-  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBegin(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.EnvironmentType)
-  nameWithType: IFrameworkHooks.OnPipelineBegin(IApplicationBuilder, EnvironmentType)
-- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBegin*
-  name: OnPipelineBegin
-  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineBegin_
-  commentId: Overload:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBegin
-  isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBegin
-  nameWithType: IFrameworkHooks.OnPipelineBegin
-- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineEnd(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)
-  name: OnPipelineEnd(IApplicationBuilder, BranchType, EnvironmentType)
-  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineEnd_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_BranchType_SystemLibrary_Common_Framework_EnvironmentType_
-  commentId: M:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineEnd(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.BranchType,SystemLibrary.Common.Framework.EnvironmentType)
-  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineEnd(Microsoft.AspNetCore.Builder.IApplicationBuilder, SystemLibrary.Common.Framework.App.BranchType, SystemLibrary.Common.Framework.EnvironmentType)
-  nameWithType: IFrameworkHooks.OnPipelineEnd(IApplicationBuilder, BranchType, EnvironmentType)
-- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineEnd*
-  name: OnPipelineEnd
-  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineEnd_
-  commentId: Overload:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineEnd
-  isSpec: "True"
-  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineEnd
-  nameWithType: IFrameworkHooks.OnPipelineEnd
 - uid: SystemLibrary.Common.Framework.App.JavaScriptResult
   name: JavaScriptResult
   href: apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html
