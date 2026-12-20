@@ -140,7 +140,7 @@ builder.ConfigureFrameworkLogging();
 
 builder.ConfigureServices((context, services) =&gt;
 {
-    services = services.AddFrameworkServices(AppType.Web, options);
+    services.AddFrameworkServices(AppType.Web, options);
 });
 
 builder = builder.ConfigureWebHostDefaults(webBuilder =&gt;
@@ -149,8 +149,9 @@ builder = builder.ConfigureWebHostDefaults(webBuilder =&gt;
 
     webBuilder.Configure(app =&gt;
     {
-        app.UseFrameworkBeginMiddlewares(AppType.Web);
-        app.UseFrameworkEndMiddlewares(AppType.Web);
+        app.UseFrameworkInit();
+        app.UseFrameworkRouting();
+        app.UseFrameworkEndpoints();
     });
 });
 
@@ -160,9 +161,9 @@ app.Run();
 </code></pre>
 <hr>
 <h2 id="chapter-2-configuration">Chapter 2: Configuration</h2>
-<p>There are three ways to configure the framework:</p>
+<p>There are three places where framework configurations exist:</p>
 <h3 id="appsettingsjson-1">appsettings.json (1)</h3>
-<p>appsettings.json for global module settings which might differ per environment, to support transformations.</p>
+<p>Global framework settings, or settings that may differ between environments, are available in appsettings.json under SystemLibraryCommonFramework.</p>
 <pre><code class="lang-json">{
   &quot;systemLibraryCommonFramework&quot;: {
     &quot;app&quot;: {
@@ -195,6 +196,7 @@ Log.Warning(any);
 <p><strong>appsettings.json:</strong></p>
 <pre><code class="lang-json">{
   &quot;systemLibraryCommonFramework&quot;: {
+    ...
     &quot;log&quot;: {
       &quot;level&quot;: &quot;Warning&quot;,
       &quot;format&quot;: &quot;Text&quot;
@@ -204,9 +206,7 @@ Log.Warning(any);
 </code></pre>
 <h3 id="ilogwriter"><code>ILogWriter</code></h3>
 <p>Implement the interface to control where messages go.</p>
-<pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
-
-public class LogWriter : ILogWriter
+<pre><code class="lang-csharp">public class LogWriter : ILogWriter
 {
     public void Write(LogMessage message)
     {
@@ -215,10 +215,7 @@ public class LogWriter : ILogWriter
 }
 </code></pre>
 <p>Register it as a singleton:</p>
-<pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
-using SystemLibrary.Common.Framework.App;
-
-public class Hooks : IFrameworkHooks
+<pre><code class="lang-csharp">public class Hooks : IFrameworkHooks
 {
     public void OnConfigureServices(IServiceCollection services, EnvironmentType env)
     {
@@ -240,16 +237,16 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        Log.Error(&quot;Hello home controller last hit at: &quot; + DateTime.Now);
+        Log.Error(&quot;HomeController invoked at: &quot; + DateTime.Now);
 
-        object model = &quot;Hello home controller last hit at: &quot; + DateTime.Now;
+        object model = &quot;HomeController invoked at: &quot; + DateTime.Now;
 
         return View(model);
     }
 }
 </code></pre>
 <p>Add <code>~/Content/Home/Index.cshtml</code></p>
-<pre><code class="lang-cshtml">@model object
+<pre><code class="lang-html">@model object
 
 &lt;h1&gt;Title: @Model.ToString()&lt;/h1&gt;
 </code></pre>
@@ -257,19 +254,20 @@ public class HomeController : Controller
 <ul>
 <li>http://localhost:5010/</li>
 <li>http://localhost:5010/Home</li>
+<li>http://localhost:5010/Home/Index</li>
 </ul>
 <div class="WARNING">
 <h5>Warning</h5>
 <p>The Home controller is registered as the default homepage, so an empty path hits our Index action too.
-If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor pages will pick up that instead.</p>
+If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor pages might pick up that instead.</p>
 </div>
 <hr>
 <h2 id="chapter-5-static-files">Chapter 5: Static Files</h2>
-<p>All asset folders can be used as a root of the website to host assets (files).</p>
-<p>Let's create the folder <code>~/wwwroot</code> and add <code>image.svg</code> inside: <code>~/wwwroot/image.svg</code></p>
-<p>This image is now available on url http://localhost:5010/image.svg</p>
-<p>List of asset folders: &quot;wwwroot&quot;, &quot;public&quot;, &quot;static&quot;, &quot;dist&quot;, &quot;frontend&quot;, &quot;assets&quot;, &quot;files&quot; and last and probably most default one: &quot;wwwroot&quot;</p>
-<p>All files served from an asset folder are cached client side for 7 days through the header 'Cache-Control'.</p>
+<p>Create an asset folder <code>~/wwwroot</code> and add a file named <code>image.svg</code>:</p>
+<pre><code class="lang-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;rect width=&quot;10&quot; height=&quot;10&quot; fill=&quot;red&quot;/&gt;&lt;/svg&gt;
+</code></pre>
+<p>The image is now available at http://localhost:5010/image.svg.</p>
+<p>The framework supports several other asset folders and files are naturally cached by the browser for 7 days. Read more: <a href="https://systemlibrary.github.io/systemlibrary-common-framework/documentation/staticfiles.html#behavior">Static Files</a>.</p>
 <hr>
 <h2 id="chapter-6-config">Chapter 6: Config</h2>
 <p>Load typed configuration from json, xml or config files automatically.</p>
