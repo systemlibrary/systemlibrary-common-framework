@@ -270,18 +270,18 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 <p>The framework supports several other asset folders and files are naturally cached by the browser for 7 days. Read more: <a href="https://systemlibrary.github.io/systemlibrary-common-framework/documentation/staticfiles.html#behavior">Static Files</a>.</p>
 <hr>
 <h2 id="chapter-6-config">Chapter 6: Config</h2>
-<p>Load typed configuration from json, xml or config files automatically.</p>
-<p>Note: files and classes are not case sensitive.</p>
+<p>Let's create a configuration with a transformation file, and load it as a type configuration class.</p>
+<p>Note: configuration files matches the class in a case insensitive manners</p>
 <h3 id="example">Example</h3>
 <p>Add <code>~/Configs/pokemonConfig.json</code>:</p>
 <pre><code class="lang-json">{
-    &quot;url&quot;: &quot;https://pokeapi.co/api/v2&quot;,
-    &quot;cacheDuration&quot;: 10
+    &quot;url&quot;: &quot;&quot;,
+    &quot;cacheDuration&quot;: 1
 }
 </code></pre>
 <p>And add transformation <code>~/Configs/PokemonConfig.Development.json</code>:</p>
 <pre><code class="lang-json">{
-    &quot;url&quot;: &quot;http://localhost:5010/api/pokemondataapi&quot;,
+    &quot;url&quot;: &quot;https://pokeapi.co/api/v2&quot;,
     &quot;cacheDuration&quot;: 10
 }
 </code></pre>
@@ -291,17 +291,18 @@ using SystemLibrary.Common.Framework.App;
 
 public class PokemonConfig : Config&lt;PokemonConfig&gt;
 {
-    public string Url { get; set; } = string.Empty;
-    public CacheDuration CacheDuration { get; set; }
+    public string Url { get; set; } = &quot;&quot;;
+    public CacheDuration CacheDuration { get; set; } = CacheDuration.S; // Defaults to 180
 }
 </code></pre>
-<p>The Development transformation points to the local sample data endpoint added in Chapter 8, so the demo does not depend on an external API.</p>
-<h3 id="usage">Usage</h3>
+<h4 id="usage">Usage</h4>
 <pre><code class="lang-csharp">var url = PokemonConfig.Current.Url;
 </code></pre>
+<hr>
 <h2 id="chapter-7-api-controllers">Chapter 7: Api Controllers</h2>
 <p>Add <code>~/Api/PokemonApiController.cs</code></p>
 <pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
+
 using SystemLibrary.Common.Framework.App;
 
 namespace Tutorial.Api;
@@ -310,63 +311,80 @@ public class PokemonApiController : BaseApiController
 {
     public IActionResult Pikachu()
     {
-        return Json(&quot;Hello Pikachu&quot;);
+        return Json(&quot;Hello Pikachu, url from config: &quot; + PokemonConfig.Current.Url);
     }
 }
 </code></pre>
-<p>Run your application, visit:</p>
+<p>Compile, run and visit:</p>
 <ul>
-<li>http://localhost:5010/api/pokemonapi/pikachu</li>
-<li>http://localhost:5010/api/pokemonapi/docs</li>
+<li>http://localhost:5010/api/pokemonapi/pikachu
+<ul>
+<li>Prints &quot;Hello Pikachu, url from config: <a href="https://pokeapi.co/api/v2%22">https://pokeapi.co/api/v2&quot;</a></li>
 </ul>
-<p>Classes inheriting <code>BaseApiController</code> routes are prefixed with <code>/api/</code>. The <code>Controller</code> suffix is always stripped, and the <code>Api</code> suffix is optional, so both <code>/api/pokemon/</code> and <code>/api/pokemonapi/</code> resolve to the same controller.</p>
-<p>The framework adds route conventions and action matching based on controller names and namespaces.</p>
+</li>
+<li>http://localhost:5010/api/pokemonapi/docs
+<ul>
+<li>Automatically generates JSON documentation for all API methods, including their HTTP routes and their arguments</li>
+</ul>
+</li>
+</ul>
+<p>API controllers are automatically routed under <code>/api/</code>, using their class and namespace names. The <code>Controller</code> suffix is removed, and <code>Api</code> is optional.</p>
+<p><a href="https://systemlibrary.github.io/systemlibrary-common-framework/documentation/controllers.html">Read more about API controllers</a></p>
+<hr>
 <h2 id="chapter-8-client">Chapter 8: Client</h2>
-<p>Use the framework <code>Client</code> to execute outbound HTTP calls, which reuses the connection and has a built-in retry mechanism.</p>
-<p>For a deterministic Development run, add <code>~/Api/PokemonDataApiController.cs</code>. Its explicit route provides the local data endpoint configured in Chapter 6; the normal configuration uses PokeAPI.</p>
-<pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
-using SystemLibrary.Common.Framework.App;
-
-namespace Tutorial.Api;
-
-[Route(&quot;api/pokemondataapi&quot;)]
-public class PokemonDataApiController : BaseApiController
-{
-    [HttpGet(&quot;pokemon/{name}&quot;)]
-    public IActionResult GetPokemon(string name)
-    {
-        return Json(new { name });
-    }
-}
-</code></pre>
-<p>Add <code>~/Api/PokemonResponse.cs</code> to deserialize the JSON response:</p>
+<p>Use the framework's <code>Client</code> module to make outbound HTTP requests.</p>
+<p>Create folder <code>~/Api/PokemonApi</code></p>
+<p>Move controller to <code>~/Api/PokemonApi/PokemonApiController.cs</code></p>
+<p>Create response class <code>~/Api/PokemonApi/PokemonApiResponse.cs</code></p>
 <pre><code class="lang-csharp">using System.Text.Json.Serialization;
 
 namespace Tutorial.Api;
 
-public class PokemonResponse
+public class PokemonApiResponse
 {
     [JsonPropertyName(&quot;name&quot;)]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; set; }
 }
 </code></pre>
-<p>Replace the <code>Pikachu</code> action with a typed <code>Client</code> call:</p>
-<pre><code class="lang-csharp">public IActionResult Pikachu()
+<p>Modify the method Pikachu in <code>~/Api/PokemonApi/PokemonApiController.cs</code>:</p>
+<pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
+
+using SystemLibrary.Common.Framework.App;
+
+// The framework adds API routes based on the controller name and namespace, for all BaseApiControllers.
+// Change from Tutorial.Api to Tutorial.Api2.PokemonWorld
+namespace Tutorial.Api2.PokemonWorld;
+
+public class PokemonApiController : BaseApiController
 {
-    var url = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;;
-    var client = new Client();
-    var response = client.Get&lt;PokemonResponse&gt;(url);
-
-    if (!response.IsSuccess || response.Data == null || string.IsNullOrWhiteSpace(response.Data.Name))
+    public IActionResult Pikachu()
     {
-        throw new InvalidOperationException(&quot;The Pokemon API request did not return a Pokemon name.&quot;);
-    }
+        // Use the configured API url
+        var url = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;;
 
-    return Json(&quot;Hello &quot; + response.Data.Name);
+        var client = new Client();
+
+        var response = client.Get&lt;PokemonApiResponse&gt;(url);
+
+        if (!response.IsSuccess || response.Data == null || string.IsNullOrWhiteSpace(response.Data.Name))
+        {
+            throw new InvalidOperationException(&quot;The Pokemon API request did not return a Pokemon name.&quot;);
+        }
+
+        return Json(&quot;Fetched from the public pokemon api: &quot; + response.Data.Name);
+    }
 }
 </code></pre>
+<p>Compile, run and visit:</p>
+<p>Default BaseApiController convention, always available under API segment:
+- http://localhost:5010/api/pokemonapi/pikachu
+- Prints the name of the pokemon fetched from the public api</p>
+<pre><code>- http://localhost:5010/api2/pokemonworld/pokemonapi/pikachu
+    - Available by the namespace
+</code></pre>
+<hr>
 <h2 id="chapter-9-cache">Chapter 9: Cache</h2>
-<p>Three cache types available depending on your use case, in this tutorial we just go over the in-memory cache.</p>
+<p>Three cache types available depending on your use case, in this chapter we just go over the in-memory cache.</p>
 <h3 id="in-memory-cache">In-memory cache</h3>
 <p>Wraps any result in memory. Skip cache for admins by default.</p>
 <p>Navigate to <code>~/Api/PokemonApiController.cs</code></p>

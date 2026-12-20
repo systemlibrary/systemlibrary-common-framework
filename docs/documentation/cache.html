@@ -90,58 +90,29 @@
 <p>Application-level in-memory cache with built-in sharding for thread safety and scalability.</p>
 <h2 id="features">Features</h2>
 <ul>
-<li><strong>Sharded cache</strong>: 8 cache containers out of the box</li>
-<li><strong>Auto-generated key</strong>: includes namespace, class, method name, <code>IsAuthenticated</code>, user roles, and scoped variables of type <code>string</code>, <code>int</code>, <code>DateTime</code>, <code>bool</code>, or <code>enum</code></li>
+<li><strong>Sharded cache</strong>: 8 cache containers out of the box.</li>
+<li><strong>Auto-generated key</strong>: Includes namespace, class, method name, authentication state, user roles, and scoped variables.</li>
 </ul>
 <h2 id="behavior">Behavior</h2>
 <ul>
-<li><strong>Duration</strong>: 3 minutes default</li>
-<li><strong>CacheDuration</strong>: Predefined enum or any integer (seconds)</li>
-<li><strong>Capacity</strong>: 320,000 items across 8 shards (40,000 per shard, configurable)</li>
-<li><strong>Eviction</strong>: When full, 33% of items are removed via IMemoryCache eviction policy</li>
-<li><strong>Fallback [<a href="#">Pro Tier</a>]</strong>: Serves previously cached data when <code>getItem()</code> returns null or throws, for up to 3 minutes after primary expiration</li>
-<li><strong>Skip Options</strong>
+<li><strong>Duration</strong>: 3 minutes by default.</li>
+<li><strong>CacheDuration</strong>: Predefined enum or any integer (seconds).</li>
+<li><strong>Capacity</strong>: 320,000 items across 8 shards (40,000 per shard, configurable).</li>
+<li><strong>Eviction</strong>: When full, 33% of items are removed through the <code>IMemoryCache</code> eviction policy.</li>
+<li><strong>Fallback [Pro Tier]</strong>: Serves previously cached data when <code>getItem()</code> returns null or throws, for up to 3 minutes after primary expiration.</li>
+<li><strong>Skip options</strong>:
 <ul>
-<li><code>skipWhenAuthenticated</code>: Defaults to <code>false</code></li>
-<li><code>skipWhenAdmin</code>: Defaults to <code>true</code>, matches roles: <code>Admin, Admins, Administrator, Administrators, WebAdmins, CmsAdmins</code> (and lowercase variants)</li>
-<li><code>skipWhen</code>: Custom condition, return <code>true</code> to skip</li>
+<li><code>skipWhenAuthenticated</code>: Defaults to <code>false</code>.</li>
+<li><code>skipWhenAdmin</code>: Defaults to <code>true</code>. Matches roles: <code>Admin</code>, <code>Admins</code>, <code>Administrator</code>, <code>Administrators</code>, <code>WebAdmins</code>, <code>CmsAdmins</code> (including lowercase variants).</li>
+<li><code>skipWhen</code>: Custom condition. Return <code>true</code> to skip caching.</li>
 </ul>
 </li>
 </ul>
-<h4 id="response-cache">Response cache</h4>
-<pre><code class="lang-csharp"></code></pre>
-<h4 id="output-cache">Output cache</h4>
-<p>Cache entire page or controller responses, with skip support for admins and authenticated users:</p>
-<pre><code class="lang-csharp">// On a controller action:
-[OutputCache(Tags = [OutputCacheTag.SkipWhenAdmin])]
-public IActionResult Index() { ... }
-
-// On a razor page:
-@attribute [OutputCache(Tags = [OutputCacheTag.SkipWhenAdmin])]
+<h2 id="in-memory-cache">In-memory Cache</h2>
+<p>Use your own key:</p>
+<pre><code class="lang-csharp">var cacheKey = &quot;my-key&quot;;
+var data = Cache.TryGet(cacheKey, () =&gt; FetchFromDb());
 </code></pre>
-<p><strong>Available tags:</strong></p>
-<ul>
-<li><code>OutputCacheTag.SkipWhenAdmin</code> — skips cache for admin users</li>
-<li><code>OutputCacheTag.SkipWhenAuthenticated</code> — skips cache for any authenticated user</li>
-</ul>
-<div class="WARNING">
-<h5>Warning</h5>
-<p><code>SkipWhenAuthenticated</code> and <code>SkipWhenAdmin</code> do not work on Razor Pages — controllers only.</p>
-</div>
-<h2 id="caveats">Caveats</h2>
-<ul>
-<li>Auto-generated key is never user-specific — pass your own key containing userId/email to cache per user</li>
-<li><code>null</code> is never cached</li>
-<li><code>Cache.Clear()</code> may return <code>default</code> to concurrent callers during the brief reinitalization window</li>
-<li>Auto-generated key is capped at 2000 characters and 64 scoped variables — exceeding either logs an error</li>
-<li><code>Cache.Lock()</code> is not a true lock — concurrent threads can still slip through</li>
-</ul>
-<div class="TIP">
-<h5>Tip</h5>
-<p>Pick duration by asking &quot;what is the minimum time this data can be stale?&quot; — always round down to the nearest <code>CacheDuration</code> value.</p>
-</div>
-<h2 id="appsettings">AppSettings</h2>
-<p>View all appsettings <a href="/documentation/AppSettings.html">here</a></p>
 
 </article>
 

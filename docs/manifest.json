@@ -1475,6 +1475,26 @@
     },
     {
       "type": "Conceptual",
+      "source_relative_path": "systemlibrary.common.framework/docs/documentation/outputcache.md",
+      "output": {
+        ".html": {
+          "relative_path": "documentation/outputcache.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "systemlibrary.common.framework/docs/documentation/responsecache.md",
+      "output": {
+        ".html": {
+          "relative_path": "documentation/responsecache.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
       "source_relative_path": "systemlibrary.common.framework/docs/documentation/security.md",
       "output": {
         ".html": {
