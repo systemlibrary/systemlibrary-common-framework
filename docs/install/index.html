@@ -94,8 +94,14 @@
 </ul>
 <h2 id="-first-time-setup">🚀 First time setup</h2>
 <ol>
-<li><p>Create a new <strong>.NET 10</strong> project<br>
-<em>(for example: ASP.NET Core Empty)</em></p>
+<li><p>Create a new <strong>.NET 10</strong> project and name is &quot;Tutorial&quot;</p>
+<ul>
+<li>For example: ASP.NET Empty Core
+<ul>
+<li>Configure Https is optional</li>
+</ul>
+</li>
+</ul>
 </li>
 <li><p>Add NuGet package:</p>
 </li>
@@ -103,7 +109,7 @@
 <pre><code class="lang-js">dotnet add package SystemLibrary.Common.Framework
 </code></pre>
 <ol start="3">
-<li>Add <code>~/Properties/launchSettings.json</code>:</li>
+<li>Add or modify <code>~/Properties/launchSettings.json</code>:</li>
 </ol>
 <pre><code class="lang-json">{
   &quot;$schema&quot;: &quot;http://json.schemastore.org/launchsettings.json&quot;,
@@ -121,7 +127,7 @@
 }
 </code></pre>
 <ol start="4">
-<li>Add <code>~/appsettings.json</code>:</li>
+<li>Add or modify <code>~/appsettings.json</code>:</li>
 </ol>
 <pre><code class="lang-json">{
   &quot;systemLibraryCommonFramework&quot;: {
@@ -132,18 +138,19 @@
 }
 </code></pre>
 <ol start="5">
-<li>Modify <code>~/Program.cs</code>:</li>
+<li>Add or modify <code>~/Program.cs</code>:</li>
 </ol>
 <pre><code class="lang-csharp">using SystemLibrary.Common.Framework.App;
 
 Application.Start();
 </code></pre>
 <ol start="6">
-<li><p>Run the application.</p>
-</li>
-<li><p>Visit the application, all url's should show a 404 as you have an empty web application.</p>
-</li>
+<li>Run the application (Ctrl + F5)</li>
 </ol>
+<ul>
+<li>The displays [Common.Framework] Development.</li>
+<li>All URLs should return 404 because the application is empty.</li>
+</ul>
 <h2 id="-continue">🧭 Continue</h2>
 <p>See <a href="../tutorial/">Tutorial</a> for startup options, framework configuration, and how to register custom services and middleware.</p>
 <p>Or go directly to source code <a href="../documentation/">documentation</a></p>

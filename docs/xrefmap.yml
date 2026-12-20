@@ -1309,6 +1309,19 @@ references:
   commentId: T:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions
   fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions
   nameWithType: IApplicationBuilderExtensions
+- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.IsWebBranch(Microsoft.AspNetCore.Http.HttpContext)
+  name: IsWebBranch(HttpContext)
+  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_IsWebBranch_Microsoft_AspNetCore_Http_HttpContext_
+  commentId: M:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.IsWebBranch(Microsoft.AspNetCore.Http.HttpContext)
+  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.IsWebBranch(Microsoft.AspNetCore.Http.HttpContext)
+  nameWithType: IApplicationBuilderExtensions.IsWebBranch(HttpContext)
+- uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.IsWebBranch*
+  name: IsWebBranch
+  href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_IsWebBranch_
+  commentId: Overload:SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.IsWebBranch
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.IsWebBranch
+  nameWithType: IApplicationBuilderExtensions.IsWebBranch
 - uid: SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.UseFrameworkEndpoints(Microsoft.AspNetCore.Builder.IApplicationBuilder,SystemLibrary.Common.Framework.App.AppType)
   name: UseFrameworkEndpoints(IApplicationBuilder, AppType)
   href: apidocs/SystemLibrary.Common.Framework.App.Extensions.IApplicationBuilderExtensions.html#SystemLibrary_Common_Framework_App_Extensions_IApplicationBuilderExtensions_UseFrameworkEndpoints_Microsoft_AspNetCore_Builder_IApplicationBuilder_SystemLibrary_Common_Framework_App_AppType_

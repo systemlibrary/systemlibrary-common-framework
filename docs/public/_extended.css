@@ -347,7 +347,16 @@ code.hljs {
     font-size: 20px;
 }
 
+.navbar-nav li.nav-item>.nav-link.active {
+    border-bottom: 1px solid;
+    border-color: rgb(13, 110, 253);
+}
+
 [data-bs-theme=dark] {
+    .navbar-nav li.nav-item>.nav-link.active {
+        border-color: rgb(110, 168, 254);
+    }
+
     .go-to-source-code {
         color: var(--bs-body-color);
     }
