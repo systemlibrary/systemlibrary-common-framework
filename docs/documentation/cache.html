@@ -91,7 +91,7 @@
 <h2 id="features">Features</h2>
 <ul>
 <li><strong>Sharded cache</strong>: 8 cache containers out of the box.</li>
-<li><strong>Auto-generated key</strong>: Includes namespace, class, method name, authentication state, user roles, and scoped variables.</li>
+<li><strong>Auto-generated key</strong>: Includes namespace, class, method name, authentication state, user roles, and scoped variables of type <code>string</code>, <code>int</code>, <code>DateTime</code>, <code>bool</code>, or <code>enum</code>.</li>
 </ul>
 <h2 id="behavior">Behavior</h2>
 <ul>
@@ -109,10 +109,28 @@
 </li>
 </ul>
 <h2 id="in-memory-cache">In-memory Cache</h2>
-<p>Use your own key:</p>
+<p>Use your own cache key:</p>
 <pre><code class="lang-csharp">var cacheKey = &quot;my-key&quot;;
 var data = Cache.TryGet(cacheKey, () =&gt; FetchFromDb());
 </code></pre>
+<p>Or let the framework generate a key automatically:</p>
+<pre><code class="lang-csharp">var data = Cache.TryGet(() =&gt; FetchFromDb());
+</code></pre>
+<p>The generated key includes authentication state and user roles when the current identity is a <code>ClaimsPrincipal</code>. It is <strong>not user-specific</strong>: users with the same authentication state and roles can share cached entries.</p>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li>Auto-generated keys are not user-specific. Pass your own key containing a <code>userId</code> or email address when caching per-user data.</li>
+<li><code>null</code> values are never cached.</li>
+<li><code>Cache.Clear()</code> may return <code>default</code> to concurrent callers during the brief reinitialization window.</li>
+<li>Auto-generated keys are limited to 4,096 characters and 64 scoped variables. Exceeding either limit logs an error.</li>
+<li><code>Cache.Lock()</code> is not a true lock; concurrent threads can still slip through.</li>
+</ul>
+<div class="TIP">
+<h5>Tip</h5>
+<p>Choose a duration by asking: &quot;What is the minimum time this data can be stale?&quot; Round down to the nearest <code>CacheDuration</code> value.</p>
+</div>
+<h2 id="appsettings">AppSettings</h2>
+<p>View all appsettings <a href="/documentation/AppSettings.html">here</a>.</p>
 
 </article>
 

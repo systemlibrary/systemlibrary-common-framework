@@ -87,14 +87,27 @@
         <article data-uid="">
 <h1 id="response-cache">Response Cache</h1>
 
+<p>HTTP response caching for static files, using ASP.NET Core Response Caching Middleware.</p>
 <h2 id="features">Features</h2>
 <ul>
-<li><strong>Automatically</strong>: caches all static files on client side</li>
+<li><strong>Static file caching</strong>: Applies response caching to requests handled by the framework's static-file branch.</li>
+<li><strong>Configurable</strong>: Can be enabled or disabled through <code>FrameworkOptions</code>.</li>
 </ul>
 <h2 id="behavior">Behavior</h2>
 <ul>
-<li><strong>Duration</strong>: 7 days as default</li>
+<li><strong>Capacity</strong>: 1 GB cache size limit.</li>
+<li><strong>Maximum body size</strong>: 8 MB per response.</li>
+<li><strong>Path matching</strong>: Case-insensitive.</li>
+<li><strong>Scope</strong>: Only applies to the static-file branch.</li>
+<li><strong>Activation</strong>: Requires both <code>UseStaticFilePolicy</code> and <code>UseResponseCaching</code> to be enabled.</li>
 </ul>
+<h2 id="caveats">Caveats</h2>
+<ul>
+<li>Does not automatically cache controller or Razor Page responses.</li>
+<li>Response caching follows ASP.NET Core's response caching rules and HTTP cache headers.</li>
+</ul>
+<h2 id="appsettings">AppSettings</h2>
+<p>View all appsettings <a href="/documentation/AppSettings.html">here</a>.</p>
 
 </article>
 
