@@ -2,9 +2,9 @@
 <html>
   <head>
     <meta charset="utf-8">
-      <title>Tutorial | System Library Common Framework </title>
+      <title>Beginner Tutorial | System Library Common Framework </title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="Tutorial | System Library Common Framework ">
+      <meta name="title" content="Beginner Tutorial | System Library Common Framework ">
       
       
       <link rel="icon" href="../favicon.ico">
@@ -85,10 +85,10 @@
         </div>
 
         <article data-uid="">
-<h1 id="tutorial">Tutorial</h1>
+<h1 id="beginner-tutorial">Beginner Tutorial</h1>
 
 <p>Duration: 30 minutes</p>
-<p>This tutorial takes you from a basic installation to a working application using the framework which gets you hand on experience with the frameworks most commonly used modules.</p>
+<p>This beginner tutorial takes you from a basic installation to a working application using the framework which gets you hand on experience with the frameworks most commonly used modules.</p>
 <p>Each chapter builds on the previous one.</p>
 <h2 id="prerequisite">Prerequisite</h2>
 <p>You've followed the <a href="../install/">Installation</a> instructions</p>
@@ -237,7 +237,7 @@ public class HomeController : Controller
 {
     public IActionResult Index()
     {
-        Log.Error(&quot;HomeController invoked at: &quot; + DateTime.Now);
+        Log.Dump(&quot;HomeController invoked at: &quot; + DateTime.Now);
 
         object model = &quot;HomeController invoked at: &quot; + DateTime.Now;
 
@@ -279,7 +279,7 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
     &quot;cacheDuration&quot;: 4
 }
 </code></pre>
-<p>And add transformation <code>~/Configs/PokemonConfig.Development.json</code>:</p>
+<p>And add transformation <code>~/Configs/pokemonConfig.development.json</code>:</p>
 <pre><code class="lang-json">{
     &quot;url&quot;: &quot;https://pokeapi.co/api/v2&quot;,
     &quot;cacheDuration&quot;: 10
@@ -436,7 +436,7 @@ public class PokemonApiController : BaseApiController
 <li>Notice that the seconds remain unchanged for 10 seconds, while the response is cached.</li>
 <li>Once the cache expires, the API is called again and the seconds update.</li>
 </ul>
-<p>This requires the previous chapters to be completed, including the cache duration setting in <code>appsettings.Development.json</code>.</p>
+<p>This requires the previous chapters to be completed, including the cache duration setting in <code>pokemonConfig.development.json</code>.</p>
 <h2 id="chapter-10-whats-next">Chapter 10: What's Next?</h2>
 <p>You've now built a basic application using SystemLibrary.Common.Framework.</p>
 <p>The framework includes many additional modules, extensions and utilities that aren't covered in this tutorial. See the <a href="/documentation/">framework documentation</a> for the complete reference.</p>

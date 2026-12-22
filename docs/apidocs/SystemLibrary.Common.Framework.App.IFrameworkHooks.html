@@ -96,7 +96,7 @@
   <div class="markdown summary" style="position:relative;">
   <p>Callbacks the framework invokes at key moments.</p>
 
-  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.app/IFrameworkEvents/IFrameworkEvents.cs/#L12"><i class="bi bi-code-slash"></i></a>
+  <a class="header-action link-secondary go-to-source-code" title="View source" href="https://github.com/systemlibrary/systemlibrary-common-framework-private/blob/main/source/systemlibrary.common.framework.app/IFrameworkEvents/IFrameworkEvents.cs/#L16"><i class="bi bi-code-slash"></i></a>
   </div>
 
   <div class="doc-toggles">
@@ -105,7 +105,7 @@
         <button class="btn btn-sm btn-outline-secondary remarks-toggle" onclick="toggleSection(this)">▼ Remarks</button>
         <div class="markdown level0 remarks-content" style="display:none">
           <span class="remarks-close" onclick="toggleSection(this.closest('.remarks-wrapper').querySelector('.remarks-toggle'))">✕</span>
-    <p>All methods have default empty implementations.</p>
+    <p>All methods have default empty implementations.<br/>For a slot between the framework's own middleware (for example between routing and authorization),<br/>use the manual UseFramework* calls instead of hooks.</p>
 
         </div>
       </div>
@@ -145,7 +145,75 @@
 
       </div>
 
+      <div class="class-member">
 
+
+
+      </div>
+
+      <div class="class-member">
+
+
+
+      </div>
+
+      <div class="class-member">
+
+
+
+      </div>
+
+      <div class="class-member">
+
+
+
+      </div>
+
+
+      <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Called after the framework's own mappings.<br/>Good for MapHub, MapHealthChecks, minimal APIs, MapFallbackToFile.</p>
+
+                </div>
+              </div>
+        
+
+          <h3 id="SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBuildingEndpointsEnd_Microsoft_AspNetCore_Routing_IEndpointRouteBuilder_" data-uid="SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsEnd(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)">
+              <span class="member-returntype">void</span>
+
+
+              <span class="member-name">
+    OnBuildingEndpointsEnd(IEndpointRouteBuilder)
+              </span>
+          </h3>
+
+
+          <div class="doc-toggles">
+          </div>
+      </div>
+      <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Called inside the framework's UseEndpoints, before the framework's own mappings.<br/>Routes mapped here win ties against the framework's conventional routes.</p>
+
+                </div>
+              </div>
+        
+
+          <h3 id="SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBuildingEndpointsStart_Microsoft_AspNetCore_Routing_IEndpointRouteBuilder_" data-uid="SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsStart(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)">
+              <span class="member-returntype">void</span>
+
+
+              <span class="member-name">
+    OnBuildingEndpointsStart(IEndpointRouteBuilder)
+              </span>
+          </h3>
+
+
+          <div class="doc-toggles">
+          </div>
+      </div>
       <div class="class-member">
               <div class="summary-wrapper">
                 <div class="markdown level0 summary-content summary-show-inline">
@@ -227,6 +295,50 @@
 
               <span class="member-name">
     OnHostStarted(IHost)
+              </span>
+          </h3>
+
+
+          <div class="doc-toggles">
+          </div>
+      </div>
+      <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Called once while the pipeline is being built, after framework init and before static files and routing.<br/>Registration time, not per request. Good for MiniProfiler and request logging.</p>
+
+                </div>
+              </div>
+        
+
+          <h3 id="SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineBuilding_Microsoft_AspNetCore_Builder_IApplicationBuilder_" data-uid="SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBuilding(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+              <span class="member-returntype">void</span>
+
+
+              <span class="member-name">
+    OnPipelineBuilding(IApplicationBuilder)
+              </span>
+          </h3>
+
+
+          <div class="doc-toggles">
+          </div>
+      </div>
+      <div class="class-member">
+              <div class="summary-wrapper">
+                <div class="markdown level0 summary-content summary-show-inline">
+    <p>Called once after the framework's endpoints are registered<br/>Only unmatched requests reach middleware added here. Good for a catch-all app.Run.</p>
+
+                </div>
+              </div>
+        
+
+          <h3 id="SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineFallback_Microsoft_AspNetCore_Builder_IApplicationBuilder_" data-uid="SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineFallback(Microsoft.AspNetCore.Builder.IApplicationBuilder)">
+              <span class="member-returntype">void</span>
+
+
+              <span class="member-name">
+    OnPipelineFallback(IApplicationBuilder)
               </span>
           </h3>
 

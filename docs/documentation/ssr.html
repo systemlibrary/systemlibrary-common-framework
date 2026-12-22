@@ -125,7 +125,7 @@ ServerScriptPaths = [&quot;/dist/ssr.min.js&quot;]
 <p>Can youse a simple 'fetch' request from within the SSR component to fetch directly within the serverside rendering. But careful it is slower than letting C# do the call an pass the data as props</p>
 </div>
 <h2 id="usage">Usage</h2>
-<pre><code class="lang-csharp">public class AccordionViewComponent : ViewComponent
+<pre><code class="lang-csharp">public class AccordionSsrViewComponent : ViewComponent
 {
     public IViewComponentResult Invoke()
     {
@@ -145,6 +145,9 @@ ServerScriptPaths = [&quot;/dist/ssr.min.js&quot;]
         return new JavaScriptComponentResult(model, additionalProps, options);
     }
 }
+</code></pre>
+<p>Invoke then our accordion's view component by its C# class name, in any cshtml file:</p>
+<pre><code class="lang-csharp">@await Component.InvokeAsync(&quot;AccordionSsr&quot;)
 </code></pre>
 
 </article>

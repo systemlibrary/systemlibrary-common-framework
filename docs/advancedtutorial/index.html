@@ -103,7 +103,7 @@
 <pre><code class="lang-powershell">dotnet add package MiniProfiler.AspNetCore.Mvc
 </code></pre>
 <h3 id="choose-your-registration-method">Choose your registration method</h3>
-<p>Depending on which Application API you chose in Tutorial, Chapter 1, follow the corresponding instructions below.</p>
+<p>Depending on which Application API you chose in 'Beginner Tutorial', Chapter 1, follow the corresponding instructions below.</p>
 <h4 id="if-you-chose-applicationstart-or-applicationbuild">If you chose Application.Start or Application.Build</h4>
 <p>Create a new file: <code>~/Hooks.cs</code>.</p>
 <pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
@@ -116,7 +116,7 @@ public class Hooks : IFrameworkHooks
         services.AddMiniProfiler();
     }
 
-    public void OnPipelineBuilding(IApplicationBuilder app, EnvironmentType env)
+    public void OnPipelineBuilding(IApplicationBuilder app)
     {
         app.UseMiniProfiler();
     }
@@ -126,54 +126,64 @@ public class Hooks : IFrameworkHooks
 <p><strong>Note:</strong> <code>OnPipelineBuilding</code> runs once when the middleware pipeline is configured, not when a request begins.</p>
 <p>In <code>Program.cs</code>, register the hooks using the API you selected:</p>
 <p>For <code>Application.Start</code>:</p>
-<pre><code class="lang-csharp">Application.Start&lt;Hooks&gt;();
+<pre><code class="lang-csharp">Application.Start&lt;Hooks&gt;(options: options);
 </code></pre>
 <p>For <code>Application.Build</code>:</p>
-<pre><code class="lang-csharp">Application.Build&lt;Hooks&gt;();
+<pre><code class="lang-csharp">Application.Build&lt;Hooks&gt;(options: options);
 </code></pre>
 <h4 id="if-you-chose-framework-extension-api-4-in-chapter-1">If you chose Framework Extension API (4) in Chapter 1</h4>
-<p>Modify <code>ConfigureServices</code> in <code>Program.cs</code>:</p>
+<p>Modify <code>Programs.cs</code>:</p>
 <pre><code class="lang-csharp">builder.ConfigureServices((context, services) =&gt;
 {
     services.AddFrameworkServices(AppType.Web, options);
     services.AddSingleton&lt;ILogWriter, LogWriter&gt;();
-    services.AddMiniProfiler();
+    services.AddMiniProfiler(); // Add this line
 });
-</code></pre>
-<p>Modify <code>webBuilder.Configure</code> in <code>Program.cs</code>:</p>
-<pre><code class="lang-csharp">webBuilder.Configure(app =&gt;
-{
-    app.UseFrameworkInit();
-    app.UseMiniProfiler();
 
-    app.UseFrameworkRouting();
-    app.UseFrameworkEndpoints();
+builder = builder.ConfigureWebHostDefaults(webBuilder =&gt;
+{
+    webBuilder.ConfigureFrameworkHosting();
+
+    webBuilder.Configure(app =&gt;
+    {
+        app.UseFrameworkInit();
+
+        app.UseMiniProfiler(); // Add this line
+
+        app.UseFrameworkRouting();
+        app.UseFrameworkEndpoints();
+    });
 });
+
 </code></pre>
 <h3 id="visit-miniprofiler">Visit MiniProfiler</h3>
-<p>Run the application and visit:</p>
-<p><a href="http://localhost:5010/mini-profiler-resources/results-index">http://localhost:5010/mini-profiler-resources/results-index</a></p>
+<p>Run the application and visit: http://localhost:5010/mini-profiler-resources/results-index</p>
 <hr>
 <h2 id="chapter-2-javascript-ssr">Chapter 2: JavaScript SSR</h2>
-<p>Let's create manually the server side component 'Accordion', which in a real application should be built from Yarn/Webpack/Vite or similar build tools, and you must then export all components that can be serverside rendered into <code>globalThis.__slcf_components</code>.</p>
-<p>Lets continue, create the file: <code>wwwroot/dist/ssr.js</code></p>
-<p><code>ssr.js</code>:</p>
+<p>Let's create a server-side rendered JavaScript component named <code>Accordion</code>.</p>
+<p>For this tutorial, we'll create it manually. In a real application, you'd normally use a build tool such as Yarn, Webpack or Vite to build a JavaScript bundle containing all components.</p>
+<p>All components available for server-side rendering must be exported through <code>globalThis.__slcf_components</code>.</p>
+<p>Create the file <code>wwwroot/dist/ssr.js</code>.</p>
+<p><strong>ssr.js:</strong></p>
 <pre><code class="lang-javascript">function Accordion(props) {
-    // props is exactly the object invoked from C#, just serialized as json
+    // props is the object passed from C#, serialized as JSON.
     return '&lt;div class=&quot;accordion&quot;&gt;&lt;h2&gt;' + props.Title + '&lt;/h2&gt;&lt;p&gt;Additional prop: ' + props.password + '&lt;/p&gt;&lt;/div&gt;';
 }
 
 globalThis.__slcf_components.Accordion = Accordion;
 </code></pre>
-<p>We must specify the script bundle into the FrameworkOptions for the Framework to load <code>ssr.js</code> and then to be able to find the components during execution.</p>
+<p><strong>Note:</strong> In a real frontend project, you would configure a separate build entry for SSR components. For example, <code>main.ssr.js</code> could import and export all components for server-side rendering. Your build tool would then generate the <code>ssr.js</code> bundle consumed by the framework.</p>
+<h3 id="register-the-javascript-bundle">Register the JavaScript bundle</h3>
+<p>Specify the script path in <code>FrameworkOptions</code> so the framework loads <code>ssr.js</code> and can find the components during execution.</p>
+<p>Add this to your existing <code>FrameworkOptions</code>:</p>
 <pre><code class="lang-csharp">var options = new FrameworkOptions
 {
     ServerScriptPaths = [&quot;/dist/ssr.js&quot;]
 };
-var builder = Application.Build&lt;Hooks&gt;(AppType.Web, options, AppHosting.Kestrel);
 </code></pre>
-<p>Let's also do a simple tweak of the V8 engine in <code>appsettings.json</code>. Lets just increase the minimum engine count running from 2 to 3.</p>
-<p><code>appsettings.json</code>:</p>
+<h3 id="configure-v8">Configure V8</h3>
+<p>Let's also make a small adjustment to the V8 engine configuration.</p>
+<p>In <code>appsettings.json</code>, add or update the following setting. This increases the minimum engine count from 2 to 3.</p>
 <pre><code class="lang-json">{
   &quot;systemLibraryCommonFramework&quot;: {
     &quot;V8&quot;: {
@@ -182,12 +192,24 @@ var builder = Application.Build&lt;Hooks&gt;(AppType.Web, options, AppHosting.Ke
   }
 }
 </code></pre>
-<p>Create the view component that will be server side rendered when invoked.</p>
-<p><code>Content/Accordions/AccordionViewComponent.cs</code>:</p>
+<h3 id="adjust-development-logging">Adjust development logging</h3>
+<p>In <code>appsettings.Development.json</code>, set the default logging level to <code>Warning</code>.</p>
+<p>If the file already contains other settings, keep them and update only the logging section.</p>
+<pre><code class="lang-json">{
+  &quot;Logging&quot;: {
+    &quot;LogLevel&quot;: {
+      &quot;Default&quot;: &quot;Warning&quot;
+    }
+  }
+}
+</code></pre>
+<h3 id="create-the-viewcomponent">Create the ViewComponent</h3>
+<p>Create the component that will be server-side rendered when invoked.</p>
+<p><code>Content/Components/Accordions/AccordionSsrViewComponent.cs</code>:</p>
 <pre><code class="lang-csharp">using Microsoft.AspNetCore.Mvc;
 using SystemLibrary.Common.Framework.App;
 
-public class AccordionViewComponent : ViewComponent
+public class AccordionSsrViewComponent : ViewComponent
 {
     public IViewComponentResult Invoke()
     {
@@ -211,82 +233,31 @@ public class AccordionViewComponent : ViewComponent
     }
 }
 </code></pre>
-<p>Now we have all the moving parts properly set up:</p>
+<h3 id="how-it-works">How it works</h3>
+<p>We now have all the moving parts in place:</p>
 <ul>
-<li>We have a bundled javascript with exported components</li>
-<li>We have registered the bundled javascript in framework options</li>
-<li>We specifically invoke the server side component 'Accordion' in our bundle, by setting explicit name of the componentname and calling new JavascriptComponentResult</li>
+<li>The JavaScript bundle contains the exported components.</li>
+<li><code>ServerScriptPaths</code> tells the framework where to load the bundle.</li>
+<li><code>ComponentName</code> identifies which JavaScript component to render.</li>
+<li><code>JavaScriptComponentResult</code> passes the component props to the JavaScript function.</li>
 </ul>
-<p>Note:
-<code>ComponentName</code> must match the JavaScript export.
-The framework's sensitive-property blacklist is case-sensitive, so the <code>Password</code> model property is omitted while the lowercase <code>password</code> additional property is rendered.</p>
-<p>Go ahead and render the component on a page.</p>
-<p><code>Content/Home/Index.cshtml</code>:</p>
-<pre><code class="lang-cshtml">@await Component.InvokeAsync(&quot;Accordion&quot;)
+<p><strong>Note:</strong> <code>ComponentName</code> must match the JavaScript export.</p>
+<p>The framework's sensitive-property blacklist is case-sensitive. The <code>Password</code> model property is excluded, while the lowercase <code>password</code> additional property is rendered.</p>
+<h3 id="render-the-component">Render the component</h3>
+<p>Modify the entire <code>Content/Home/Index.cshtml</code> file:</p>
+<pre><code class="lang-cshtml">@model object
+
+&lt;h1&gt;Title: @Model.ToString()&lt;/h1&gt;
+
+&lt;!-- The ViewComponent name in C#, without the suffix 'ViewComponent' --&gt;
+@await Component.InvokeAsync(&quot;AccordionSsr&quot;)
 </code></pre>
-<p>Run the app and visit <code>http://localhost:5010/</code> to see the server-rendered component.</p>
-<p>For the full SSR behavior, options, and blacklist details, see the <a href="https://systemlibrary.github.io/systemlibrary-common-framework/documentation/ssr.html">SSR reference documentation</a>.</p>
-<h2 id="chapter-3-framework-hooks-and-custom-middleware">Chapter 3: Framework hooks and custom middleware</h2>
-<p>Update <code>Hooks</code> from Chapter 1. Keep MiniProfiler in <code>OnPipelineBuilding</code>. The hook's log runs during pipeline configuration; the middleware log runs for each request:</p>
-<pre><code class="lang-csharp">public void OnConfigureServices(IServiceCollection services, EnvironmentType env)
-{
-    Log.Dump($&quot;{nameof(OnConfigureServices)}: services configured&quot;);
-    services.AddMiniProfiler();
-}
-
-public void OnPipelineBuilding(IApplicationBuilder app, EnvironmentType env)
-{
-    Log.Dump($&quot;{nameof(OnPipelineBuilding)}: pipeline configuration&quot;);
-    app.UseMiniProfiler();
-}
-</code></pre>
-<p>Add the request middleware to the existing <code>OnPipelineBuilding</code>:</p>
-<pre><code class="lang-csharp">public void OnPipelineBuilding(IApplicationBuilder app, EnvironmentType env)
-{
-    Log.Dump($&quot;{nameof(OnPipelineBuilding)}: pipeline configuration&quot;);
-
-    app.Use(async (context, next) =&gt;
-    {
-        Log.Dump(&quot;Custom middleware: request&quot;);
-        await next();
-    });
-
-    app.UseMiniProfiler();
-}
-
-public void OnBeforeEndpointMapping(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
-{
-    Log.Dump($&quot;{nameof(OnBeforeEndpointMapping)}: {branchType} (before mapping)&quot;);
-}
-
-public void OnAfterEndpointMapping(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
-{
-    Log.Dump($&quot;{nameof(OnAfterEndpointMapping)}: {branchType} (routes mapped)&quot;);
-}
-
-public void OnBranchPipelineConfigured(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
-{
-    Log.Dump($&quot;{nameof(OnBranchPipelineConfigured)}: {branchType} (branch configured)&quot;);
-}
-</code></pre>
-<p><code>OnPipelineBuilding</code> runs once while the framework registers the main pipeline, before it adds the Static, API and Web branches. Its <code>Log.Dump</code> runs at configuration time; the log inside <code>app.Use</code> runs per request. Register MiniProfiler here so its JavaScript resources can be handled before the static-file branch. <code>OnBeforeEndpointMapping</code> runs after routing/authentication middleware is registered and before endpoint mapping; <code>OnAfterEndpointMapping</code> runs after routes are mapped while a branch is being configured—not after a request executes. <code>OnBranchPipelineConfigured</code> is the final branch-registration callback. <code>await next()</code> continues the request pipeline. <code>BranchType</code> identifies the pipeline selected from the request path: with static file policy enabled, file-like paths are checked by Static first; <code>/api/...</code> paths use API; the rest use Web. It does not infer a controller's purpose, so an API controller at <code>/hello/path</code> runs in Web. Static requests do not call the endpoint-mapping hooks.</p>
-<p>For host lifecycle logs, add these hooks when using <code>Application.Start&lt;Hooks&gt;</code> (manual <code>Build</code> does not invoke them):</p>
-<pre><code class="lang-csharp">public void OnHostBuilding(IHostBuilder hostBuilder)
-{
-    Log.Dump(nameof(OnHostBuilding));
-}
-
-public void OnHostBuilt(IHost host)
-{
-    Log.Dump(nameof(OnHostBuilt));
-}
-
-public void OnHostStarted(IHost host)
-{
-    Log.Dump(nameof(OnHostStarted));
-}
-</code></pre>
-<h2 id="chapter-4-customize-cors">Chapter 4: Customize CORS</h2>
+<p>Run the application and visit:</p>
+<p><a href="http://localhost:5010/">http://localhost:5010/</a></p>
+<p>You should now see the server-rendered component.</p>
+<p>For full SSR behavior, options and blacklist details, see the <a href="https://systemlibrary.github.io/systemlibrary-common-framework/documentation/ssr.html">SSR reference documentation</a>.</p>
+<hr>
+<h2 id="chapter-3-customize-cors">Chapter 3: Customize CORS</h2>
 <p>The framework's API default allows any origin, method, and header. To exclude <code>PUT</code> from cross-origin browser requests, replace the default policy in the existing <code>OnConfigureServices</code> method in <code>Hooks</code>:</p>
 <pre><code class="lang-csharp">services.AddCors(cors =&gt;
 {
@@ -300,36 +271,51 @@ public void OnHostStarted(IHost host)
 });
 </code></pre>
 <p>This keeps origins and headers open while allowing the listed methods.</p>
-<h2 id="chapter-5-customize-the-bot-rate-limit">Chapter 5: Customize the bot rate limit</h2>
-<p>The framework's existing limit applies to matched untrusted user-agent categories in production Web apps. It is not a general per-IP limit. Add these values to the existing <code>FrameworkOptions</code> initializer in <code>Program.cs</code> (the same instance passed to <code>Application.Build</code>):</p>
-<pre><code class="lang-csharp">UntrustedUserAgentRateLimitRequests = 5_000,
-UntrustedUserAgentRateLimitWindowSeconds = 300
+<hr>
+<h2 id="chapter-4-customize-the-untrusted-user-agent-rate-limit">Chapter 4: Customize the untrusted user-agent rate limit</h2>
+<p>The framework applies rate limiting to matched untrusted user-agent categories in production Web apps. This is not a general per-IP rate limit.</p>
+<p>To allow up to 300 requests per 90-second window, modify <code>Program.cs</code>:</p>
+<pre><code class="lang-csharp">var options = new FrameworkOptions
+{
+    ServerScriptPaths = [&quot;/dist/ssr.js&quot;],
+    UntrustedUserAgentRateLimitRequests = 300,
+    UntrustedUserAgentRateLimitWindowSeconds = 90
+};
 </code></pre>
-<p>This allows 5,000 matching requests per five-minute window; excess requests receive <code>429</code>. The defaults are 2,000 requests per 120 seconds.</p>
-<h2 id="chapter-6-customize-security">Chapter 6: Customize Security</h2>
-<p>Keep both URLs in <code>Properties/launchSettings.json</code>:</p>
+<hr>
+<h2 id="chapter-5-setup-http-to-https-redirection">Chapter 5: Setup Http to Https Redirection</h2>
+<p>Modify <code>Properties/launchSettings.json</code>, register two urls:</p>
 <pre><code class="lang-json">&quot;applicationUrl&quot;: &quot;http://localhost:5010;https://localhost:5011&quot;
 </code></pre>
-<p>Set the HTTPS port in the existing <code>FrameworkOptions</code> initializer to enable HTTP-to-HTTPS redirection:</p>
-<pre><code class="lang-csharp">UseHttpsRedirectionPort = 5011
-</code></pre>
-<p>The framework's security headers are enabled by default in production. Add the Web-branch block below to the existing <code>OnBeforeEndpointMapping</code> method in <code>Hooks</code>; keep the MiniProfiler middleware registration in <code>OnPipelineBuilding</code>. The inline-script allowance keeps the SSR bootstrap and MiniProfiler results page functional; use a nonce-based policy when deploying a stricter production CSP.</p>
-<pre><code class="lang-csharp">public void OnBeforeEndpointMapping(IApplicationBuilder branch, BranchType branchType, EnvironmentType env)
+<p>Enable HTTP-to-HTTPS redirection by configuring the HTTPS port in <code>Program.cs</code>:</p>
+<pre><code class="lang-csharp">var options = new FrameworkOptions
 {
-    Log.Dump($&quot;{nameof(OnBeforeEndpointMapping)}: {branchType} (before mapping)&quot;);
+    ServerScriptPaths = [&quot;/dist/ssr.js&quot;],
+    UntrustedUserAgentRateLimitRequests = 300,
+    UntrustedUserAgentRateLimitWindowSeconds = 90,
+    UseHttpsRedirectionPort = 5011 // Add this line
+};
+</code></pre>
+<hr>
+<h2 id="chapter-6-overwrite-content-security-policy">Chapter 6: Overwrite Content Security Policy</h2>
+<p>The framework's Content Security Policy headers are enabled by default in production. To override, register a middleware in <code>OnPipelineBuilding</code> in <code>Hooks</code>, next to MiniProfiler.</p>
+<p style="color: rgb(100, 170, 220);">
+<strong>Note:</strong> Skip this section if you don't have a <code>Hooks.cs</code> class and are using the Framework Extension API for full control, as covered in Chapter 1 of the Beginner Tutorial. In that case, you have full control over middleware and service registration.
+</p>
+<p>Modify 'Hooks.cs':</p>
+<pre><code class="lang-csharp">public void OnPipelineBuilding(IApplicationBuilder app)
+{
+    app.UseMiniProfiler();
 
-    if (branchType == BranchType.Web)
+    app.Use(async (context, next) =&gt;
     {
-        branch.Use(async (context, next) =&gt;
-        {
-            context.Response.Headers[&quot;Content-Security-Policy&quot;] = &quot;default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'self'&quot;;
+        context.Response.Headers[&quot;Content-Security-Policy&quot;] = &quot;default-src 'self'; script-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'self'&quot;;
 
-            await next();
-        });
-    }
+        await next();
+    });
 }
 </code></pre>
-<p><code>BranchType.Web</code> means the framework selected its Web pipeline from the request path; it does not guarantee that the request is a page. An API controller outside <code>/api/</code> also runs as 'Web branch', while static requests never do.</p>
+<hr>
 <h2 id="chapter-7-testing">Chapter 7: Testing</h2>
 <p>Create an empty MSTest project, then add the framework package and a project reference to the <code>Tutorial</code> project:</p>
 <pre><code class="lang-powershell">dotnet new mstest -n Tutorial.Tests

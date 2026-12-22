@@ -1484,6 +1484,32 @@ references:
   commentId: T:SystemLibrary.Common.Framework.App.IFrameworkHooks
   fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks
   nameWithType: IFrameworkHooks
+- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsEnd(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)
+  name: OnBuildingEndpointsEnd(IEndpointRouteBuilder)
+  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBuildingEndpointsEnd_Microsoft_AspNetCore_Routing_IEndpointRouteBuilder_
+  commentId: M:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsEnd(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)
+  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsEnd(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)
+  nameWithType: IFrameworkHooks.OnBuildingEndpointsEnd(IEndpointRouteBuilder)
+- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsEnd*
+  name: OnBuildingEndpointsEnd
+  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBuildingEndpointsEnd_
+  commentId: Overload:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsEnd
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsEnd
+  nameWithType: IFrameworkHooks.OnBuildingEndpointsEnd
+- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsStart(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)
+  name: OnBuildingEndpointsStart(IEndpointRouteBuilder)
+  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBuildingEndpointsStart_Microsoft_AspNetCore_Routing_IEndpointRouteBuilder_
+  commentId: M:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsStart(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)
+  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsStart(Microsoft.AspNetCore.Routing.IEndpointRouteBuilder)
+  nameWithType: IFrameworkHooks.OnBuildingEndpointsStart(IEndpointRouteBuilder)
+- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsStart*
+  name: OnBuildingEndpointsStart
+  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnBuildingEndpointsStart_
+  commentId: Overload:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsStart
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnBuildingEndpointsStart
+  nameWithType: IFrameworkHooks.OnBuildingEndpointsStart
 - uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection,SystemLibrary.Common.Framework.EnvironmentType)
   name: OnConfigureServices(IServiceCollection, EnvironmentType)
   href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnConfigureServices_Microsoft_Extensions_DependencyInjection_IServiceCollection_SystemLibrary_Common_Framework_EnvironmentType_
@@ -1536,6 +1562,32 @@ references:
   isSpec: "True"
   fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnHostStarted
   nameWithType: IFrameworkHooks.OnHostStarted
+- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBuilding(Microsoft.AspNetCore.Builder.IApplicationBuilder)
+  name: OnPipelineBuilding(IApplicationBuilder)
+  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineBuilding_Microsoft_AspNetCore_Builder_IApplicationBuilder_
+  commentId: M:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBuilding(Microsoft.AspNetCore.Builder.IApplicationBuilder)
+  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBuilding(Microsoft.AspNetCore.Builder.IApplicationBuilder)
+  nameWithType: IFrameworkHooks.OnPipelineBuilding(IApplicationBuilder)
+- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBuilding*
+  name: OnPipelineBuilding
+  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineBuilding_
+  commentId: Overload:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBuilding
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineBuilding
+  nameWithType: IFrameworkHooks.OnPipelineBuilding
+- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineFallback(Microsoft.AspNetCore.Builder.IApplicationBuilder)
+  name: OnPipelineFallback(IApplicationBuilder)
+  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineFallback_Microsoft_AspNetCore_Builder_IApplicationBuilder_
+  commentId: M:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineFallback(Microsoft.AspNetCore.Builder.IApplicationBuilder)
+  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineFallback(Microsoft.AspNetCore.Builder.IApplicationBuilder)
+  nameWithType: IFrameworkHooks.OnPipelineFallback(IApplicationBuilder)
+- uid: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineFallback*
+  name: OnPipelineFallback
+  href: apidocs/SystemLibrary.Common.Framework.App.IFrameworkHooks.html#SystemLibrary_Common_Framework_App_IFrameworkHooks_OnPipelineFallback_
+  commentId: Overload:SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineFallback
+  isSpec: "True"
+  fullName: SystemLibrary.Common.Framework.App.IFrameworkHooks.OnPipelineFallback
+  nameWithType: IFrameworkHooks.OnPipelineFallback
 - uid: SystemLibrary.Common.Framework.App.JavaScriptResult
   name: JavaScriptResult
   href: apidocs/SystemLibrary.Common.Framework.App.JavaScriptResult.html
