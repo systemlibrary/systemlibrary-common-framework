@@ -276,7 +276,7 @@ If you already have a Index view in <code>~/Pages/Index.cshtml</code> then razor
 <p>Add <code>~/Configs/pokemonConfig.json</code>:</p>
 <pre><code class="lang-json">{
     &quot;url&quot;: &quot;&quot;,
-    &quot;cacheDuration&quot;: 1
+    &quot;cacheDuration&quot;: 4
 }
 </code></pre>
 <p>And add transformation <code>~/Configs/PokemonConfig.Development.json</code>:</p>
@@ -351,6 +351,8 @@ public class PokemonApiResponse
 
 using SystemLibrary.Common.Framework.App;
 
+using Tutorial.Api;
+
 // The framework adds API routes based on the controller name and namespace, for all BaseApiControllers.
 // Change from Tutorial.Api to Tutorial.Api2.PokemonWorld
 namespace Tutorial.Api2.PokemonWorld;
@@ -373,6 +375,16 @@ public class PokemonApiController : BaseApiController
 
         return Json(&quot;Fetched from the public pokemon api: &quot; + response.Data.Name);
     }
+
+    public IActionResult Pikachu2()
+    {
+        var url = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;;
+
+        // showing the 'fluent client', case sensitive: 'name' must match exact casing from the api response
+        var name = url.GetRequest&lt;dynamic&gt;().Data?.name;
+
+        return Json(&quot;Fetched (2) from the public pokemon api: &quot; + name);
+    }
 }
 </code></pre>
 <p>Compile, run and visit:</p>
@@ -381,27 +393,32 @@ public class PokemonApiController : BaseApiController
 - Prints the name of the pokemon fetched from the public api</p>
 <pre><code>- http://localhost:5010/api2/pokemonworld/pokemonapi/pikachu
     - Available by the namespace
+
+- http://localhost:5010/api/pokemonapi/pikachu2
+    - Uses the fluent request extension and dynamic read of the result
 </code></pre>
 <hr>
 <h2 id="chapter-9-cache">Chapter 9: Cache</h2>
-<p>Three cache types available depending on your use case, in this chapter we just go over the in-memory cache.</p>
-<h3 id="in-memory-cache">In-memory cache</h3>
-<p>Wraps any result in memory. Skip cache for admins by default.</p>
-<p>Navigate to <code>~/Api/PokemonApiController.cs</code></p>
+<p>Let's cache the API response to avoid making unnecessary requests to the PokeAPI.</p>
+<p>Modify the <code>Pikachu</code> method in <code>~/Api/PokemonApi/PokemonApiController.cs</code>:</p>
 <pre><code class="lang-csharp">public IActionResult Pikachu()
 {
     var duration = PokemonConfig.Current.CacheDuration;
+
     if (duration == CacheDuration.Unset)
     {
         duration = CacheDuration.XS;
     }
 
+    // Automatically generates a cache key from the stack frame, scoped variables and current user roles
+    // For per-user caching, provide your own cache key
     var name = Cache.Get(() =&gt;
     {
         var client = new Client();
 
         var apiUrl = PokemonConfig.Current.Url + &quot;/pokemon/pikachu&quot;;
-        var response = client.Get&lt;PokemonResponse&gt;(apiUrl);
+
+        var response = client.Get&lt;PokemonApiResponse&gt;(apiUrl);
 
         if (!response.IsSuccess || response.Data == null || string.IsNullOrWhiteSpace(response.Data.Name))
         {
@@ -411,41 +428,19 @@ public class PokemonApiController : BaseApiController
         return response.Data.Name + &quot; &quot; + DateTime.Now.Second;
     }, duration);
 
-    return Json(&quot;Hello &quot; + name);
+    return Json(&quot;Fetched from the public pokemon api: &quot; + name);
 }
 </code></pre>
-<p>Visit http://localhost:5010/api/pokemon/pikachu</p>
+<p>Visit <a href="http://localhost:5010/api/pokemonapi/pikachu">http://localhost:5010/api/pokemonapi/pikachu</a>.</p>
 <ul>
-<li>Observe that 'seconds' do not change as the result is cached</li>
+<li>Notice that the seconds remain unchanged for 10 seconds, while the response is cached.</li>
+<li>Once the cache expires, the API is called again and the seconds update.</li>
 </ul>
-<hr>
-<h2 id="chapter-10-modules-and-extensions">Chapter 10: Modules and Extensions</h2>
-<p>The framework includes many additional modules, classes, and extensions. For more in-depth information, see the framework documentation.</p>
-<p>Here are some worth highlighting:</p>
-<p><strong>Modules:</strong></p>
-<pre><code class="lang-csharp">Assemblies // read embedded resources
-Methods // run async or in parallel
-</code></pre>
-<p><strong>Extensions:</strong></p>
-<pre><code class="lang-csharp">ToBase64, FromBase64
-ToBase62, FromBase62
-Encrypt, Decrypt,
-ToServerPath,
-Json, PartialJson,
-Xml,
-Is, IsNot,
-ToMd5, ToSha256,
-GetFingerprint, GetSampledKey,
-ToEnumValue, ToEnumText, ToEnum
-ToDateTime, ToDateTimeOffset,
-Compress, Decompress
-</code></pre>
-<p><strong>Types:</strong></p>
-<pre><code class="lang-csharp">EnumValue-attribute // add metadata to Enum Keys, retrieve through ToEnumValue()
-EnumText-attribute  // add metadata to Enum Keys, retrieve through ToEnumText()
-SystemType // pre-made 'typeof' calls
-EnvironmentConfig.Current // built-in to figure out the env name and more
-</code></pre>
+<p>This requires the previous chapters to be completed, including the cache duration setting in <code>appsettings.Development.json</code>.</p>
+<h2 id="chapter-10-whats-next">Chapter 10: What's Next?</h2>
+<p>You've now built a basic application using SystemLibrary.Common.Framework.</p>
+<p>The framework includes many additional modules, extensions and utilities that aren't covered in this tutorial. See the <a href="/documentation/">framework documentation</a> for the complete reference.</p>
+<p>Continue with the <a href="./AdvancedTutorial.md">Advanced Tutorial</a>, where we'll build on this application and explore configuration, services, middleware, security, testing and more.</p>
 
 </article>
 

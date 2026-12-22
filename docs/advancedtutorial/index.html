@@ -87,36 +87,72 @@
         <article data-uid="">
 <h1 id="advanced-tutorial">Advanced Tutorial</h1>
 
-<p>Duration: 60 minutes</p>
-<p>This tutorial builds on the Tutorial App and covers installing a NuGet package, JavaScript server-side rendering with V8, framework hooks and custom middleware, security customization, and API testing.</p>
+<p><strong>Duration:</strong> Approximately 60 minutes</p>
+<p>This tutorial builds on the application created in the <a href="../tutorial/">Beginner Tutorial</a>.</p>
+<p>You'll explore NuGet package integration, JavaScript server-side rendering with V8, framework hooks, custom middleware, security customization and API testing.</p>
 <p>Each chapter builds on the previous one.</p>
-<h2 id="prerequisite">Prerequisite</h2>
-<p>You've followed the <a href="../tutorial/">Tutorial</a> guide</p>
+<h2 id="prerequisites">Prerequisites</h2>
+<ul>
+<li>You've completed the <a href="../tutorial/">Beginner Tutorial</a>.</li>
+<li>Open the completed tutorial's solution (<code>.sln</code>) in Visual Studio.</li>
+</ul>
 <hr>
-<h2 id="chapter-1-install-and-register-a-nuget-package">Chapter 1: Install and register a NuGet package</h2>
-<h3 id="install-nuget-package">Install NuGet package</h3>
-<p>Install <code>MiniProfiler.AspNetCore.Mvc</code>:</p>
+<h2 id="chapter-1-install-and-register-a-nuget-package">Chapter 1: Install and Register a NuGet Package</h2>
+<h3 id="install-the-package">Install the package</h3>
+<p>Install <code>MiniProfiler.AspNetCore.Mvc</code> using Visual Studio's NuGet Package Manager or run:</p>
 <pre><code class="lang-powershell">dotnet add package MiniProfiler.AspNetCore.Mvc
 </code></pre>
-<h3 id="configure-installed-package-a-service-and-a-middleware">Configure installed package, a service and a middleware</h3>
-<p>Register its services, then add its middleware to the main pipeline before the framework creates its static-file branch. This lets MiniProfiler serve its JavaScript and other resources.</p>
-<p><code>Program.cs</code>:</p>
-<pre><code class="lang-csharp">public class Hooks : IFrameworkHooks
+<h3 id="choose-your-registration-method">Choose your registration method</h3>
+<p>Depending on which Application API you chose in Tutorial, Chapter 1, follow the corresponding instructions below.</p>
+<h4 id="if-you-chose-applicationstart-or-applicationbuild">If you chose Application.Start or Application.Build</h4>
+<p>Create a new file: <code>~/Hooks.cs</code>.</p>
+<pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
+using SystemLibrary.Common.Framework.App;
+
+public class Hooks : IFrameworkHooks
 {
     public void OnConfigureServices(IServiceCollection services, EnvironmentType env)
     {
         services.AddMiniProfiler();
     }
-    
+
     public void OnPipelineBuilding(IApplicationBuilder app, EnvironmentType env)
-    {   
+    {
         app.UseMiniProfiler();
     }
 }
 </code></pre>
-<p><code>OnPipelineBuilding</code> runs once while the pipeline is being configured; it is not called when a request begins.</p>
-<h3 id="visit-mini-profiler">Visit mini profiler</h3>
-<p>Compile and visit: http://localhost:5010/mini-profiler-resources/results-index</p>
+<p><strong>Note:</strong> This example assumes <code>&lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;</code> is set in <code>Tutorial.csproj</code>. Otherwise, you may need additional namespace imports.</p>
+<p><strong>Note:</strong> <code>OnPipelineBuilding</code> runs once when the middleware pipeline is configured, not when a request begins.</p>
+<p>In <code>Program.cs</code>, register the hooks using the API you selected:</p>
+<p>For <code>Application.Start</code>:</p>
+<pre><code class="lang-csharp">Application.Start&lt;Hooks&gt;();
+</code></pre>
+<p>For <code>Application.Build</code>:</p>
+<pre><code class="lang-csharp">Application.Build&lt;Hooks&gt;();
+</code></pre>
+<h4 id="if-you-chose-framework-extension-api-4-in-chapter-1">If you chose Framework Extension API (4) in Chapter 1</h4>
+<p>Modify <code>ConfigureServices</code> in <code>Program.cs</code>:</p>
+<pre><code class="lang-csharp">builder.ConfigureServices((context, services) =&gt;
+{
+    services.AddFrameworkServices(AppType.Web, options);
+    services.AddSingleton&lt;ILogWriter, LogWriter&gt;();
+    services.AddMiniProfiler();
+});
+</code></pre>
+<p>Modify <code>webBuilder.Configure</code> in <code>Program.cs</code>:</p>
+<pre><code class="lang-csharp">webBuilder.Configure(app =&gt;
+{
+    app.UseFrameworkInit();
+    app.UseMiniProfiler();
+
+    app.UseFrameworkRouting();
+    app.UseFrameworkEndpoints();
+});
+</code></pre>
+<h3 id="visit-miniprofiler">Visit MiniProfiler</h3>
+<p>Run the application and visit:</p>
+<p><a href="http://localhost:5010/mini-profiler-resources/results-index">http://localhost:5010/mini-profiler-resources/results-index</a></p>
 <hr>
 <h2 id="chapter-2-javascript-ssr">Chapter 2: JavaScript SSR</h2>
 <p>Let's create manually the server side component 'Accordion', which in a real application should be built from Yarn/Webpack/Vite or similar build tools, and you must then export all components that can be serverside rendered into <code>globalThis.__slcf_components</code>.</p>
