@@ -87,7 +87,7 @@
         <article data-uid="">
 <h1 id="beginner-tutorial">Beginner Tutorial</h1>
 
-<p>Duration: 30 minutes</p>
+<p>Duration: 60 minutes</p>
 <p>This beginner tutorial takes you from a basic installation to a working application using the framework which gets you hand on experience with the frameworks most commonly used modules.</p>
 <p>Each chapter builds on the previous one.</p>
 <h2 id="prerequisite">Prerequisite</h2>
@@ -250,6 +250,7 @@ public class HomeController : Controller
 
 &lt;h1&gt;Title: @Model.ToString()&lt;/h1&gt;
 </code></pre>
+<p><strong>NOTE - depends on project type chosen:</strong> The Framework does not register services for Razor Runtime Compilation. If you need MVC register the services as: 'services.AddControllersWithViews().AddRazorRuntimeCompilation()'.</p>
 <p>Run your application and visit</p>
 <ul>
 <li>http://localhost:5010/</li>

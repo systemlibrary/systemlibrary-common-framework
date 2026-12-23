@@ -94,7 +94,8 @@
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
 <li>You've completed the <a href="../tutorial/">Beginner Tutorial</a>.</li>
-<li>Open the completed tutorial's solution (<code>.sln</code>) in Visual Studio.</li>
+<li>Open the completed tutorial's solution (<code>.sln</code>) in Visual Studio.
+f</li>
 </ul>
 <hr>
 <h2 id="chapter-1-install-and-register-a-nuget-package">Chapter 1: Install and Register a NuGet Package</h2>
@@ -132,7 +133,7 @@ public class Hooks : IFrameworkHooks
 <pre><code class="lang-csharp">Application.Build&lt;Hooks&gt;(options: options);
 </code></pre>
 <h4 id="if-you-chose-framework-extension-api-4-in-chapter-1">If you chose Framework Extension API (4) in Chapter 1</h4>
-<p>Modify <code>Programs.cs</code>:</p>
+<p>Modify <code>Program.cs</code>:</p>
 <pre><code class="lang-csharp">builder.ConfigureServices((context, services) =&gt;
 {
     services.AddFrameworkServices(AppType.Web, options);
@@ -258,7 +259,7 @@ public class AccordionSsrViewComponent : ViewComponent
 <p>For full SSR behavior, options and blacklist details, see the <a href="https://systemlibrary.github.io/systemlibrary-common-framework/documentation/ssr.html">SSR reference documentation</a>.</p>
 <hr>
 <h2 id="chapter-3-customize-cors">Chapter 3: Customize CORS</h2>
-<p>The framework's API default allows any origin, method, and header. To exclude <code>PUT</code> from cross-origin browser requests, replace the default policy in the existing <code>OnConfigureServices</code> method in <code>Hooks</code>:</p>
+<p>The framework's default CORS policy for <code>/api/</code> routes allows any origin, method and header. To exclude <code>PUT</code>, replace the default policy in <code>OnConfigureServices</code> in <code>Hooks</code>:</p>
 <pre><code class="lang-csharp">services.AddCors(cors =&gt;
 {
     cors.AddDefaultPolicy(policy =&gt;
@@ -317,72 +318,159 @@ public class AccordionSsrViewComponent : ViewComponent
 </code></pre>
 <hr>
 <h2 id="chapter-7-testing">Chapter 7: Testing</h2>
-<p>Create an empty MSTest project, then add the framework package and a project reference to the <code>Tutorial</code> project:</p>
-<pre><code class="lang-powershell">dotnet new mstest -n Tutorial.Tests
-cd Tutorial.Tests
-dotnet add package SystemLibrary.Common.Framework
-dotnet add reference ..\Tutorial\Tutorial.csproj
+<h3 id="create-a-simple-test">Create a simple test</h3>
+<p>Create <code>BlockedRequestPathsTests.cs</code>:</p>
+<pre><code class="lang-csharp">namespace Tutorial.Tests;
+
+// BaseTestServer: An in-memory client and server. No network is used, but middleware and services are available.
+[TestClass]
+public class BlockedRequestPathsTests : BaseTestServer
+{
+    [TestInitialize]
+    public void Initialize()
+    {
+        Environment.SetEnvironmentVariable(&quot;ASPNETCORE_ENVIRONMENT&quot;, &quot;UnitTest&quot;);
+
+        // Options can be configured once for all tests in this class.
+        Options.UseOutputCache = false;
+    }
+
+    [TestMethod]
+    public void BlockedRequestPaths__Returns_Forbidden()
+    {
+        var appsettings = GetResponseMessage(&quot;/aPpSettInGs.jsOn&quot;);
+        IsOk(appsettings.StatusCode, HttpStatusCode.Forbidden);
+    }
+}
 </code></pre>
-<p>The MSTest template creates the test project. Its project file can use the MSTest SDK:</p>
-<pre><code class="lang-xml">&lt;Project Sdk=&quot;MSTest.Sdk/4.2.1&quot;&gt;
-  &lt;PropertyGroup&gt;
-    &lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
-    &lt;IsTestApplication&gt;true&lt;/IsTestApplication&gt;
-  &lt;/PropertyGroup&gt;
-&lt;/Project&gt;
+<p>Execute the test in Test Explorer. It should pass. This verifies that <code>appsettings.json</code> is not exposed.</p>
+<h3 id="create-another-simple-test-with-custom-services">Create another simple test with custom services</h3>
+<p>Create <code>CustomUrlTests.cs</code>:</p>
+<pre><code class="lang-csharp">namespace Tutorial.Tests;
+
+// BaseTestServer: An in-memory client and server. No network is used, but middleware and services are available.
+[TestClass]
+public class CustomUrlTests : BaseTestServer
+{
+    [TestInitialize]
+    public void Initialize()
+    {
+        Environment.SetEnvironmentVariable(&quot;ASPNETCORE_ENVIRONMENT&quot;, &quot;UnitTest&quot;);
+
+        // Configure framework options for the tests in this class.
+        Options.UseOutputCache = false;
+
+        // Register additional services.
+        ConfigureServices = services =&gt;
+        {
+            services.TryAddSingleton&lt;CustomUrlTests&gt;();
+        };
+
+        // Add custom middleware to the application pipeline.
+        ConfigureAppAfterEndpoints = app =&gt;
+        {
+            app.Use(async (context, next) =&gt;
+            {
+                Log.Dump(&quot;app.Use executing... next&quot;);
+                await next();
+            });
+
+            app.Run(async context =&gt;
+            {
+                Log.Dump(&quot;app.Run executed: 200&quot;);
+            });
+        };
+    }
+
+    [TestMethod]
+    public void CustomUrl__Returns_Ok()
+    {
+        var appsettings = GetResponseMessage(&quot;/notexisting/but/app.Run/executes/returns/200&quot;);
+
+        // The URL doesn't match an endpoint, so the request reaches the terminal app.Run middleware.
+        IsOk(appsettings.StatusCode);
+    }
+}
 </code></pre>
-<p>A project reference normally brings transitive NuGet dependencies with it. Add the framework package directly too because the tests use its <code>BaseTest</code> helpers.</p>
-<p>Test the SSR rendered by the home page. Keep the route <code>/</code> and Accordion component from Chapter 2:</p>
-<pre><code class="lang-csharp">using SystemLibrary.Common.Framework;
-using System.Net;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+<h3 id="test-server-side-rendering-using-a-real-kestrel-instance">Test server-side rendering using a real Kestrel instance</h3>
+<p>This test starts Kestrel on a port and supports custom services.</p>
+<h4 id="create-the-test-class">Create the test class</h4>
+<p>Create <code>ServerSideRenderedTests.cs</code>:</p>
+<pre><code class="lang-csharp">namespace Tutorial.Tests;
 
 [TestClass]
-public class AccordionSsrTests : BaseTestKestrel
+public class ServerSideRenderedTests : BaseTestKestrel
 {
-    public AccordionSsrTests()
+    public ServerSideRenderedTests()
     {
         Port = 42001;
+
         Options.ServerScriptPaths = [&quot;/dist/ssr.js&quot;];
+
+        ConfigureServices = services =&gt;
+        {
+            // Enable runtime compilation for physical Razor views in this test project.
+            services.AddControllersWithViews().AddRazorRuntimeCompilation();
+        };
     }
 
     [TestMethod]
     public void Accordion__Renders_Html()
     {
-        var response = GetControllerResponseMessage(&quot;/&quot;);
-        IsOk(response.StatusCode, HttpStatusCode.OK);
+        var response = GetControllerResponseMessage(&quot;/ssr-test-v8&quot;);
+        IsOk(response.StatusCode);
 
         var html = response.Content.ReadAsStringAsync().Result;
-        IsOk(html.Contains(&quot;&lt;div class=\&quot;accordion&quot;), &quot;Accordion markup was not rendered.&quot;);
-    }
-}
-</code></pre>
-<p>Also verify that the framework blocks requests for sensitive files. <code>BaseTestServer</code> runs the test in-process; no app needs to be running separately.</p>
-<pre><code class="lang-csharp">using System;
-using System.Net;
-using SystemLibrary.Common.Framework;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-[TestClass]
-public class BlockRequestMiddlewareTests : BaseTestServer
-{
-    [TestInitialize]
-    public void Initialize()
-    {
-        Environment.SetEnvironmentVariable(&quot;ASPNETCORE_ENVIRONMENT&quot;, &quot;Test&quot;);
+        IsOk(html.Contains(&quot;&lt;div class=\&quot;accordion&quot;), &quot;Accordion markup was not rendered. Html: &quot; + html);
     }
 
     [TestMethod]
-    public void BlockRequest__Returns_Forbidden()
+    public void Accordion__Renders_CsHtml()
     {
-        var appsettings = GetResponseMessage(&quot;/aPpSettiNgs.jSon&quot;);
-        IsOk(appsettings.StatusCode, HttpStatusCode.Forbidden);
+        var response = GetControllerResponseMessage(&quot;/ssr-test-cshtml&quot;);
+        IsOk(response.StatusCode);
 
-        var exe = GetResponseMessage(&quot;/folder1/fOLder2/nAme.ExE&quot;);
-        IsOk(exe.StatusCode, HttpStatusCode.Forbidden);
+        var html = response.Content.ReadAsStringAsync().Result;
+        IsOk(html.Contains(&quot;Hello&quot;), html);
     }
 }
 </code></pre>
+<h4 id="create-the-server-side-javascript">Create the server-side JavaScript</h4>
+<p>Create <code>dist/ssr.js</code>:</p>
+<pre><code class="lang-javascript">function Accordion(props) {
+    // props is the object passed from C#, serialized as JSON.
+    return '&lt;div class=&quot;accordion&quot;&gt;&lt;h2&gt;' + props.Title + '&lt;/h2&gt;&lt;p&gt;Additional prop: ' + props.password + '&lt;/p&gt;&lt;/div&gt;';
+}
+
+globalThis.__slcf_components.Accordion = Accordion;
+</code></pre>
+<h4 id="create-a-controller-that-invokes-ssr-and-razor-views">Create a controller that invokes SSR and Razor views</h4>
+<p>Create <code>TestController/TestController.cs</code>:</p>
+<pre><code class="lang-csharp">namespace Tutorial.Tests;
+
+public class TestController : Controller
+{
+    [Route(&quot;ssr-test-v8&quot;)]
+    public IActionResult IndexV8()
+    {
+        return ViewComponent(&quot;AccordionSsr&quot;);
+    }
+
+    [Route(&quot;ssr-test-cshtml&quot;)]
+    public IActionResult IndexCshtml()
+    {
+        return View(&quot;TestController/Index.cshtml&quot;);
+    }
+}
+</code></pre>
+<h4 id="create-a-razor-view">Create a Razor view</h4>
+<p>Create <code>TestController/Index.cshtml</code>:</p>
+<pre><code class="lang-html">@model object
+
+&lt;h1&gt;Hello&lt;/h1&gt;
+</code></pre>
+<p><strong>Note:</strong> in the test project, set <code>Index.cshtml</code> to <em>Copy to Output Directory: Copy if newer</em> (or add <code>&lt;Content Include=&quot;TestController\Index.cshtml&quot; CopyToOutputDirectory=&quot;PreserveNewest&quot; /&gt;</code> to the csproj), and reference the <code>Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation</code> package.</p>
+<p>Compile and run all tests!</p>
 
 </article>
 

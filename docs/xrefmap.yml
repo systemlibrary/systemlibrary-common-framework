@@ -2552,6 +2552,12 @@ references:
   commentId: F:SystemLibrary.Common.Framework.EnvironmentType.UAT
   fullName: SystemLibrary.Common.Framework.EnvironmentType.UAT
   nameWithType: EnvironmentType.UAT
+- uid: SystemLibrary.Common.Framework.EnvironmentType.UnitTest
+  name: UnitTest
+  href: apidocs/SystemLibrary.Common.Framework.EnvironmentType.html#SystemLibrary_Common_Framework_EnvironmentType_UnitTest
+  commentId: F:SystemLibrary.Common.Framework.EnvironmentType.UnitTest
+  fullName: SystemLibrary.Common.Framework.EnvironmentType.UnitTest
+  nameWithType: EnvironmentType.UnitTest
 - uid: SystemLibrary.Common.Framework.Extensions
   name: SystemLibrary.Common.Framework.Extensions
   href: apidocs/SystemLibrary.Common.Framework.Extensions.html
