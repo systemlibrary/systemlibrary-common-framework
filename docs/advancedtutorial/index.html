@@ -318,14 +318,30 @@ public class AccordionSsrViewComponent : ViewComponent
 <hr>
 <h2 id="chapter-7-testing">Chapter 7: Testing</h2>
 <h3 id="create-the-test-project">Create the test project</h3>
-<p>Add a new MSTest project named <code>Tutorial.Tests</code> to the solution.</p>
+<p>Create a new MSTest project named Tutorial.Tests in the solution.</p>
+<p>Modify Tutorial.Tests.csproj:</p>
+<pre><code class="lang-xml">&lt;Project Sdk=&quot;MSTest.Sdk/4.2.1&quot;&gt;
+	&lt;Sdk Name=&quot;Microsoft.NET.Sdk.Razor&quot; /&gt;
+	
+    &lt;PropertyGroup&gt;
+		&lt;TargetFramework&gt;net10.0&lt;/TargetFramework&gt;
+		&lt;IsTestApplication&gt;true&lt;/IsTestApplication&gt;
+		&lt;ImplicitUsings&gt;enable&lt;/ImplicitUsings&gt;
+		&lt;Nullable&gt;enable&lt;/Nullable&gt;
+	&lt;/PropertyGroup&gt;
+&lt;/Project&gt;
+</code></pre>
 <p>Add the following packages:</p>
 <ul>
 <li><code>SystemLibrary.Common.Framework</code></li>
-<li><code>Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation</code></li>
+<li><code>Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation</code>
+<ul>
+<li>We are targetting .NET10, so grab version 10</li>
+</ul>
+</li>
 </ul>
 <p>Add a project reference to the existing <code>Tutorial</code> project.</p>
-<p>The test project should target .NET 10.</p>
+<p>Note: Note: We add the Razor SDK and runtime compilation package because we're going to test the output of a cshtml file later on.</p>
 <h3 id="create-a-simple-test">Create a simple test</h3>
 <p>Create <code>BlockedRequestPathsTests.cs</code>:</p>
 <pre><code class="lang-csharp">namespace Tutorial.Tests;
