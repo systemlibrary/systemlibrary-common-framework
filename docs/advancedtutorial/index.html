@@ -468,6 +468,7 @@ public class ServerSideRenderedTests : BaseTestKestrel
 
 globalThis.__slcf_components.Accordion = Accordion;
 </code></pre>
+<p>Mark 'dist/ssr.js' as Build Action: 'Content'</p>
 <h4 id="create-a-controller-that-invokes-ssr-and-razor-views">Create a controller that invokes SSR and Razor views</h4>
 <p>Create <code>TestController/TestController.cs</code>:</p>
 <pre><code class="lang-csharp">namespace Tutorial.Tests;
@@ -493,7 +494,7 @@ public class TestController : Controller
 
 &lt;h1&gt;Hello&lt;/h1&gt;
 </code></pre>
-<p><strong>Note:</strong> in the test project, set <code>Index.cshtml</code> to <em>Copy to Output Directory: Copy if newer</em> (or add <code>&lt;Content Include=&quot;TestController\Index.cshtml&quot; CopyToOutputDirectory=&quot;PreserveNewest&quot; /&gt;</code> to the csproj), and reference the <code>Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation</code> package.</p>
+<p>Mark 'TestController/Index.cshtml' as Build Action: 'Content' and with Copy To Output Directory: 'Always'</p>
 <p>Compile and run all tests!</p>
 
 </article>
