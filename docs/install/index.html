@@ -90,17 +90,33 @@
 <p><a href="https://www.nuget.org/packages/SystemLibrary.Common.Framework"><img src="https://img.shields.io/nuget/v/SystemLibrary.Common.Framework" alt="Latest version"></a></p>
 <h2 id="-requirements">🧩 Requirements</h2>
 <ul>
-<li>.NET 10 or later</li>
+<li>.NET 10 SDK or later</li>
 </ul>
 <h2 id="-first-time-setup">🚀 First time setup</h2>
-<h3 id="1-create-a-new-net-10-project-and-name-it-tutorial">1. Create a new <strong>.NET 10</strong> project and name it &quot;Tutorial&quot;</h3>
-<pre><code>- For example: ASP.NET Empty Core
-    - Configure Https is optional
+<h3 id="1-create-the-solution-and-project-and-add-the-package">1. Create the solution and project, and add the package</h3>
+<pre><code class="lang-powershell">dotnet new sln -n Tutorial -o Tutorial
+cd Tutorial
+dotnet new web -n Tutorial
+dotnet sln add Tutorial
+cd Tutorial
+dotnet add package SystemLibrary.Common.Framework
 </code></pre>
-<h3 id="2-add-nuget-package">2. Add NuGet package:</h3>
-<pre><code class="lang-powershell">dotnet add package SystemLibrary.Common.Framework
+<p>Prefer Visual Studio? Create an <strong>ASP.NET Core Empty</strong> project named &quot;Tutorial&quot; and install the package through NuGet.</p>
+<h3 id="2-add-or-modify-appsettingsjson">2. Add or modify <code>appsettings.json</code></h3>
+<pre><code class="lang-json">{
+  &quot;systemLibraryCommonFramework&quot;: {
+    &quot;app&quot;: {
+      &quot;name&quot;: &quot;company_unique_appname&quot;
+    }
+  }
+}
 </code></pre>
-<h3 id="3-add-or-modify-propertieslaunchsettingsjson">3. Add or modify <code>~/Properties/launchSettings.json</code>:</h3>
+<h3 id="3-add-or-modify-programcs-to-be-exactly">3. Add or modify <code>Program.cs</code> to be exactly:</h3>
+<pre><code class="lang-csharp">using SystemLibrary.Common.Framework.App;
+
+Application.Start();
+</code></pre>
+<h3 id="4-add-or-modify-propertieslaunchsettingsjson">4. Add or modify <code>~/Properties/launchSettings.json</code>:</h3>
 <pre><code class="lang-json">{
   &quot;$schema&quot;: &quot;http://json.schemastore.org/launchsettings.json&quot;,
   &quot;profiles&quot;: {
@@ -116,28 +132,14 @@
   }
 }
 </code></pre>
-<h3 id="4-add-or-modify-appsettingsjson">4. Add or modify <code>~/appsettings.json</code>:</h3>
-<pre><code class="lang-json">{
-  &quot;systemLibraryCommonFramework&quot;: {
-    &quot;app&quot;: {
-      &quot;name&quot;: &quot;company_unique_appname&quot;
-    }
-  }
-}
+<h3 id="5-run">5. Run</h3>
+<pre><code class="lang-powershell">dotnet run
 </code></pre>
-<h3 id="5-add-or-modify-programcs">5. Add or modify <code>~/Program.cs</code>:</h3>
-<pre><code class="lang-csharp">using SystemLibrary.Common.Framework.App;
-
-Application.Start();
-</code></pre>
-<h3 id="6-run-the-application-ctrl--f5">6. Run the application (Ctrl + F5)</h3>
-<ul>
-<li>The console displays [Common.Framework] Development.</li>
-<li>All URLs should return 404 because the application is empty.</li>
-</ul>
+<p>Or press Ctrl + F5 in Visual Studio.</p>
+<p>The console displays <code>[Common.Framework] Development</code>. All URLs return 404 because the application is empty.</p>
 <h2 id="-continue">🧭 Continue</h2>
-<p>See <a href="../tutorial/">Beginner Tutorial</a> for startup options, framework configuration, and how to register custom services and middleware.</p>
-<p>Or go directly to source code <a href="../documentation/">documentation</a></p>
+<p>Follow the <a href="../tutorial/">Beginner Tutorial</a> to build a small web app and API with controllers, views, config, logging, HTTP calls and caching (about 60 minutes).</p>
+<p>Or browse the <a href="../documentation/">documentation</a>.</p>
 
 </article>
 
