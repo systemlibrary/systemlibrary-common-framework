@@ -317,6 +317,15 @@ public class AccordionSsrViewComponent : ViewComponent
 </code></pre>
 <hr>
 <h2 id="chapter-7-testing">Chapter 7: Testing</h2>
+<h3 id="create-the-test-project">Create the test project</h3>
+<p>Add a new MSTest project named <code>Tutorial.Tests</code> to the solution.</p>
+<p>Add the following packages:</p>
+<ul>
+<li><code>SystemLibrary.Common.Framework</code></li>
+<li><code>Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation</code></li>
+</ul>
+<p>Add a project reference to the existing <code>Tutorial</code> project.</p>
+<p>The test project should target .NET 10.</p>
 <h3 id="create-a-simple-test">Create a simple test</h3>
 <p>Create <code>BlockedRequestPathsTests.cs</code>:</p>
 <pre><code class="lang-csharp">namespace Tutorial.Tests;
