@@ -617,7 +617,7 @@
   "pro/index.html": {
     "href": "pro/index.html",
     "title": "Pro | System Library Common Framework",
-    "summary": "Pro Pro Tier Features Metrics will be enabled, together with a UI with a pie chart per metric Cache fallback safety in cases where a new cache item was not grabbed or threw, cache fallback could potentially still return old data for a configurable duration Client allows enabling of the circuit breaker to avoid bombarding your backend services for futher downtime and latency for consumers License Duration Renewal each year Contact Contact support@systemlibrary.com for pricing offer and details other details."
+    "summary": "Pro Pro Tier Features Metrics will be enabled, together with a UI with a pie chart per metric Cache fallback safety in cases where a new cache item was not grabbed or threw, cache fallback could potentially still return old data for a configurable duration Client allows enabling of the circuit breaker to avoid bombarding your backend services for futher downtime and latency for consumers License Duration Renewal each year Contact Contact support@systemlibrary.com for pricing offer and other details."
   },
   "tutorial/index.html": {
     "href": "tutorial/index.html",
