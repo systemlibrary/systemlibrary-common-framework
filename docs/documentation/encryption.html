@@ -102,7 +102,7 @@
 <li>CLI argument <code>--slcf-encryption-key=yourkey</code></li>
 <li>Environment variable <code>SLCF_ENCRYPTION_KEY</code></li>
 <li>Key file named <code>enc-*.key</code> in configured or auto-discovered directory</li>
-<li>Falls back to default key <code>ABCD...</code></li>
+<li>Falls back to default key <code>ABCD...</code>, hardcoded in the Framework's DLL, do not use in production</li>
 </ol>
 <p>The resolved key is hashed together with 'app:name' to produce a final 32-byte AES key, meaning the same raw key produces different keys across different app names.</p>
 <p><strong>Key file discovery</strong> scans parent directories upward from the app root (up to 10 levels) looking for <code>enc-*.key</code>, <code>pem.pub</code> and <code>pem.priv</code> files. If multiple <code>.key</code> files exist the oldest is used — allowing key rotation without breaking existing encrypted values.</p>
@@ -125,7 +125,7 @@
 <p>Use minimum 32 characters mixing uppercase, lowercase, digits and symbols as the key — the longer and more random the better.</p>
 </div>
 <h2 id="appsettings">AppSettings</h2>
-<p>View all appsettings <a href="/documentation/AppSettings.html">here</a></p>
+<p>View all appsettings <a href="../documentation/AppSettings.html">here</a></p>
 
 </article>
 
