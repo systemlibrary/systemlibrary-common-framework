@@ -87,7 +87,7 @@
         <article data-uid="">
 <h1 id="encryption">Encryption</h1>
 
-<p>Extension methods for encrypting and decrypting strings and byte arrays using AES CBC, AES GCM, RSA, or the ASP.NET Data Protection key ring. All methods are available directly on <code>string</code> and <code>byte[]</code>.</p>
+<p>Extension methods for encrypting and decrypting strings and byte arrays using AES CBC, AES GCM, RSA, or the ASP.NET Data Protection key ring. All methods directly available on <code>string</code> and <code>byte[]</code>.</p>
 <h2 id="features">Features</h2>
 <ul>
 <li><strong>AES CBC</strong>: symmetric encryption, default algorithm, IV prepended to output</li>
@@ -101,8 +101,9 @@
 <ol>
 <li>CLI argument <code>--slcf-encryption-key=yourkey</code></li>
 <li>Environment variable <code>SLCF_ENCRYPTION_KEY</code></li>
-<li>Key file named <code>enc-*.key</code> in configured or auto-discovered directory</li>
-<li>Falls back to default key <code>ABCD...</code>, hardcoded in the Framework's DLL, do not use in production</li>
+<li>Key file named <code>enc-&lt;your-secret-key&gt;.key</code> in configured or auto-discovered directory</li>
+<li>Set appsettings systemLibraryCommonFramework:config:keyVaultUrl to your Key Vault URL (secret: slcf-encryption-key).</li>
+<li>Falls back to the built-in default key, never use in production (ABCD...).</li>
 </ol>
 <p>The resolved key is hashed together with 'app:name' to produce a final 32-byte AES key, meaning the same raw key produces different keys across different app names.</p>
 <p><strong>Key file discovery</strong> scans parent directories upward from the app root (up to 10 levels) looking for <code>enc-*.key</code>, <code>pem.pub</code> and <code>pem.priv</code> files. If multiple <code>.key</code> files exist the oldest is used — allowing key rotation without breaking existing encrypted values.</p>
